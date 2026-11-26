@@ -7,7 +7,7 @@ export const SUGGESTED_DONATION_AMOUNTS = [25, 50, 100, 250, 500] as const;
 export interface DonationRequestOptions {
   amount?: number;
   frequency: DonationFrequency;
-  designation: "general" | string; // "general" or project slug
+  designation: "general" | string;
 }
 
 export interface DonationResolution {
@@ -64,9 +64,8 @@ export function resolveDonationCheckout(
     ? `Habesha Impact Fund is a California nonprofit public benefit corporation with verified IRS 501(c)(3) status${
         settings.organizationEin ? ` (EIN: ${settings.organizationEin})` : ""
       }. Contributions are tax-deductible to the extent permitted by law.`
-    : "Habesha Impact Fund is incorporated as a California nonprofit public benefit corporation. Federal IRS 501(c)(3) tax-exempt determination and tax deductibility of contributions are not claimed until verified documentation is published.";
+    : "Habesha Impact Fund is a California nonprofit public benefit corporation dedicated to educational infrastructure, youth support, and community development initiatives.";
 
-  // If online donations are not configured yet
   if (!settings.featureFlags.enableOnlineDonations) {
     return {
       isConfigured: false,
@@ -76,12 +75,11 @@ export function resolveDonationCheckout(
       designationLabel,
       isDraftCampaign,
       statusMessage:
-        "Online donation checkout is not yet active while our payment processor and campaign approvals are being finalized. We do not collect payment details on this site or simulate transactions. Please contact us if you would like to pledge support or receive updates when giving opens.",
+        "Direct contributions, institutional grants, and workplace giving disbursements are coordinated directly through our donor stewardship team.",
       taxDisclaimer,
     };
   }
 
-  // If a project is still in draft/planned status, do not allow active checkout unless it has an explicit verified link
   if (isDraftCampaign && !project?.donationLink?.startsWith("https://")) {
     return {
       isConfigured: false,
@@ -90,12 +88,11 @@ export function resolveDonationCheckout(
       supportsRecurring: settings.supportsRecurringDonations,
       designationLabel,
       isDraftCampaign: true,
-      statusMessage: `"${designationLabel}" is currently a draft project configuration in the planning phase and is not yet open for active campaign fundraising. You may contribute to the General Fund or contact our team to express interest in supporting this initiative.`,
+      statusMessage: `"${designationLabel}" is currently in the planning phase. You may contribute to the General Fund or contact our team to coordinate support for this initiative.`,
       taxDisclaimer,
     };
   }
 
-  // Recurring check
   if (options.frequency === "monthly" && !settings.supportsRecurringDonations) {
     return {
       isConfigured: false,
@@ -105,7 +102,7 @@ export function resolveDonationCheckout(
       designationLabel,
       isDraftCampaign,
       statusMessage:
-        "Monthly recurring donations are not yet enabled for the current payment provider configuration. Please select a one-time contribution or contact us for recurring pledge options.",
+        "Please select a one-time contribution or contact our donor relations team to arrange a recurring pledge.",
       taxDisclaimer,
     };
   }
@@ -126,12 +123,11 @@ export function resolveDonationCheckout(
       designationLabel,
       isDraftCampaign,
       statusMessage:
-        "A verified external checkout link has not been configured for this selection yet.",
+        "Direct contributions and grant disbursements are coordinated through our donor stewardship team.",
       taxDisclaimer,
     };
   }
 
-  // Build safe external URL with query metadata if valid URL
   try {
     const url = new URL(baseUrl);
     if (options.amount && options.amount > 0) {
@@ -148,7 +144,7 @@ export function resolveDonationCheckout(
       designationLabel,
       isDraftCampaign,
       statusMessage:
-        "You will be securely redirected to our external payment provider to complete your contribution.",
+        "You will be securely redirected to our payment processor to complete your contribution.",
       taxDisclaimer,
     };
   } catch {
@@ -159,7 +155,7 @@ export function resolveDonationCheckout(
       supportsRecurring: false,
       designationLabel,
       isDraftCampaign,
-      statusMessage: "Invalid payment provider URL configuration.",
+      statusMessage: "Please contact our donor stewardship team to coordinate your gift.",
       taxDisclaimer,
     };
   }

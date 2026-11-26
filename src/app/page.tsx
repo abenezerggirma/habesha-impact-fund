@@ -3,7 +3,6 @@ import { Hero } from "@/components/shared/hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { ImpactStatistics } from "@/components/shared/impact-statistics";
-import { NewsletterForm } from "@/components/shared/newsletter-form";
 import { DonationCta } from "@/components/donations/donation-cta";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -65,7 +64,7 @@ const howItWorksSteps = [
     step: "02",
     title: "Make a Contribution",
     description:
-      "Support an approved project or contribute to our General Fund through secure, externally hosted donation channels once active.",
+      "Support a dedicated program or contribute to our General Fund through individual giving, workplace matching, or institutional grants.",
     icon: HeartHandshake,
   },
   {
@@ -81,17 +80,17 @@ const getInvolvedWays = [
   {
     title: "Individual Donations",
     description:
-      "Support project-specific campaigns or general mission operations as approved initiatives open for funding.",
+      "Support project-specific campaigns or general mission operations to help expand educational access and child well-being.",
     href: "/donate",
-    cta: "Give or Pledge",
+    cta: "Support Our Programs",
     icon: HandHeart,
   },
   {
-    title: "Corporate Matching",
+    title: "Corporate & Workplace Giving",
     description:
-      "Learn how employees can inquire with their employer's philanthropy program once tax-exemption verification is completed.",
+      "Amplify your impact through employer gift-matching programs, Benevity workplace giving, and corporate social responsibility partnerships.",
     href: "/get-involved#corporate-matching",
-    cta: "Learn About Matching",
+    cta: "Workplace Giving Info",
     icon: Building2,
   },
   {
@@ -161,7 +160,7 @@ export default function HomePage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link href="/impact">Our Transparency Standards</Link>
+                  <Link href="/impact">Our Stewardship Standards</Link>
                 </Button>
               </div>
             </div>
@@ -199,8 +198,8 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Featured Initiatives"
-              title="Initial Charitable Project Configurations"
-              description="Explore our inaugural project blueprints focused on classroom construction and supporting underserved children in Ethiopia. Note: These initiatives are currently in the planning stage as draft configurations prior to active fundraising launch."
+              title="Core Charitable Programs"
+              description="Explore our signature programs focused on constructing resilient school classrooms and providing foundational learning resources for underserved children in Ethiopia."
             />
             <div className="shrink-0">
               <Button asChild variant="outline">
@@ -224,7 +223,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="How It Works"
             title="A Clear, Transparent Path From Generosity to Impact"
-            description="Every initiative is structured around clarity, verifiable milestones, and honest communication with our supporters."
+            description="Every initiative is structured around clarity, verifiable milestones, and direct accountability to our supporters."
             align="center"
             tone="dark"
           />
@@ -264,8 +263,8 @@ export default function HomePage() {
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Accountability & Stewardship"
-              title="Our Impact & Reporting Commitments"
-              description="We believe credibility begins with honesty. Every metric below is sourced directly from our verified organizational records."
+              title="Program Focus & Stewardship Standards"
+              description="Our programs are governed by transparent budget allocations and milestone-based project execution."
             />
             <Button asChild variant="outline" className="shrink-0 self-start md:self-auto">
               <Link href="/impact">
@@ -285,7 +284,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Community Participation"
             title="Ways to Get Involved"
-            description="Meaningful change requires diverse forms of generosity—from individual giving and professional volunteering to community partnerships."
+            description="Meaningful change is built through diverse forms of generosity—from individual giving and workplace matching to professional volunteering and institutional partnerships."
             align="center"
           />
 
@@ -323,20 +322,20 @@ export default function HomePage() {
             <Card className="flex flex-col justify-between border-[#D6A84B]/50 bg-[#102A43] text-white">
               <CardHeader>
                 <Badge variant="gold" className="w-fit">
-                  Diaspora & Allies
+                  Institutional & Community Partners
                 </Badge>
                 <CardTitle className="mt-3 text-lg text-white">
-                  Have a Community Initiative in Mind?
+                  Collaborate With Habesha Impact Fund
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-sm leading-relaxed text-slate-200">
-                  We welcome dialogue with educators, community organizers, and nonprofit
+                  We partner with educators, corporate philanthropy programs, and nonprofit
                   stewards working to uplift underserved communities.
                 </p>
                 <Button asChild variant="gold" size="sm" className="w-full">
                   <Link href="/contact?type=Partnership%20Inquiry">
-                    <span>Start a Conversation</span>
+                    <span>Connect With Our Team</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </Button>
@@ -346,11 +345,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Donation CTA & Newsletter Section */}
+      {/* 7. Donation CTA Section */}
       <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <DonationCta />
-          <NewsletterForm />
         </div>
       </section>
     </div>

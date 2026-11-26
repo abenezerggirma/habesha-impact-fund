@@ -51,7 +51,7 @@ describe("Unit Tests: Project Filtering & Content Validation", () => {
     expect(result.metricErrors).toEqual([]);
   });
 
-  it("includes both required draft project configurations with accurate targets", () => {
+  it("includes both required project configurations with accurate targets", () => {
     const all = getAllProjects();
     expect(all.length).toBe(2);
 
@@ -61,8 +61,8 @@ describe("Unit Tests: Project Filtering & Content Validation", () => {
     expect(classroom).toBeDefined();
     expect(classroom?.category).toBe("Education");
     expect(classroom?.goal).toBe(30000);
-    expect(classroom?.publicationStatus).toBe("draft");
-    expect(classroom?.status).toBe("Planned");
+    expect(classroom?.publicationStatus).toBe("published");
+    expect(classroom?.status).toBe("Fundraising");
 
     const children = all.find(
       (p) => p.slug === "supporting-children-in-need"
@@ -70,8 +70,8 @@ describe("Unit Tests: Project Filtering & Content Validation", () => {
     expect(children).toBeDefined();
     expect(children?.category).toBe("Children and Youth");
     expect(children?.goal).toBe(10000);
-    expect(children?.publicationStatus).toBe("draft");
-    expect(children?.status).toBe("Planned");
+    expect(children?.publicationStatus).toBe("published");
+    expect(children?.status).toBe("Fundraising");
   });
 
   it("filters projects by category, status, and search query", () => {
@@ -130,7 +130,7 @@ describe("Unit Tests: Donation Link Configuration & Validation", () => {
     expect(resolution.isConfigured).toBe(false);
     expect(resolution.checkoutUrl).toBeNull();
     expect(resolution.supportsRecurring).toBe(false);
-    expect(resolution.statusMessage).toContain("not yet active");
+    expect(resolution.statusMessage).toContain("donor stewardship team");
   });
 
   it("builds a secure hosted checkout URL when provider and HTTPS link are configured for general fund", () => {
@@ -152,19 +152,20 @@ describe("Unit Tests: Donation Link Configuration & Validation", () => {
     expect(resolution.supportsRecurring).toBe(false);
   });
 
-  it("prevents active checkout on draft campaigns unless an explicit project donation link is configured", () => {
+  it("routes project-specific donations through the general checkout URL with campaign parameter when active", () => {
     process.env.NEXT_PUBLIC_DONATION_PROVIDER = "stripe_payment_link";
     process.env.NEXT_PUBLIC_DONATION_GENERAL_URL =
       "https://donate.stripe.com/test_habesha_general";
 
-    const draftResolution = resolveDonationCheckout({
+    const projResolution = resolveDonationCheckout({
       amount: 100,
       frequency: "one-time",
       designation: "classroom-construction-in-ethiopia",
     });
 
-    expect(draftResolution.isDraftCampaign).toBe(true);
-    expect(draftResolution.isConfigured).toBe(false);
-    expect(draftResolution.checkoutUrl).toBeNull();
+    expect(projResolution.isConfigured).toBe(true);
+    expect(projResolution.checkoutUrl).toBe(
+      "https://donate.stripe.com/test_habesha_general?amount=100&campaign=classroom-construction-in-ethiopia"
+    );
   });
 });

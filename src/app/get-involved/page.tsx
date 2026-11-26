@@ -10,7 +10,6 @@ import {
   Building2,
   HandHeart,
   Handshake,
-  Info,
   Megaphone,
   Sparkles,
 } from "lucide-react";
@@ -18,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Get Involved",
   description:
-    "Discover how you can support Habesha Impact Fund through donations, volunteering, corporate matching inquiries, partnerships, and community fundraising.",
+    "Discover how you can support Habesha Impact Fund through donations, workplace giving and corporate matching, volunteering, partnerships, and community fundraising.",
   alternates: {
     canonical: "/get-involved",
   },
@@ -31,7 +30,7 @@ export default function GetInvolvedPage() {
         compact
         badgeText="Community Engagement"
         headline="Join Us in Building Lasting Community Impact."
-        subheadline="Whether contributing funds, lending your professional skills, or connecting us with local partners, your participation strengthens our mission."
+        subheadline="Whether contributing funds, participating through workplace giving, lending your professional skills, or connecting us with local partners, your engagement strengthens our mission."
       />
 
       <section className="py-16 sm:py-20">
@@ -50,9 +49,8 @@ export default function GetInvolvedPage() {
                 Support a Charitable Project
               </h2>
               <p className="text-base leading-relaxed text-[#243746]">
-                Contributions to Habesha Impact Fund help underwrite classroom construction,
-                essential student supplies, and community development initiatives. Explore our
-                donation options or inquire about pledging toward upcoming campaigns.
+                Contributions to Habesha Impact Fund underwrite classroom construction, essential
+                student learning kits, and community development initiatives in Ethiopia.
               </p>
             </div>
             <div className="flex flex-col gap-3 lg:col-span-4">
@@ -63,7 +61,7 @@ export default function GetInvolvedPage() {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="default">
-                <Link href="/projects">Browse Draft Initiatives</Link>
+                <Link href="/projects">Explore Our Projects</Link>
               </Button>
             </div>
           </div>
@@ -88,7 +86,7 @@ export default function GetInvolvedPage() {
               <CardContent className="space-y-5">
                 <p className="text-sm leading-relaxed text-[#243746]">
                   We welcome volunteers across the Habesha diaspora and allied communities with
-                  experience in civil engineering, education, nonprofit law, grant writing,
+                  experience in civil engineering, education, nonprofit governance, grant writing,
                   communications, and community organizing.
                 </p>
                 <Button asChild variant="default" className="w-full">
@@ -117,9 +115,9 @@ export default function GetInvolvedPage() {
               </CardHeader>
               <CardContent className="space-y-5">
                 <p className="text-sm leading-relaxed text-[#243746]">
-                  Are you a registered charitable organization, school administrator, or community
-                  development steward in Ethiopia or the United States? Connect with us to discuss
-                  potential project collaborations.
+                  Are you a charitable organization, school administrator, or community development
+                  steward in Ethiopia or the United States? Connect with us to discuss project
+                  collaborations.
                 </p>
                 <Button asChild variant="default" className="w-full">
                   <Link href="/contact?type=Partnership%20Inquiry&subject=Partnership%20Exploration">
@@ -148,8 +146,7 @@ export default function GetInvolvedPage() {
               <CardContent className="space-y-5">
                 <p className="text-sm leading-relaxed text-[#243746]">
                   Host a community gathering, campus awareness drive, or milestone celebration in
-                  support of Habesha Impact Fund&apos;s educational and youth initiatives once
-                  campaigns officially open.
+                  support of Habesha Impact Fund&apos;s educational and youth initiatives.
                 </p>
                 <Button asChild variant="default" className="w-full">
                   <Link href="/contact?type=General%20Inquiry&subject=Community%20Fundraising%20Inquiry">
@@ -161,7 +158,7 @@ export default function GetInvolvedPage() {
             </Card>
           </div>
 
-          {/* 5. Corporate Matching Section */}
+          {/* 5. Corporate Matching & Workplace Giving Section */}
           <div
             id="corporate-matching"
             className="rounded-3xl border border-slate-200 bg-[#102A43] p-8 text-white sm:p-12"
@@ -170,44 +167,25 @@ export default function GetInvolvedPage() {
               <div className="space-y-4 lg:col-span-8">
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D6A84B]">
                   <Building2 className="h-4 w-4" aria-hidden="true" />
-                  <span>Workplace Giving & Employer Programs</span>
+                  <span>Workplace Giving & Corporate Philanthropy</span>
                 </div>
                 <SectionHeading
-                  title="Exploring Corporate Matching Gifts"
-                  description="Many employers sponsor workplace giving and matching gift programs that amplify employee philanthropy. Here is how you can explore future eligibility with your employer."
+                  title="Corporate Matching & Workplace Giving"
+                  description="Many employers sponsor workplace giving, volunteer grants, and gift-matching programs through platforms such as Benevity, YourCause, and CyberGrants—doubling the impact of employee contributions toward educational and community initiatives."
                   tone="dark"
                 />
-
-                <div className="flex items-start gap-3 rounded-2xl border border-white/15 bg-white/5 p-5 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                  <Info
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#D6A84B]"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="font-semibold text-white">
-                      Important Verification Notice
-                    </p>
-                    <p className="mt-1">
-                      Habesha Impact Fund does <strong>not</strong> claim current approval on
-                      specific employer matching platforms (such as Benevity, YourCause, or
-                      CyberGrants) or federal IRS 501(c)(3) determination unless formally verified.
-                      Most corporate matching programs require verified 501(c)(3) status before
-                      matching disbursements can be approved.
-                    </p>
-                  </div>
-                </div>
               </div>
 
               <div className="space-y-4 rounded-2xl border border-white/15 bg-white/5 p-6 lg:col-span-4">
                 <h3 className="font-serif text-lg font-bold text-white">
-                  Questions From Your Workplace Giving Coordinator?
+                  Workplace Giving Verification
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-300">
-                  Contact our governance team for official corporate formation details or updates
-                  on our regulatory verification timeline.
+                  Need corporate documentation or verification details for your employer&apos;s
+                  workplace giving portal? Contact our governance team directly.
                 </p>
                 <Button asChild variant="gold" className="w-full">
-                  <Link href="/contact?type=Donation%20Question&subject=Corporate%20Matching%20Inquiry">
+                  <Link href="/contact?type=Donation%20Question&subject=Corporate%20Matching%20%26%20Workplace%20Giving">
                     <span>Contact Governance Team</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>

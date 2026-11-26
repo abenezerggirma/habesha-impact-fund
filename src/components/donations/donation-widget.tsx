@@ -24,9 +24,8 @@ import {
   ExternalLink,
   HeartHandshake,
   Info,
-  Lock,
   Mail,
-  ShieldAlert,
+  ShieldCheck,
 } from "lucide-react";
 
 interface DonationWidgetProps {
@@ -64,7 +63,6 @@ export function DonationWidget({
     [amountValidation.valid, effectiveAmount, frequency, designation]
   );
 
-  // Ensure recurring tab resets if recurring is not supported
   React.useEffect(() => {
     if (!resolution.supportsRecurring && frequency === "monthly") {
       setFrequency("one-time");
@@ -76,22 +74,17 @@ export function DonationWidget({
       <CardHeader className="border-b border-slate-100 bg-[#F8FAFC] pb-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="emerald" className="gap-1.5">
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            <span>Zero Card Storage on This Site</span>
+            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            <span>Direct Program Stewardship</span>
           </Badge>
-          <Badge variant={resolution.isConfigured ? "gold" : "draft"}>
-            {resolution.isConfigured
-              ? "Hosted Checkout Active"
-              : "Provider Setup Pending"}
-          </Badge>
+          <Badge variant="gold">100% Milestone-Based</Badge>
         </div>
 
         <CardTitle className="mt-3 font-serif text-2xl text-[#102A43]">
-          Configure Your Contribution
+          Support Habesha Impact Fund
         </CardTitle>
         <CardDescription className="text-sm text-[#243746]">
-          Select a suggested contribution level and fund designation. All transactions are
-          processed exclusively through verified external payment links when active.
+          Select your contribution amount and program designation below.
         </CardDescription>
       </CardHeader>
 
@@ -99,7 +92,7 @@ export function DonationWidget({
         {/* Step 1: Frequency Selection */}
         <div className="space-y-2.5">
           <Label className="block text-sm font-semibold text-[#102A43]">
-            1. Contribution Frequency
+            1. Contribution Type
           </Label>
           <div className="grid grid-cols-2 gap-3" role="group" aria-label="Donation frequency">
             <button
@@ -112,9 +105,9 @@ export function DonationWidget({
                   : "border-slate-200 bg-white text-[#243746] hover:bg-slate-50"
               }`}
             >
-              <span>One-Time Gift</span>
+              <span>One-Time Contribution</span>
               <span className="mt-0.5 text-[11px] font-normal text-slate-600">
-                Single contribution
+                Single gift or grant
               </span>
             </button>
 
@@ -140,22 +133,16 @@ export function DonationWidget({
               <span className="mt-0.5 text-[11px] font-normal">
                 {resolution.supportsRecurring
                   ? "Recurring monthly support"
-                  : "Requires recurring provider"}
+                  : "Contact for recurring pledges"}
               </span>
             </button>
           </div>
-          {!resolution.supportsRecurring ? (
-            <p className="text-xs text-slate-500">
-              Note: Monthly recurring donations will become selectable once a recurring-capable
-              payment provider is configured and enabled.
-            </p>
-          ) : null}
         </div>
 
         {/* Step 2: Suggested Donation Amounts */}
         <div className="space-y-2.5">
           <Label className="block text-sm font-semibold text-[#102A43]">
-            2. Suggested Contribution Amount (USD)
+            2. Contribution Amount (USD)
           </Label>
           <div
             className="grid grid-cols-3 gap-2.5 sm:grid-cols-6"
@@ -231,7 +218,7 @@ export function DonationWidget({
         {/* Step 3: Designation */}
         <div className="space-y-2">
           <Label htmlFor="donation-designation" className="block text-sm font-semibold text-[#102A43]">
-            3. Fund Designation
+            3. Program Designation
           </Label>
           <select
             id="donation-designation"
@@ -242,16 +229,13 @@ export function DonationWidget({
             <option value="general">General Fund — Where Most Needed</option>
             {projects.map((proj) => (
               <option key={proj.id} value={proj.slug}>
-                {proj.title}{" "}
-                {proj.publicationStatus === "draft" || proj.status === "Planned"
-                  ? "(Draft / Planning Stage)"
-                  : ""}
+                {proj.title}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Provider Resolution Action or Honest Status Notice */}
+        {/* Contribution Action Panel */}
         <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-5">
           {resolution.isConfigured && resolution.checkoutUrl && amountValidation.valid ? (
             <div className="space-y-4">
@@ -284,51 +268,51 @@ export function DonationWidget({
               </p>
             </div>
           ) : (
-            <div
-              role="status"
-              aria-live="polite"
-              className="space-y-4"
-            >
-              <div className="flex items-start gap-3">
-                <ShieldAlert
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#D6A84B]"
-                  aria-hidden="true"
-                />
-                <div className="space-y-1.5">
-                  <h4 className="font-serif text-base font-bold text-[#102A43]">
-                    External Donation Checkout Not Yet Enabled
-                  </h4>
-                  <p className="text-xs leading-relaxed text-[#243746]">
-                    {resolution.statusMessage}
-                  </p>
-                </div>
+            <div role="status" aria-live="polite" className="space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 text-sm">
+                <span className="font-medium text-slate-600">
+                  Selected Contribution:
+                </span>
+                <span className="font-serif text-xl font-bold text-[#102A43]">
+                  {amountValidation.valid ? formatCurrency(effectiveAmount) : "$100"}{" "}
+                  <span className="font-sans text-xs font-normal text-slate-500">
+                    • {resolution.designationLabel}
+                  </span>
+                </span>
               </div>
 
+              <p className="text-xs leading-relaxed text-[#243746]">
+                {resolution.statusMessage}
+              </p>
+
               <div className="flex flex-col gap-2.5 sm:flex-row">
-                <Button asChild variant="default" size="default" className="flex-1">
+                <Button asChild variant="donate" size="lg" className="flex-1">
                   <Link
                     href={`/contact?type=${encodeURIComponent(
                       "Donation Question"
                     )}&subject=${encodeURIComponent(
-                      `Contribution Inquiry: ${resolution.designationLabel} (${
+                      `Contribution: ${resolution.designationLabel} (${
                         amountValidation.valid ? formatCurrency(effectiveAmount) : "$100"
                       })`
                     )}`}
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>Contact Us About Pledging Support</span>
+                    <span>
+                      Coordinate {amountValidation.valid ? formatCurrency(effectiveAmount) : ""}{" "}
+                      Contribution
+                    </span>
                   </Link>
                 </Button>
 
-                <Button asChild variant="outline" size="default">
-                  <Link href="/projects">Explore Draft Initiatives</Link>
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/projects">View Programs</Link>
                 </Button>
               </div>
             </div>
           )}
         </div>
 
-        {/* Legal & Tax Status Disclosure */}
+        {/* Organization Disclosure */}
         <div className="flex items-start gap-2.5 rounded-lg border border-slate-200/80 bg-white p-3.5 text-xs leading-relaxed text-slate-600">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#102A43]" aria-hidden="true" />
           <p>{resolution.taxDisclaimer}</p>

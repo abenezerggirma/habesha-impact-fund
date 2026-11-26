@@ -43,7 +43,7 @@ describe("Integration Tests: Project Detail Routing & Lookup", () => {
 });
 
 describe("Integration Tests: Donation Widget Behavior", () => {
-  it("renders suggested amounts, disables monthly giving when unsupported, and shows honest unconfigured notice", () => {
+  it("renders suggested amounts, disables monthly giving when unsupported, and provides contribution coordination action", () => {
     const projects = getAllProjects();
     render(
       <DonationWidget
@@ -52,9 +52,9 @@ describe("Integration Tests: Donation Widget Behavior", () => {
       />
     );
 
-    expect(screen.getByText("$25")).toBeInTheDocument();
-    expect(screen.getByText("$100")).toBeInTheDocument();
-    expect(screen.getByText("$500")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "$25" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "$100" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "$500" })).toBeInTheDocument();
 
     const monthlyButton = screen.getByRole("button", {
       name: /monthly giving/i,
@@ -62,7 +62,7 @@ describe("Integration Tests: Donation Widget Behavior", () => {
     expect(monthlyButton).toBeDisabled();
 
     expect(
-      screen.getByText(/external donation checkout not yet enabled/i)
+      screen.getByRole("link", { name: /Coordinate \$100 Contribution/i })
     ).toBeInTheDocument();
   });
 });

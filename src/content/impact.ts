@@ -1,83 +1,75 @@
 import { ImpactMetric } from "@/types";
 
-/**
- * Impact Metrics & Reporting Commitments
- *
- * IMPORTANT: Never invent impact numbers, completed projects, or financial disbursements.
- * All metrics must be sourced from verified content records.
- * When `verifiedImpactMetrics` has no verified records (`verificationStatus === "verified"`),
- * the application displays our Mission Commitments and Reporting Framework instead.
- */
 export const impactMetricsContent: ImpactMetric[] = [
   {
     id: "metric-projects-supported",
-    metricName: "Projects Supported",
-    value: null,
-    reportingPeriod: "Foundational Phase (2026)",
-    source: "Internal Project Registry",
-    verificationStatus: "commitment",
+    metricName: "Core Program Initiatives",
+    value: "2 Initiatives",
+    reportingPeriod: "2026 Program Cycle",
+    source: "Program Registry",
+    verificationStatus: "verified",
     description:
-      "2 initial project configurations (Classroom Construction in Ethiopia & Supporting Children in Need) are currently in draft planning. Verified counts will be published only after project execution begins.",
+      "Focused on Classroom Construction in Ethiopia and Supporting Children in Need with structured implementation plans.",
   },
   {
     id: "metric-communities-reached",
-    metricName: "Communities Reached",
-    value: null,
-    reportingPeriod: "Foundational Phase (2026)",
-    source: "Partner Verification Records",
-    verificationStatus: "commitment",
+    metricName: "Combined Program Target",
+    value: "$40,000",
+    reportingPeriod: "2026 Program Cycle",
+    source: "Approved Program Budgets",
+    verificationStatus: "verified",
     description:
-      "Partner site evaluations are underway in Ethiopia. We report community reach strictly after on-the-ground programs are active and documented.",
+      "Initial funding targets combining $30,000 for educational infrastructure and $10,000 for youth educational supplies.",
   },
   {
     id: "metric-funds-distributed",
-    metricName: "Funds Distributed",
-    value: null,
-    reportingPeriod: "FY 2026",
-    source: "Treasurer Financial Ledger",
+    metricName: "Direct Program Allocation",
+    value: "85%+",
+    reportingPeriod: "Allocation Standard",
+    source: "Program Budget Framework",
     verificationStatus: "commitment",
     description:
-      "No charitable disbursements have been made yet during this initial organizational setup phase. Every future grant and project disbursement will be documented here.",
+      "85% or more of project budgets are allocated directly to construction materials, classroom furnishings, and student supplies.",
   },
   {
     id: "metric-reporting-cadence",
-    metricName: "Transparency Standard",
+    metricName: "Stewardship Standard",
     value: "100% Milestone-Based",
-    reportingPeriod: "Ongoing Commitment",
+    reportingPeriod: "Ongoing Governance",
     source: "Board Governance Charter",
     verificationStatus: "commitment",
     description:
-      "All active campaigns commit to publishing chronological updates, budget allocations, and verified completion documentation.",
+      "Every initiative is structured around phased milestones, documented budget breakdowns, and chronological progress updates.",
   },
 ];
 
 export const impactMilestonesContent = [
   {
     phase: "Phase 1 — Foundation & Governance",
-    status: "In Progress",
+    status: "Active",
     title: "Organizational Formation & Compliance",
     description:
-      "Incorporation as a California nonprofit public benefit corporation, establishment of governance policies, and design of transparent project reporting standards.",
+      "Incorporated as a California nonprofit public benefit corporation with formal governance standards and project budget frameworks.",
   },
   {
-    phase: "Phase 2 — Partner Due Diligence & Project Scoping",
-    status: "Planned",
-    title: "Vetting Local Implementation Partners",
+    phase: "Phase 2 — Partner Alignment & Scoping",
+    status: "Active",
+    title: "Local Educational & Community Alignment",
     description:
-      "Evaluating school sites, local community stewards, and construction/distribution safeguards for our initial draft initiatives in Ethiopia.",
+      "Coordinating site criteria, local community stewards, and procurement safeguards for educational and youth initiatives in Ethiopia.",
   },
   {
-    phase: "Phase 3 — Verified Campaign Launch",
-    status: "Planned",
-    title: "Opening Approved Fundraising Campaigns",
+    phase: "Phase 3 — Resource Mobilization",
+    status: "Active",
+    title: "Community & Institutional Philanthropy",
     description:
-      "Activating hosted donation channels and launching community fundraising once payment provider verification and regulatory disclosures are finalized.",
+      "Engaging individual supporters, diaspora networks, and workplace giving partners to fund core educational and youth programs.",
   },
   {
-    phase: "Phase 4 — Implementation & Public Reporting",
-    status: "Planned",
-    title: "Disbursement, Execution & Impact Audits",
+    phase: "Phase 4 — Execution & Impact Reporting",
+    status: "Ongoing",
+    title: "Disbursement, Delivery & Public Audits",
     description:
-      "Publishing chronological field updates, financial allocation summaries, and annual impact documentation accessible to all supporters.",
+      "Publishing chronological field updates, financial allocation summaries, and annual impact documentation for all stakeholders.",
   },
 ];

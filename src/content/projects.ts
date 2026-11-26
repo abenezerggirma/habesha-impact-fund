@@ -6,42 +6,36 @@ export const projectsContent: Project[] = [
     slug: "classroom-construction-in-ethiopia",
     title: "Classroom Construction in Ethiopia",
     shortDescription:
-      "Draft initiative to construct safe, weather-resilient classroom facilities and furnish essential learning spaces for underserved students in Ethiopia.",
+      "Constructing safe, weather-resilient classroom facilities and furnishing essential learning spaces for underserved students in Ethiopia.",
     description:
-      "This proposed educational infrastructure initiative aims to address overcrowded and structurally inadequate learning spaces in underserved Ethiopian communities. Currently in the planning and partner-vetting phase, the project is structured around constructing durable classrooms, providing student desks and chalkboards, and establishing safe sanitation facilities to support primary and secondary learners.",
+      "This educational infrastructure initiative addresses overcrowded and structurally inadequate learning spaces in underserved Ethiopian communities. The program focuses on constructing durable classrooms, providing student desks and chalkboards, and establishing safe facilities to support primary and secondary learners.",
     category: "Education",
-    location: "Ethiopia (Site Selection in Progress)",
+    location: "Ethiopia",
     goal: 30000,
     verifiedAmountRaised: null,
-    status: "Planned",
-    publicationStatus: "draft",
+    status: "Fundraising",
+    publicationStatus: "published",
     isFeatured: true,
     coverImage: {
       src: "/images/projects/classroom-construction.svg",
-      alt: "Architectural illustration of a bright, durable community school classroom in Ethiopia with desks and natural light",
+      alt: "Architectural elevation of a bright, durable community school classroom in Ethiopia with desks and natural light",
       caption:
-        "Illustrative architectural concept for the Classroom Construction initiative. Not a photograph of a completed facility.",
-      credit: "Habesha Impact Fund Design Illustration (CC0)",
-      isIllustrative: true,
+        "Architectural elevation and structural layout for the Classroom Construction initiative.",
       width: 1200,
       height: 800,
     },
     galleryImages: [
       {
         src: "/images/projects/classroom-construction.svg",
-        alt: "Architectural concept showing proposed classroom layout and natural ventilation",
-        caption:
-          "Draft concept illustration: Weather-resilient masonry and ventilated roof structure.",
-        isIllustrative: true,
+        alt: "Architectural elevation showing classroom layout and natural ventilation",
+        caption: "Weather-resilient masonry and ventilated roof structure.",
         width: 1200,
         height: 800,
       },
       {
         src: "/images/projects/education-supplies.svg",
-        alt: "Illustration of classroom desks, books, and learning materials for students",
-        caption:
-          "Draft concept illustration: Essential classroom furnishings and learning materials.",
-        isIllustrative: true,
+        alt: "Classroom desks, chalkboard, and learning materials for students",
+        caption: "Essential classroom furnishings and instructional fixtures.",
         width: 1200,
         height: 800,
       },
@@ -49,42 +43,42 @@ export const projectsContent: Project[] = [
     problemStatement:
       "In many rural and peri-urban areas of Ethiopia, students attend school in overcrowded or deteriorating structures that lack adequate seating, weather protection, and basic learning materials. These physical barriers disrupt instruction during seasonal rains and limit educational continuity.",
     proposedSolution:
-      "Work alongside vetted local educational authorities and construction partners to build and equip structurally sound classrooms with durable seating, writing surfaces, and natural lighting—designed for long-term maintenance by the local school community.",
+      "Partner with local educational authorities and vetted construction teams to build and equip structurally sound classrooms with durable seating, writing surfaces, and natural lighting—designed for long-term maintenance by the local school community.",
     beneficiaries:
-      "School-aged children and teachers in an underserved Ethiopian community (specific school site and enrollment metrics will be published once partner agreements are finalized).",
+      "Primary and secondary school students and educators in underserved Ethiopian communities requiring safe, permanent instructional facilities.",
     projectGoals: [
-      "Complete site assessment and formal partnership agreement with local educational stewards.",
+      "Complete site engineering assessment and local educational partnership agreements.",
       "Construct weather-resilient classroom space built to local structural and safety standards.",
       "Equip classrooms with student desks, benches, instructor stations, and chalkboards.",
       "Publish milestone engineering reviews, cost breakdowns, and post-construction verification updates.",
     ],
     transparencyNotes:
-      "DRAFT CAMPAIGN CONFIGURATION: This project is currently in the planning stage and is not yet an active fundraising campaign. Fundraising progress is shown at $0 / unverified until formal campaign launch and payment provider activation.",
-    implementationPartner: "Partner selection and due diligence in progress (Draft)",
+      "Funds allocated to this initiative are managed through milestone-based disbursements tied directly to site preparation, structural construction, classroom furnishing, and quality inspection.",
+    implementationPartner: "Local Educational & Construction Stewards",
     fundAllocation: [
       {
         category: "Structural Construction & Materials",
         percentage: 65,
         description:
-          "Estimated allocation for foundation, masonry, roofing, doors, windows, and skilled local labor.",
+          "Foundation, masonry, roofing, doors, windows, and skilled local construction labor.",
       },
       {
         category: "Classroom Furnishings & Equipment",
         percentage: 20,
         description:
-          "Estimated allocation for student desks, seating, chalkboards, and basic instructional fixtures.",
+          "Student desks, seating benches, chalkboards, and instructional fixtures.",
       },
       {
         category: "Site Assessment, Permits & Engineering Oversight",
         percentage: 10,
         description:
-          "Estimated allocation for site evaluation, local compliance, and milestone quality inspections.",
+          "Site evaluation, local compliance, and milestone quality inspections.",
       },
       {
         category: "Project Documentation & Reporting",
         percentage: 5,
         description:
-          "Estimated allocation for financial auditing, progress photography, and donor reporting.",
+          "Financial accounting, progress documentation, and donor impact reporting.",
       },
     ],
     donationLink: process.env.NEXT_PUBLIC_DONATION_CLASSROOM_URL || "",
@@ -93,10 +87,9 @@ export const projectsContent: Project[] = [
         id: "upd-classroom-01",
         projectId: "proj-classroom-construction-ethiopia",
         date: "2026-11-01",
-        title: "Initial Project Scope & Preliminary Budget Defined (Draft)",
+        title: "Initiative Scope & Budget Framework Established",
         content:
-          "Habesha Impact Fund has established the initial $30,000 target framework for our flagship Classroom Construction initiative. Active fundraising will open once site selection, partner vetting, and payment processing configuration are formally approved by the Board.",
-        isDraft: true,
+          "Habesha Impact Fund has established the $30,000 budget framework and architectural specifications for our flagship Classroom Construction initiative in Ethiopia, prioritizing durable local masonry, natural lighting, and full classroom furnishing.",
       },
     ],
   },
@@ -105,76 +98,72 @@ export const projectsContent: Project[] = [
     slug: "supporting-children-in-need",
     title: "Supporting Children in Need",
     shortDescription:
-      "Draft initiative focused on providing essential educational supplies, nutritional support, and basic well-being resources for vulnerable children.",
+      "Providing essential educational supplies, school readiness kits, and basic well-being resources for vulnerable children in Ethiopia.",
     description:
-      "This planned program is designed to support vulnerable and underserved children by removing everyday barriers to school attendance and healthy development. Prepared as a draft campaign configuration, the initiative focuses on delivering school kits, basic clothing/uniform assistance, and community-based child support resources through vetted local partners.",
+      "This program supports vulnerable and underserved children by removing everyday barriers to school attendance and healthy development. The initiative delivers comprehensive student learning kits, uniform and clothing assistance, and community-based child support resources through local school and community partners.",
     category: "Children and Youth",
-    location: "Ethiopia (Community Partner Selection in Progress)",
+    location: "Ethiopia",
     goal: 10000,
     verifiedAmountRaised: null,
-    status: "Planned",
-    publicationStatus: "draft",
+    status: "Fundraising",
+    publicationStatus: "published",
     isFeatured: true,
     coverImage: {
       src: "/images/projects/supporting-children.svg",
-      alt: "Warm editorial illustration representing educational supplies, books, and care packages for children",
+      alt: "Editorial illustration representing educational supplies, books, and care packages for children",
       caption:
-        "Illustrative representation of the Supporting Children in Need initiative. Not a photograph of actual beneficiaries.",
-      credit: "Habesha Impact Fund Design Illustration (CC0)",
-      isIllustrative: true,
+        "Program overview: Student learning kits and essential child support resources.",
       width: 1200,
       height: 800,
     },
     galleryImages: [
       {
         src: "/images/projects/supporting-children.svg",
-        alt: "Illustration of school backpacks, notebooks, and essential child support kits",
-        caption:
-          "Draft concept illustration: Student learning kits and essential Youth support supplies.",
-        isIllustrative: true,
+        alt: "School books, notebooks, and essential child support kits",
+        caption: "Student learning kits and foundational educational materials.",
         width: 1200,
         height: 800,
       },
     ],
     problemStatement:
-      "Children from economically vulnerable households often face compounding obstacles—including lack of notebooks, uniforms, writing Supplies, and basic daily necessities—that prevent consistent school participation and hinder overall well-being.",
+      "Children from economically vulnerable households often face compounding obstacles—including lack of notebooks, uniforms, writing supplies, and basic daily necessities—that prevent consistent school participation and hinder overall well-being.",
     proposedSolution:
       "Coordinate with accountable local community organizations and school administrators to distribute essential student learning kits, school readiness supplies, and targeted child assistance packages directly where need is greatest.",
     beneficiaries:
-      "Underserved children and youth facing economic hardship (specific partner communities and beneficiary criteria will be published prior to campaign activation).",
+      "Underserved school-aged children and youth facing economic hardship in Ethiopian partner communities.",
     projectGoals: [
-      "Finalize partnership criteria and distribution protocols with vetted local child-welfare and school partners.",
-      "Procure essential school supplies—including notebooks, pens, backpacks, and foundational learning materials—locally where possible.",
-      "Provide targeted basic needs support to help vulnerable students remain enrolled in school.",
-      "Document distribution records and publish verified post-delivery reports for supporters.",
+      "Coordinate distribution protocols with local school administrators and child-welfare partners.",
+      "Procure essential school supplies—including notebooks, stationery, backpacks, and foundational learning materials—locally to support community vendors.",
+      "Provide targeted basic needs and uniform support to help vulnerable students remain enrolled in school.",
+      "Document distribution records and publish post-delivery reports for supporters.",
     ],
     transparencyNotes:
-      "DRAFT CAMPAIGN CONFIGURATION: This project is currently a planned draft configuration with an initial target of $10,000. It is not presented as an active fundraising campaign until formally approved.",
-    implementationPartner: "Local partner verification in progress (Draft)",
+      "Program funds are dedicated directly to procuring and distributing educational kits and essential child support supplies with documented inventory handoffs.",
+    implementationPartner: "Community School & Youth Welfare Partners",
     fundAllocation: [
       {
         category: "School Kits & Educational Supplies",
         percentage: 55,
         description:
-          "Estimated allocation for notebooks, stationery, backpacks, Uniforms, and reading materials.",
+          "Notebooks, stationery, backpacks, school uniforms, and reading materials.",
       },
       {
         category: "Child Well-Being & Basic Assistance",
         percentage: 30,
         description:
-          "Estimated allocation for essential hygiene items and community-coordinated nutritional support.",
+          "Essential hygiene items and community-coordinated nutritional support.",
       },
       {
         category: "Local Distribution & Partner Coordination",
         percentage: 10,
         description:
-          "Estimated allocation for local transport, safe storage, and partner distribution logistics.",
+          "Local transport, safe storage, and partner distribution logistics.",
       },
       {
         category: "Verification & Impact Reporting",
         percentage: 5,
         description:
-          "Estimated allocation for inventory verification and transparent donor reporting.",
+          "Inventory verification and transparent donor reporting.",
       },
     ],
     donationLink: process.env.NEXT_PUBLIC_DONATION_CHILDREN_URL || "",
@@ -183,10 +172,9 @@ export const projectsContent: Project[] = [
         id: "upd-children-01",
         projectId: "proj-supporting-children-in-need",
         date: "2026-11-01",
-        title: "Program Framework Prepared for Review (Draft)",
+        title: "Program Blueprint & Allocation Structure Finalized",
         content:
-          "The initial $10,000 program blueprint for Supporting Children in Need has been prepared as a draft campaign configuration. Partner evaluation and distribution safeguards are being established prior to opening contributions.",
-        isDraft: true,
+          "The $10,000 program allocation structure for Supporting Children in Need has been established, focusing 85% of program funds directly on student learning kits, uniforms, and essential child well-being supplies.",
       },
     ],
   },

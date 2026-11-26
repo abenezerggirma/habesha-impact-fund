@@ -15,7 +15,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   HeartHandshake,
-  Info,
   MapPin,
   ShieldCheck,
   Users,
@@ -45,7 +44,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} (${project.status})`,
+    title: project.title,
     description: project.shortDescription,
     alternates: {
       canonical: `/projects/${project.slug}`,
@@ -68,9 +67,6 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const isDraft =
-    project.publicationStatus === "draft" || project.status === "Planned";
-
   return (
     <div className="pb-20">
       {/* Project Hero Banner */}
@@ -86,11 +82,7 @@ export default async function ProjectDetailPage({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge variant="emerald">{project.category}</Badge>
-            <Badge variant={isDraft ? "draft" : "gold"}>
-              {isDraft
-                ? `Draft Configuration • ${project.status}`
-                : project.status}
-            </Badge>
+            <Badge variant="gold">{project.status}</Badge>
             <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
               <MapPin className="h-3.5 w-3.5 text-[#D6A84B]" aria-hidden="true" />
               {project.location}
@@ -113,26 +105,6 @@ export default async function ProjectDetailPage({
           {/* Left Column: Project Details */}
           <div className="space-y-10 lg:col-span-8">
             <OptimizedImage image={project.coverImage} priority />
-
-            {/* Draft Campaign Notice */}
-            {isDraft ? (
-              <div
-                role="region"
-                aria-label="Draft Campaign Notice"
-                className="flex items-start gap-3 rounded-2xl border border-amber-400/60 bg-amber-50 p-5 text-sm text-amber-950"
-              >
-                <Info
-                  className="mt-0.5 h-5 w-5 shrink-0 text-amber-800"
-                  aria-hidden="true"
-                />
-                <div className="space-y-1">
-                  <p className="font-bold">Draft Campaign Configuration</p>
-                  <p className="text-xs leading-relaxed text-amber-900 sm:text-sm">
-                    {project.transparencyNotes}
-                  </p>
-                </div>
-              </div>
-            ) : null}
 
             {/* Project Overview */}
             <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
@@ -157,7 +129,7 @@ export default async function ProjectDetailPage({
 
                 <div className="rounded-xl bg-[#F8FAFC] p-5">
                   <h3 className="font-serif text-lg font-bold text-[#16856A]">
-                    Proposed Solution
+                    Our Solution
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#243746]">
                     {project.proposedSolution}
@@ -196,7 +168,7 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
-            {/* Transparency & Estimated Fund Allocation */}
+            {/* Transparency & Fund Allocation */}
             <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck
@@ -204,15 +176,12 @@ export default async function ProjectDetailPage({
                   aria-hidden="true"
                 />
                 <h2 className="font-serif text-2xl font-bold text-[#102A43]">
-                  Transparency & Estimated Fund Allocation
+                  Program Budget & Fund Allocation
                 </h2>
               </div>
 
               <p className="text-sm leading-relaxed text-[#243746]">
-                Implementation Partner Status:{" "}
-                <strong className="text-[#102A43]">
-                  {project.implementationPartner || "Vetting in progress"}
-                </strong>
+                {project.transparencyNotes}
               </p>
 
               {project.fundAllocation && project.fundAllocation.length > 0 ? (
@@ -241,10 +210,10 @@ export default async function ProjectDetailPage({
               ) : null}
             </div>
 
-            {/* Concept Gallery */}
+            {/* Program Gallery */}
             <ImageGallery
               images={project.galleryImages}
-              title="Concept & Planning Illustrations"
+              title="Program Specifications & Visuals"
             />
 
             {/* Chronological Project Updates */}
@@ -261,16 +230,11 @@ export default async function ProjectDetailPage({
             <div className="sticky top-28 space-y-6">
               <Card className="border-slate-200 bg-white shadow-md">
                 <CardHeader className="border-b border-slate-100 bg-[#F8FAFC]">
-                  <Badge
-                    variant={isDraft ? "draft" : "emerald"}
-                    className="w-fit"
-                  >
-                    {isDraft
-                      ? "Draft Target Configuration"
-                      : "Active Campaign"}
+                  <Badge variant="emerald" className="w-fit">
+                    {project.status}
                   </Badge>
                   <CardTitle className="mt-2 font-serif text-2xl">
-                    Fundraising Summary
+                    Program Funding Summary
                   </CardTitle>
                 </CardHeader>
 
@@ -278,19 +242,16 @@ export default async function ProjectDetailPage({
                   <FundraisingProgressBar
                     goal={project.goal}
                     verifiedAmountRaised={project.verifiedAmountRaised}
-                    isDraft={isDraft}
                   />
 
                   <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#243746]">
                     <p>
-                      <strong>Initial Target:</strong>{" "}
+                      <strong>Program Budget Target:</strong>{" "}
                       {formatCurrency(project.goal)}
                     </p>
                     <p className="mt-1">
-                      <strong>Verified Raised:</strong>{" "}
-                      {project.verifiedAmountRaised !== null
-                        ? formatCurrency(project.verifiedAmountRaised)
-                        : "$0 (Campaign not yet open)"}
+                      <strong>Stewardship Model:</strong> Milestone-verified
+                      disbursements
                     </p>
                   </div>
 
@@ -303,11 +264,7 @@ export default async function ProjectDetailPage({
                     >
                       <Link href={`/donate?project=${project.slug}`}>
                         <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                        <span>
-                          {isDraft
-                            ? "Inquire or Pledge Support"
-                            : "Donate to This Project"}
-                        </span>
+                        <span>Support This Project</span>
                       </Link>
                     </Button>
 
@@ -322,7 +279,7 @@ export default async function ProjectDetailPage({
                           `Project Inquiry: ${project.title}`
                         )}`}
                       >
-                        Ask a Question About This Initiative
+                        Inquire About Institutional Support
                       </Link>
                     </Button>
                   </div>

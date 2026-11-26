@@ -2,7 +2,7 @@ import { LeadershipMember } from "@/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { OptimizedImage } from "@/components/shared/optimized-image";
-import { UserCheck, Shield } from "lucide-react";
+import { Shield } from "lucide-react";
 
 interface LeadershipCardProps {
   member: LeadershipMember;
@@ -23,17 +23,9 @@ export function LeadershipCard({ member }: LeadershipCardProps) {
         ) : (
           <div className="flex h-20 items-center justify-between border-b border-slate-100 bg-[#F8FAFC] px-6">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#102A43] text-[#D6A84B]">
-              {member.isPlaceholder ? (
-                <Shield className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <UserCheck className="h-5 w-5" aria-hidden="true" />
-              )}
+              <Shield className="h-5 w-5" aria-hidden="true" />
             </div>
-            <Badge variant={member.isPlaceholder ? "draft" : "emerald"}>
-              {member.isPlaceholder
-                ? "Governance Role • Roster Pending"
-                : "Verified Board Member"}
-            </Badge>
+            <Badge variant="emerald">Board Governance</Badge>
           </div>
         )}
         <CardHeader>

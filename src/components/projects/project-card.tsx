@@ -18,9 +18,6 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const isDraft =
-    project.publicationStatus === "draft" || project.status === "Planned";
-
   return (
     <Card className="flex h-full flex-col justify-between overflow-hidden border-slate-200/90 bg-white transition-all hover:border-[#16856A]/50 hover:shadow-md">
       <div>
@@ -35,11 +32,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Badge variant="emerald">{project.category}</Badge>
-            <div className="flex items-center gap-1.5">
-              <Badge variant={isDraft ? "draft" : "gold"}>
-                {isDraft ? `Draft • ${project.status}` : project.status}
-              </Badge>
-            </div>
+            <Badge variant="gold">{project.status}</Badge>
           </div>
 
           <CardTitle className="mt-3 line-clamp-2 text-xl">
@@ -66,7 +59,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <FundraisingProgressBar
               goal={project.goal}
               verifiedAmountRaised={project.verifiedAmountRaised}
-              isDraft={isDraft}
             />
           </div>
         </CardContent>
@@ -83,7 +75,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <Button asChild variant="donate" size="sm" className="w-full">
           <Link href={`/donate?project=${project.slug}`}>
             <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isDraft ? "Support / Pledge" : "Donate"}</span>
+            <span>Support Project</span>
           </Link>
         </Button>
       </CardFooter>

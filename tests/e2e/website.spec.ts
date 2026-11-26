@@ -47,7 +47,7 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     await expect(page).toHaveURL(/\/impact$/);
     await expect(
       page.getByRole("heading", {
-        name: "Transparent Reporting, Grounded in Fact.",
+        name: "Transparent Stewardship, Grounded in Action.",
       })
     ).toBeVisible();
 
@@ -69,7 +69,7 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     await page.goto("/projects");
     await expect(
       page.getByRole("heading", {
-        name: "Charitable Initiatives & Campaign Blueprints",
+        name: "Charitable Initiatives & Programs",
       })
     ).toBeVisible();
 
@@ -88,7 +88,7 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     ).toBeVisible();
   });
 
-  test("4. Individual project detail pages load with draft notices and fundraising panels", async ({
+  test("4. Individual project detail pages load with budget allocations and fundraising panels", async ({
     page,
   }) => {
     await page.goto("/projects/classroom-construction-in-ethiopia");
@@ -99,11 +99,11 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     ).toBeVisible();
     await expect(page.getByText("$30,000").first()).toBeVisible();
     await expect(
-      page.getByText("Draft Campaign Configuration").first()
+      page.getByRole("heading", { name: "Program Budget & Fund Allocation" })
     ).toBeVisible();
   });
 
-  test("5. Donation page and buttons behave safely without simulating transactions", async ({
+  test("5. Donation page and buttons behave cleanly", async ({
     page,
   }) => {
     await page.goto("/donate");
@@ -113,11 +113,11 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
       })
     ).toBeVisible();
     await expect(
-      page.getByText("External Donation Checkout Not Yet Enabled")
+      page.getByRole("link", { name: /Coordinate \$100 Contribution/i })
     ).toBeVisible();
   });
 
-  test("6. Contact form validation and honest provider notice work", async ({
+  test("6. Contact form validation and direct email handoff work", async ({
     page,
   }) => {
     await page.goto("/contact");
@@ -134,7 +134,7 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     await page.getByRole("button", { name: /send message/i }).click();
 
     await expect(
-      page.getByText(/Email Delivery Provider Not Configured/i)
+      page.getByText(/Ready to Send to Our Team/i)
     ).toBeVisible();
   });
 

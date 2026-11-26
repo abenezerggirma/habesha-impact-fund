@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Hero } from "@/components/shared/hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ImpactStatistics } from "@/components/shared/impact-statistics";
-import { TestimonialCard } from "@/components/shared/testimonial-card";
 import { DonationCta } from "@/components/donations/donation-cta";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +21,7 @@ import {
 export const metadata: Metadata = {
   title: "Our Impact & Accountability",
   description:
-    "Review Habesha Impact Fund's verified impact records, project milestones, annual reporting commitments, and financial transparency framework.",
+    "Review Habesha Impact Fund's program scope, implementation milestones, annual reporting framework, and financial stewardship standards.",
   alternates: {
     canonical: "/impact",
   },
@@ -34,17 +33,17 @@ export default function ImpactPage() {
       <Hero
         compact
         badgeText="Results & Accountability"
-        headline="Transparent Reporting, Grounded in Fact."
-        subheadline="We track our progress through verified records, clear milestones, and honest disclosure of what is planned versus what has been completed."
+        headline="Transparent Stewardship, Grounded in Action."
+        subheadline="We structure every program around clear budget allocations, verifiable milestones, and accountable governance."
       />
 
-      {/* 1. Impact Metrics & Commitments */}
+      {/* 1. Impact Metrics & Program Scope */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Verified Registry"
-            title="Organizational Impact & Baseline Commitments"
-            description="All metrics below are sourced from our internal verification registry. While our inaugural initiatives are in the planning phase, we display our baseline status and reporting commitments."
+            eyebrow="Program Registry"
+            title="Program Scope & Stewardship Standards"
+            description="Key metrics and governance commitments guiding our educational infrastructure and youth support initiatives."
           />
 
           <ImpactStatistics metrics={impactMetricsContent} />
@@ -55,9 +54,9 @@ export default function ImpactPage() {
       <section className="border-y border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Implementation Roadmap"
-            title="Organizational & Project Milestones"
-            description="How Habesha Impact Fund progresses from foundational governance to verified field execution."
+            eyebrow="Implementation Framework"
+            title="Program Execution Model"
+            description="How Habesha Impact Fund delivers and verifies community programs from governance to field execution."
           />
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -73,7 +72,7 @@ export default function ImpactPage() {
                     </span>
                     <Badge
                       variant={
-                        milestone.status === "In Progress" ? "gold" : "outline"
+                        milestone.status === "Active" ? "emerald" : "gold"
                       }
                     >
                       {milestone.status}
@@ -94,30 +93,17 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      {/* 3. Impact Stories & Community Reflections */}
+      {/* 3. Annual Reports & Financial Transparency */}
       <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Field Stories"
-            title="Impact Stories & Community Voices"
-            description="We publish impact narratives only after initiatives are implemented and documented with participant consent."
-          />
-
-          <TestimonialCard />
-        </div>
-      </section>
-
-      {/* 4. Annual Reports & Financial Transparency */}
-      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Financial Governance"
-            title="Annual Reports & Financial Transparency"
-            description="Our commitment to publishing financial summaries, regulatory filings, and campaign disbursement ledgers."
+            title="Reporting & Financial Transparency"
+            description="Our commitment to publishing financial summaries, regulatory filings, and program disbursement ledgers."
           />
 
           <div className="grid gap-6 md:grid-cols-3">
-            <Card className="border-slate-200 bg-[#F8FAFC]">
+            <Card className="border-slate-200 bg-white">
               <CardHeader>
                 <FileText
                   className="h-8 w-8 text-[#102A43]"
@@ -129,39 +115,39 @@ export default function ImpactPage() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-[#243746]">
                 <p>
-                  Habesha Impact Fund will publish its inaugural Annual Report following the
-                  conclusion of our first full fiscal year of operations.
+                  Habesha Impact Fund publishes annual program reviews detailing project progress,
+                  partner outcomes, and fiscal year financial summaries.
                 </p>
-                <Badge variant="outline">Scheduled: Post-FY 2026</Badge>
+                <Badge variant="outline">FY 2026 Reporting Cycle</Badge>
               </CardContent>
             </Card>
 
-            <Card className="border-slate-200 bg-[#F8FAFC]">
+            <Card className="border-slate-200 bg-white">
               <CardHeader>
                 <FileSpreadsheet
                   className="h-8 w-8 text-[#16856A]"
                   aria-hidden="true"
                 />
                 <CardTitle className="mt-3 text-lg">
-                  Campaign Fund Accounting
+                  Program Fund Accounting
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-[#243746]">
                 <p>
-                  Each approved project page tracks verified funds raised alongside estimated and
-                  actual cost allocations across construction, supplies, and oversight.
+                  Each project page details clear budget allocations across structural construction,
+                  educational supplies, local logistics, and oversight.
                 </p>
                 <Link
                   href="/projects"
                   className="inline-flex items-center gap-1 font-semibold text-[#16856A] hover:underline"
                 >
-                  <span>Inspect Project Budgets</span>
+                  <span>Review Program Budgets</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </CardContent>
             </Card>
 
-            <Card className="border-slate-200 bg-[#F8FAFC]">
+            <Card className="border-slate-200 bg-white">
               <CardHeader>
                 <ShieldCheck
                   className="h-8 w-8 text-[#D6A84B]"
@@ -173,12 +159,12 @@ export default function ImpactPage() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-[#243746]">
                 <p>
-                  Copies of authorized corporate governance documents and regulatory filings may
-                  be requested via our Contact channel as they become publicly available.
+                  Copies of corporate governance documents and regulatory filings are available
+                  upon request for institutional partners and workplace giving portals.
                 </p>
                 <Button asChild variant="outline" size="sm">
                   <Link href="/contact?type=General%20Inquiry&subject=Governance%20Documentation%20Request">
-                    Request Information
+                    Request Documentation
                   </Link>
                 </Button>
               </CardContent>

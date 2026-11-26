@@ -55,7 +55,7 @@ export default function AboutPage() {
               />
               <div className="mt-6 rounded-2xl border border-[#D6A84B]/40 bg-[#102A43] p-6 text-white">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#D6A84B]">
-                  Legal Incorporation Status
+                  Corporate Classification
                 </p>
                 <p className="mt-2 font-serif text-lg font-semibold">
                   {organizationContent.organizationType}
@@ -191,7 +191,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Governance & Stewardship"
-            title="Leadership and Governance"
+            title="Leadership and Governance Structure"
             description={organizationContent.governanceStatement}
           />
 
@@ -207,22 +207,17 @@ export default function AboutPage() {
       <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-200 bg-[#F8FAFC] p-8 sm:p-12">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#16856A]">
-                  <Scale className="h-4 w-4" aria-hidden="true" />
-                  <span>Transparency & Accountability</span>
-                </div>
-                <h2 className="font-serif text-2xl font-bold text-[#102A43] sm:text-3xl">
-                  Our Candor & Verification Pledge
-                </h2>
-                <p className="text-base leading-relaxed text-[#243746]">
-                  {organizationContent.transparencyCommitment}
-                </p>
+            <div className="max-w-3xl space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#16856A]">
+                <Scale className="h-4 w-4" aria-hidden="true" />
+                <span>Transparency & Accountability</span>
               </div>
-              <Badge variant="emerald" className="self-start lg:self-center">
-                Verified Content Architecture
-              </Badge>
+              <h2 className="font-serif text-2xl font-bold text-[#102A43] sm:text-3xl">
+                Our Stewardship Pledge
+              </h2>
+              <p className="text-base leading-relaxed text-[#243746]">
+                {organizationContent.transparencyCommitment}
+              </p>
             </div>
           </div>
 

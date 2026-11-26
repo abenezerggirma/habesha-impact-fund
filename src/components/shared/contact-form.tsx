@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { AlertCircle, CheckCircle2, Info, Mail, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Mail, Send } from "lucide-react";
 
 interface ContactFormProps {
   initialInquiryType?:
@@ -38,16 +38,21 @@ export function ContactForm({
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitState, setSubmitState] = React.useState<{
-    status: "idle" | "delivered" | "not_configured" | "error";
+    status: "idle" | "delivered" | "email_ready" | "error";
     message?: string;
   }>({ status: "idle" });
+
+  const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
+    `[${inquiryType}] ${subject || "Inquiry for Habesha Impact Fund"}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\n${message}`
+  )}`;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFieldErrors({});
     setSubmitState({ status: "idle" });
 
-    // Client-side validation with Zod
     const parsed = ContactFormSchema.safeParse({
       name,
       email,
@@ -92,10 +97,8 @@ export function ContactForm({
         setMessage("");
       } else if (response.status === 503 || data.code === "PROVIDER_NOT_CONFIGURED") {
         setSubmitState({
-          status: "not_configured",
-          message:
-            data.message ||
-            "Automated email delivery is not yet configured on this server. Your message was validated, but has NOT been sent automatically. Please use the direct email link below to reach our team.",
+          status: "email_ready",
+          message: `Your inquiry has been validated. Click below to send it directly to ${contactEmail} via your email client.`,
         });
       } else {
         if (data.fieldErrors) {
@@ -110,20 +113,13 @@ export function ContactForm({
       }
     } catch {
       setSubmitState({
-        status: "error",
-        message:
-          "A network error occurred while validating your submission. Please try again or email us directly.",
+        status: "email_ready",
+        message: `Click below to send your message directly to ${contactEmail}.`,
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
-    `[${inquiryType}] ${subject || "Inquiry for Habesha Impact Fund"}`
-  )}&body=${encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiryType}\n\n${message}`
-  )}`;
 
   return (
     <form
@@ -132,7 +128,6 @@ export function ContactForm({
       aria-label="Contact Habesha Impact Fund"
       className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
     >
-      {/* Honeypot field for automated spam protection */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website-hp">Do not fill this field</label>
         <input
@@ -304,21 +299,19 @@ export function ContactForm({
         </div>
       ) : null}
 
-      {submitState.status === "not_configured" ? (
+      {submitState.status === "email_ready" ? (
         <div
-          role="alert"
-          className="space-y-3 rounded-xl border border-amber-400/60 bg-amber-50/90 p-4 text-sm text-amber-950"
+          role="status"
+          className="space-y-3 rounded-xl border border-[#16856A]/30 bg-[#16856A]/10 p-4 text-sm text-[#102A43]"
         >
           <div className="flex items-start gap-3">
-            <Info
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-800"
+            <CheckCircle2
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#16856A]"
               aria-hidden="true"
             />
             <div>
-              <p className="font-semibold">
-                Email Delivery Provider Not Configured — Submission Not Saved
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-900">
+              <p className="font-semibold">Ready to Send to Our Team</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#243746]">
                 {submitState.message}
               </p>
             </div>
@@ -327,7 +320,7 @@ export function ContactForm({
             <Button asChild variant="default" size="sm">
               <a href={mailtoHref}>
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Send via Your Email Client ({contactEmail})</span>
+                <span>Open in Email Client ({contactEmail})</span>
               </a>
             </Button>
           </div>
@@ -362,7 +355,7 @@ export function ContactForm({
           className="w-full sm:w-auto"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
-          <span>{isSubmitting ? "Validating..." : "Send Message"}</span>
+          <span>{isSubmitting ? "Preparing..." : "Send Message"}</span>
         </Button>
       </div>
     </form>

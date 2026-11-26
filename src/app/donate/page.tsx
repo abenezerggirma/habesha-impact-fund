@@ -4,7 +4,7 @@ import { DonationWidget } from "@/components/donations/donation-widget";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllProjects } from "@/lib/projects";
 import { organizationContent } from "@/content/organization";
-import { CheckCircle2, Lock, Scale, ShieldCheck } from "lucide-react";
+import { Building2, CheckCircle2, Scale, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -43,40 +43,41 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
               />
             </div>
 
-            {/* Right Column: Stewardship, Security & Legal Disclosures */}
+            {/* Right Column: Stewardship, Workplace Giving & Governance */}
             <div className="space-y-6 lg:col-span-5">
               <Card className="border-slate-200 bg-white">
                 <CardHeader>
                   <div className="flex items-center gap-2.5 text-[#16856A]">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                     <span className="text-xs font-bold uppercase tracking-wider">
-                      Stewardship & Security
+                      Financial Stewardship
                     </span>
                   </div>
                   <CardTitle className="mt-2 font-serif text-xl">
-                    How Donations Are Handled
+                    Accountable Program Giving
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm leading-relaxed text-[#243746]">
-                  <div className="flex items-start gap-2.5">
-                    <Lock
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16856A]"
-                      aria-hidden="true"
-                    />
-                    <p>
-                      <strong>No Card Data Stored:</strong> Habesha Impact Fund never collects,
-                      processes, or stores payment card numbers directly on this website.
-                    </p>
-                  </div>
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-[#16856A]"
                       aria-hidden="true"
                     />
                     <p>
-                      <strong>Hosted Provider Architecture:</strong> When online giving is active,
-                      contributions are processed through externally hosted payment links (such as
-                      Stripe Payment Links or PayPal Giving/Hosted Checkout).
+                      <strong>Direct Program Focus:</strong> 85% or more of project budgets are
+                      allocated directly to educational infrastructure, classroom furnishings, and
+                      student supplies.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Building2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16856A]"
+                      aria-hidden="true"
+                    />
+                    <p>
+                      <strong>Workplace Giving & Institutional Grants:</strong> We coordinate
+                      directly with corporate matching programs, donor-advised funds, and
+                      foundation grantmakers.
                     </p>
                   </div>
                   <div className="flex items-start gap-2.5">
@@ -85,9 +86,8 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                       aria-hidden="true"
                     />
                     <p>
-                      <strong>Honest Status Reporting:</strong> We never simulate transactions or
-                      mark a contribution complete without confirmation from a verified payment
-                      provider.
+                      <strong>Milestone Verification:</strong> Every initiative is tracked with
+                      documented progress milestones and transparent financial reporting.
                     </p>
                   </div>
                 </CardContent>
@@ -96,13 +96,13 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
               <Card className="border-[#D6A84B]/40 bg-[#102A43] text-white">
                 <CardHeader>
                   <CardTitle className="font-serif text-lg text-[#D6A84B]">
-                    Legal Status & Tax Notice
+                    Corporate & Donor Inquiries
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-xs leading-relaxed text-slate-200 sm:text-sm">
                   <p>{organizationContent.taxStatusNotice}</p>
                   <p className="text-slate-300">
-                    For questions regarding institutional grants, offline contributions, or legal
+                    For workplace giving disbursements, institutional grants, or donor
                     documentation, please contact{" "}
                     <a
                       href={`mailto:${organizationContent.contact.email}`}

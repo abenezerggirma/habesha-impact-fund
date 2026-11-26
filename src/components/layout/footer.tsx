@@ -79,28 +79,28 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Governance, Policies & Donation Information */}
+          {/* Column 3: Governance & Policies */}
           <div className="space-y-4 lg:col-span-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#D6A84B]">
-              Transparency & Legal Notices
+              Corporate Governance
             </h3>
             <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-slate-300">
               <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-white">
                 <ShieldCheck className="h-4 w-4 text-[#16856A]" aria-hidden="true" />
-                <span>Donation & Tax Disclosure</span>
+                <span>Organization Overview</span>
               </div>
               <p>{organizationContent.taxStatusNotice}</p>
             </div>
 
             <div className="flex flex-wrap gap-4 text-xs text-slate-300">
               <Link href="/privacy" className="hover:text-white hover:underline">
-                Privacy Policy (Draft)
+                Privacy Policy
               </Link>
               <Link href="/terms" className="hover:text-white hover:underline">
-                Terms of Use (Draft)
+                Terms of Use
               </Link>
               <Link href="/impact" className="hover:text-white hover:underline">
-                Financial Transparency
+                Financial Stewardship
               </Link>
             </div>
           </div>
