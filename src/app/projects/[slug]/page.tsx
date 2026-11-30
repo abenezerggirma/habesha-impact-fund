@@ -210,6 +210,37 @@ export default async function ProjectDetailPage({
               ) : null}
             </div>
 
+            {/* Program Video (when configured) */}
+            {project.videoUrl ? (
+              <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+                <h2 className="font-serif text-2xl font-bold text-[#102A43]">
+                  Program Video Overview
+                </h2>
+                <div className="aspect-video w-full overflow-hidden rounded-xl bg-[#102A43]">
+                  {project.videoUrl.includes("youtube.com") ||
+                  project.videoUrl.includes("youtu.be") ? (
+                    <iframe
+                      src={project.videoUrl}
+                      title={`${project.title} video`}
+                      className="h-full w-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video
+                      src={project.videoUrl}
+                      controls
+                      playsInline
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+                {project.videoCaption ? (
+                  <p className="text-xs text-slate-600">{project.videoCaption}</p>
+                ) : null}
+              </div>
+            ) : null}
+
             {/* Program Gallery */}
             <ImageGallery
               images={project.galleryImages}

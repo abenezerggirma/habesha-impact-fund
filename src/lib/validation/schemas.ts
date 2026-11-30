@@ -62,6 +62,8 @@ export const ProjectSchema = z.object({
   isFeatured: z.boolean(),
   coverImage: ImageAssetSchema,
   galleryImages: z.array(ImageAssetSchema),
+  videoUrl: z.string().optional(),
+  videoCaption: z.string().optional(),
   problemStatement: z.string().min(10),
   proposedSolution: z.string().min(10),
   beneficiaries: z.string().min(10),

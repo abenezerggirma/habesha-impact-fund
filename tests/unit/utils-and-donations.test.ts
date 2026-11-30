@@ -15,26 +15,26 @@ describe("Unit Tests: Currency Formatting & Fundraising Progress", () => {
   it("formats donation amounts accurately in USD", () => {
     expect(formatCurrency(25)).toBe("$25");
     expect(formatCurrency(1000)).toBe("$1,000");
-    expect(formatCurrency(30000)).toBe("$30,000");
+    expect(formatCurrency(25000)).toBe("$25,000");
     expect(formatCurrency(0)).toBe("$0");
     expect(formatCurrency(-50)).toBe("$0");
     expect(formatCurrency(Number.NaN)).toBe("$0");
   });
 
   it("calculates fundraising progress accurately for verified and unverified amounts", () => {
-    const unverified = calculateFundraisingProgress(30000, null);
+    const unverified = calculateFundraisingProgress(25000, null);
     expect(unverified.hasVerifiedAmount).toBe(false);
     expect(unverified.verifiedRaised).toBe(0);
     expect(unverified.percentage).toBe(0);
     expect(unverified.displayPercentage).toBe(0);
-    expect(unverified.remainingAmount).toBe(30000);
+    expect(unverified.remainingAmount).toBe(25000);
 
-    const partial = calculateFundraisingProgress(10000, 2500);
+    const partial = calculateFundraisingProgress(20000, 5000);
     expect(partial.hasVerifiedAmount).toBe(true);
-    expect(partial.verifiedRaised).toBe(2500);
+    expect(partial.verifiedRaised).toBe(5000);
     expect(partial.percentage).toBe(25);
     expect(partial.displayPercentage).toBe(25);
-    expect(partial.remainingAmount).toBe(7500);
+    expect(partial.remainingAmount).toBe(15000);
 
     const exceeded = calculateFundraisingProgress(10000, 12500);
     expect(exceeded.percentage).toBe(125);
@@ -51,41 +51,44 @@ describe("Unit Tests: Project Filtering & Content Validation", () => {
     expect(result.metricErrors).toEqual([]);
   });
 
-  it("includes both required project configurations with accurate targets", () => {
+  it("includes all three core project configurations with accurate targets", () => {
     const all = getAllProjects();
-    expect(all.length).toBe(2);
+    expect(all.length).toBe(3);
 
-    const classroom = all.find(
-      (p) => p.slug === "classroom-construction-in-ethiopia"
-    );
-    expect(classroom).toBeDefined();
-    expect(classroom?.category).toBe("Education");
-    expect(classroom?.goal).toBe(30000);
-    expect(classroom?.publicationStatus).toBe("published");
-    expect(classroom?.status).toBe("Fundraising");
+    const sponsorChild = all.find((p) => p.slug === "sponsor-a-child");
+    expect(sponsorChild).toBeDefined();
+    expect(sponsorChild?.category).toBe("Children and Youth");
+    expect(sponsorChild?.goal).toBe(25000);
+    expect(sponsorChild?.publicationStatus).toBe("published");
+    expect(sponsorChild?.status).toBe("Fundraising");
 
-    const children = all.find(
-      (p) => p.slug === "supporting-children-in-need"
+    const streetOutreach = all.find(
+      (p) => p.slug === "homeless-street-outreach"
     );
-    expect(children).toBeDefined();
-    expect(children?.category).toBe("Children and Youth");
-    expect(children?.goal).toBe(10000);
-    expect(children?.publicationStatus).toBe("published");
-    expect(children?.status).toBe("Fundraising");
+    expect(streetOutreach).toBeDefined();
+    expect(streetOutreach?.category).toBe("Humanitarian Assistance");
+    expect(streetOutreach?.goal).toBe(20000);
+
+    const mothersBusiness = all.find(
+      (p) => p.slug === "empowering-vulnerable-mothers"
+    );
+    expect(mothersBusiness).toBeDefined();
+    expect(mothersBusiness?.category).toBe("Community Development");
+    expect(mothersBusiness?.goal).toBe(25000);
   });
 
   it("filters projects by category, status, and search query", () => {
-    const eduOnly = filterProjects(projectsContent, {
-      category: "Education",
-    });
-    expect(eduOnly.length).toBe(1);
-    expect(eduOnly[0].slug).toBe("classroom-construction-in-ethiopia");
-
     const youthOnly = filterProjects(projectsContent, {
       category: "Children and Youth",
     });
     expect(youthOnly.length).toBe(1);
-    expect(youthOnly[0].slug).toBe("supporting-children-in-need");
+    expect(youthOnly[0].slug).toBe("sponsor-a-child");
+
+    const humanitarianOnly = filterProjects(projectsContent, {
+      category: "Humanitarian Assistance",
+    });
+    expect(humanitarianOnly.length).toBe(1);
+    expect(humanitarianOnly[0].slug).toBe("homeless-street-outreach");
 
     const completedOnly = filterProjects(projectsContent, {
       status: "Completed",
@@ -93,9 +96,10 @@ describe("Unit Tests: Project Filtering & Content Validation", () => {
     expect(completedOnly.length).toBe(0);
 
     const searchMatch = filterProjects(projectsContent, {
-      searchQuery: "classroom",
+      searchQuery: "mothers",
     });
     expect(searchMatch.length).toBe(1);
+    expect(searchMatch[0].slug).toBe("empowering-vulnerable-mothers");
   });
 });
 
@@ -160,12 +164,12 @@ describe("Unit Tests: Donation Link Configuration & Validation", () => {
     const projResolution = resolveDonationCheckout({
       amount: 100,
       frequency: "one-time",
-      designation: "classroom-construction-in-ethiopia",
+      designation: "sponsor-a-child",
     });
 
     expect(projResolution.isConfigured).toBe(true);
     expect(projResolution.checkoutUrl).toBe(
-      "https://donate.stripe.com/test_habesha_general?amount=100&campaign=classroom-construction-in-ethiopia"
+      "https://donate.stripe.com/test_habesha_general?amount=100&campaign=sponsor-a-child"
     );
   });
 });

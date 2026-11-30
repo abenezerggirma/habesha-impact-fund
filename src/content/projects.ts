@@ -2,179 +2,268 @@ import { Project } from "@/types";
 
 export const projectsContent: Project[] = [
   {
-    id: "proj-classroom-construction-ethiopia",
-    slug: "classroom-construction-in-ethiopia",
-    title: "Classroom Construction in Ethiopia",
+    id: "proj-sponsor-a-child",
+    slug: "sponsor-a-child",
+    title: "Sponsor a Child",
     shortDescription:
-      "Constructing safe, weather-resilient classroom facilities and furnishing essential learning spaces for underserved students in Ethiopia.",
+      "Supporting vulnerable, orphaned, and displaced children in Ethiopia with essential nutrition, clothing, healthcare, and school supplies so they can thrive within family care.",
     description:
-      "This educational infrastructure initiative addresses overcrowded and structurally inadequate learning spaces in underserved Ethiopian communities. The program focuses on constructing durable classrooms, providing student desks and chalkboards, and establishing safe facilities to support primary and secondary learners.",
-    category: "Education",
-    location: "Ethiopia",
-    goal: 30000,
-    verifiedAmountRaised: null,
-    status: "Fundraising",
-    publicationStatus: "published",
-    isFeatured: true,
-    coverImage: {
-      src: "/images/projects/classroom-construction.svg",
-      alt: "Architectural elevation of a bright, durable community school classroom in Ethiopia with desks and natural light",
-      caption:
-        "Architectural elevation and structural layout for the Classroom Construction initiative.",
-      width: 1200,
-      height: 800,
-    },
-    galleryImages: [
-      {
-        src: "/images/projects/classroom-construction.svg",
-        alt: "Architectural elevation showing classroom layout and natural ventilation",
-        caption: "Weather-resilient masonry and ventilated roof structure.",
-        width: 1200,
-        height: 800,
-      },
-      {
-        src: "/images/projects/education-supplies.svg",
-        alt: "Classroom desks, chalkboard, and learning materials for students",
-        caption: "Essential classroom furnishings and instructional fixtures.",
-        width: 1200,
-        height: 800,
-      },
-    ],
-    problemStatement:
-      "In many rural and peri-urban areas of Ethiopia, students attend school in overcrowded or deteriorating structures that lack adequate seating, weather protection, and basic learning materials. These physical barriers disrupt instruction during seasonal rains and limit educational continuity.",
-    proposedSolution:
-      "Partner with local educational authorities and vetted construction teams to build and equip structurally sound classrooms with durable seating, writing surfaces, and natural lighting—designed for long-term maintenance by the local school community.",
-    beneficiaries:
-      "Primary and secondary school students and educators in underserved Ethiopian communities requiring safe, permanent instructional facilities.",
-    projectGoals: [
-      "Complete site engineering assessment and local educational partnership agreements.",
-      "Construct weather-resilient classroom space built to local structural and safety standards.",
-      "Equip classrooms with student desks, benches, instructor stations, and chalkboards.",
-      "Publish milestone engineering reviews, cost breakdowns, and post-construction verification updates.",
-    ],
-    transparencyNotes:
-      "Funds allocated to this initiative are managed through milestone-based disbursements tied directly to site preparation, structural construction, classroom furnishing, and quality inspection.",
-    implementationPartner: "Local Educational & Construction Stewards",
-    fundAllocation: [
-      {
-        category: "Structural Construction & Materials",
-        percentage: 65,
-        description:
-          "Foundation, masonry, roofing, doors, windows, and skilled local construction labor.",
-      },
-      {
-        category: "Classroom Furnishings & Equipment",
-        percentage: 20,
-        description:
-          "Student desks, seating benches, chalkboards, and instructional fixtures.",
-      },
-      {
-        category: "Site Assessment, Permits & Engineering Oversight",
-        percentage: 10,
-        description:
-          "Site evaluation, local compliance, and milestone quality inspections.",
-      },
-      {
-        category: "Project Documentation & Reporting",
-        percentage: 5,
-        description:
-          "Financial accounting, progress documentation, and donor impact reporting.",
-      },
-    ],
-    donationLink: process.env.NEXT_PUBLIC_DONATION_CLASSROOM_URL || "",
-    updates: [
-      {
-        id: "upd-classroom-01",
-        projectId: "proj-classroom-construction-ethiopia",
-        date: "2026-11-01",
-        title: "Initiative Scope & Budget Framework Established",
-        content:
-          "Habesha Impact Fund has established the $30,000 budget framework and architectural specifications for our flagship Classroom Construction initiative in Ethiopia, prioritizing durable local masonry, natural lighting, and full classroom furnishing.",
-      },
-    ],
-  },
-  {
-    id: "proj-supporting-children-in-need",
-    slug: "supporting-children-in-need",
-    title: "Supporting Children in Need",
-    shortDescription:
-      "Providing essential educational supplies, school readiness kits, and basic well-being resources for vulnerable children in Ethiopia.",
-    description:
-      "This program supports vulnerable and underserved children by removing everyday barriers to school attendance and healthy development. The initiative delivers comprehensive student learning kits, uniform and clothing assistance, and community-based child support resources through local school and community partners.",
+      "Inspired by community-rooted child sponsorship models, our Sponsor a Child program provides sustained financial, educational, and basic-needs support for children in Ethiopia who have lost parents or face severe economic hardship. Rather than separating children from their communities, this initiative empowers extended family members and guardians to keep children safely at home and enrolled in school.",
     category: "Children and Youth",
-    location: "Ethiopia",
-    goal: 10000,
+    location: "Ethiopia (Underserved Urban & Rural Communities)",
+    goal: 25000,
     verifiedAmountRaised: null,
     status: "Fundraising",
     publicationStatus: "published",
     isFeatured: true,
     coverImage: {
-      src: "/images/projects/supporting-children.svg",
-      alt: "Editorial illustration representing educational supplies, books, and care packages for children",
+      src: "/images/projects/sponsor-a-child.svg",
+      alt: "Sponsor a Child program illustration depicting family care, education, and child well-being",
       caption:
-        "Program overview: Student learning kits and essential child support resources.",
+        "Sponsor a Child: Keeping vulnerable children in school and supported within caring family homes.",
       width: 1200,
       height: 800,
     },
     galleryImages: [
+      {
+        src: "/images/projects/sponsor-a-child.svg",
+        alt: "Child sponsorship and family guardian support overview",
+        caption:
+          "Holistic child sponsorship covering nutrition, school enrollment, and guardian household stability.",
+        width: 1200,
+        height: 800,
+      },
       {
         src: "/images/projects/supporting-children.svg",
-        alt: "School books, notebooks, and essential child support kits",
-        caption: "Student learning kits and foundational educational materials.",
+        alt: "Educational kits, books, and learning supplies for sponsored students",
+        caption:
+          "School uniforms, notebooks, and foundational educational materials for sponsored children.",
         width: 1200,
         height: 800,
       },
     ],
     problemStatement:
-      "Children from economically vulnerable households often face compounding obstacles—including lack of notebooks, uniforms, writing supplies, and basic daily necessities—that prevent consistent school participation and hinder overall well-being.",
+      "Across underserved regions of Ethiopia, children who have lost one or both parents or whose families face displacement and extreme poverty are at high risk of dropping out of school, experiencing malnutrition, and losing stable family care.",
     proposedSolution:
-      "Coordinate with accountable local community organizations and school administrators to distribute essential student learning kits, school readiness supplies, and targeted child assistance packages directly where need is greatest.",
+      "Provide structured, recurring household and educational support delivered through vetted local community partners directly to the child's guardian—covering food staples, school uniforms, books, and basic medical care so the child remains safely in school.",
     beneficiaries:
-      "Underserved school-aged children and youth facing economic hardship in Ethiopian partner communities.",
+      "Orphaned, displaced, and economically vulnerable children in Ethiopia living with extended family members or single-parent guardians.",
     projectGoals: [
-      "Coordinate distribution protocols with local school administrators and child-welfare partners.",
-      "Procure essential school supplies—including notebooks, stationery, backpacks, and foundational learning materials—locally to support community vendors.",
-      "Provide targeted basic needs and uniform support to help vulnerable students remain enrolled in school.",
-      "Document distribution records and publish post-delivery reports for supporters.",
+      "Provide consistent monthly food, clothing, and basic healthcare support for sponsored children.",
+      "Cover school uniforms, notebooks, stationery, and educational expenses to ensure uninterrupted school attendance.",
+      "Support extended family guardians directly through accountable local partner disbursements.",
+      "Maintain transparent progress tracking and annual educational updates for supporters.",
     ],
     transparencyNotes:
-      "Program funds are dedicated directly to procuring and distributing educational kits and essential child support supplies with documented inventory handoffs.",
-    implementationPartner: "Community School & Youth Welfare Partners",
+      "Sponsorship and program funds are batched and disbursed through vetted local partners directly to guardian households and school supply coordinators, with documented verification at every distribution cycle.",
+    implementationPartner: "Local Child Welfare & Community Stewards",
     fundAllocation: [
       {
-        category: "School Kits & Educational Supplies",
+        category: "Direct Guardian & Child Living Support (Food & Basic Needs)",
         percentage: 55,
         description:
-          "Notebooks, stationery, backpacks, school uniforms, and reading materials.",
+          "Monthly nutritional staples, household necessities, and clothing for the sponsored child.",
       },
       {
-        category: "Child Well-Being & Basic Assistance",
-        percentage: 30,
+        category: "School Enrollment, Uniforms & Learning Supplies",
+        percentage: 25,
         description:
-          "Essential hygiene items and community-coordinated nutritional support.",
+          "School uniforms, shoes, backpacks, exercise books, and instructional materials.",
       },
       {
-        category: "Local Distribution & Partner Coordination",
+        category: "Basic Healthcare & Hygiene Support",
         percentage: 10,
         description:
-          "Local transport, safe storage, and partner distribution logistics.",
+          "Essential medical checkups, medication, and personal hygiene supplies.",
       },
       {
-        category: "Verification & Impact Reporting",
-        percentage: 5,
+        category: "Local Partner Coordination & Verification",
+        percentage: 10,
         description:
-          "Inventory verification and transparent donor reporting.",
+          "Family intake verification, guardian account transfers, and well-being follow-ups.",
       },
     ],
     donationLink: process.env.NEXT_PUBLIC_DONATION_CHILDREN_URL || "",
     updates: [
       {
-        id: "upd-children-01",
-        projectId: "proj-supporting-children-in-need",
-        date: "2026-11-01",
-        title: "Program Blueprint & Allocation Structure Finalized",
+        id: "upd-sponsor-child-01",
+        projectId: "proj-sponsor-a-child",
+        date: "2026-11-15",
+        title: "Sponsor a Child Program Framework Established",
         content:
-          "The $10,000 program allocation structure for Supporting Children in Need has been established, focusing 85% of program funds directly on student learning kits, uniforms, and essential child well-being supplies.",
+          "Habesha Impact Fund has structured the $25,000 Sponsor a Child initiative to provide holistic nutrition, school readiness, and guardian support for vulnerable children across underserved Ethiopian communities.",
+      },
+    ],
+  },
+  {
+    id: "proj-homeless-street-outreach",
+    slug: "homeless-street-outreach",
+    title: "Homeless Street Outreach & Dignity Program",
+    shortDescription:
+      "Restoring dignity to unhoused individuals living on the streets through mobile hygiene and cleanup, fresh clothing, hot meals, and compassionate care.",
+    description:
+      "Our Homeless Street Outreach & Dignity Program brings immediate, compassionate care to vulnerable individuals living on the streets in Ethiopia. Through organized street outreach events, our teams and local volunteers provide mobile washing and grooming services, haircuts, clean clothing and shoes, nourishing hot meals, and basic medical first-aid—affirming the humanity and dignity of every person.",
+    category: "Humanitarian Assistance",
+    location: "Ethiopia (Underserved Urban & Rural Communities)",
+    goal: 20000,
+    verifiedAmountRaised: null,
+    status: "Fundraising",
+    publicationStatus: "published",
+    isFeatured: true,
+    coverImage: {
+      src: "/images/projects/homeless-street-outreach.svg",
+      alt: "Homeless Street Outreach program pillars: Hygiene and Cleanup, Fresh Clothing, and Hot Meals",
+      caption:
+        "Restoring human dignity on the streets through hygiene care, clean clothing, and nourishing food.",
+      width: 1200,
+      height: 800,
+    },
+    galleryImages: [
+      {
+        src: "/images/projects/homeless-street-outreach.svg",
+        alt: "Overview of mobile hygiene, fresh clothing, and meal distribution",
+        caption:
+          "Integrated street outreach combining personal cleanup, fresh apparel, and hot meals.",
+        width: 1200,
+        height: 800,
+      },
+    ],
+    problemStatement:
+      "Unhoused children, youth, and adults living on the streets face severe deprivation—lacking access to clean water for washing, clean clothes, daily nutrition, and basic healthcare, which deepens social isolation and health risks.",
+    proposedSolution:
+      "Organize recurring mobile street outreach drives that provide warm water washing, haircuts and personal grooming, a complete change of clean clothing and footwear, hot nutritious meals, and pathways to community rehabilitation services.",
+    beneficiaries:
+      "Homeless individuals, street-connected youth, and destitute elderly adults living on the streets in underserved Ethiopian communities.",
+    projectGoals: [
+      "Deliver mobile hygiene, grooming, and personal cleanup services to unhoused individuals.",
+      "Distribute clean clothing sets, undergarments, blankets, and durable footwear.",
+      "Serve freshly prepared, nutritious meals and clean drinking water during outreach operations.",
+      "Provide basic medical care, wound dressing, and referrals to local shelter and social support partners.",
+    ],
+    transparencyNotes:
+      "90% of outreach funds go directly toward food preparation, hygiene supplies, clothing procurement, and basic medical kits used during street outreach drives.",
+    implementationPartner: "Local Humanitarian Outreach Volunteers & Community Stewards",
+    fundAllocation: [
+      {
+        category: "Hot Meals, Clean Water & Nutritional Packages",
+        percentage: 40,
+        description:
+          "Freshly prepared meals, high-protein food packs, and clean water for outreach participants.",
+      },
+      {
+        category: "Fresh Clothing, Footwear & Blankets",
+        percentage: 30,
+        description:
+          "New and clean clothing, shoes, warm jackets, and sleeping blankets.",
+      },
+      {
+        category: "Mobile Hygiene, Grooming & First-Aid Supplies",
+        percentage: 20,
+        description:
+          "Soap, towels, grooming equipment, sanitation supplies, and basic medical first-aid.",
+      },
+      {
+        category: "Outreach Logistics & Follow-Up Coordination",
+        percentage: 10,
+        description:
+          "Mobile station transport and coordination with local social care services.",
+      },
+    ],
+    donationLink: "",
+    updates: [
+      {
+        id: "upd-street-outreach-01",
+        projectId: "proj-homeless-street-outreach",
+        date: "2026-11-15",
+        title: "Street Outreach & Dignity Program Launched",
+        content:
+          "Habesha Impact Fund has established the $20,000 Homeless Street Outreach & Dignity Program to deliver mobile hygiene cleanup, fresh clothing, and hot meals to unhoused individuals in Ethiopia.",
+      },
+    ],
+  },
+  {
+    id: "proj-empowering-vulnerable-mothers",
+    slug: "empowering-vulnerable-mothers",
+    title: "Empowering Vulnerable Mothers Through Small Business",
+    shortDescription:
+      "Enabling impoverished mothers to transition out of street begging into self-sustaining small businesses through seed capital, equipment, and mentorship.",
+    description:
+      "Many destitute mothers turn to street begging simply because they lack the modest startup capital or tools needed to earn a livelihood for their children. This economic empowerment program helps vulnerable mothers leave the streets permanently by providing micro-business seed grants, essential equipment (such as baking appliances, market stall supplies, or artisanal tools), initial inventory, and practical mentorship so they can generate steady income and sustain their families with dignity.",
+    category: "Community Development",
+    location: "Ethiopia (Underserved Urban & Rural Communities)",
+    goal: 25000,
+    verifiedAmountRaised: null,
+    status: "Fundraising",
+    publicationStatus: "published",
+    isFeatured: true,
+    coverImage: {
+      src: "/images/projects/empowering-mothers-business.svg",
+      alt: "Illustration of a community micro-enterprise market stall empowering vulnerable mothers",
+      caption:
+        "From street survival to self-reliance: equipping mothers with the tools and capital to run their own small businesses.",
+      width: 1200,
+      height: 800,
+    },
+    galleryImages: [
+      {
+        src: "/images/projects/empowering-mothers-business.svg",
+        alt: "Micro-enterprise startup kits and small business stall overview",
+        caption:
+          "Seed capital, equipment, and startup inventory tailored to each mother's trade and local market.",
+        width: 1200,
+        height: 800,
+      },
+    ],
+    problemStatement:
+      "Single and impoverished mothers without access to formal employment or credit are often forced into begging on the streets with their young children just to survive day-to-day, trapping the entire family in generational poverty.",
+    proposedSolution:
+      "Partner with each participating mother to identify a viable local trade—such as food preparation, injera baking, coffee/tea service, produce vending, or small retail—and provide the startup equipment, initial working capital, and transitional family food support while her business takes root.",
+    beneficiaries:
+      "Impoverished and street-dependent mothers and their dependent children in underserved Ethiopian communities.",
+    projectGoals: [
+      "Provide tailored micro-enterprise seed grants and trade equipment for vulnerable mothers.",
+      "Supply initial inventory and working capital so mothers can begin earning daily income immediately.",
+      "Offer transitional food and basic household stabilization during the first months of business launch.",
+      "Follow up with mentorship, basic bookkeeping guidance, and peer community support to ensure long-term self-sustainability.",
+    ],
+    transparencyNotes:
+      "85% of program contributions directly fund micro-business startup equipment, working capital grants, and transitional household stabilization for participating mothers.",
+    implementationPartner: "Local Women's Economic Empowerment & Community Coordinators",
+    fundAllocation: [
+      {
+        category: "Micro-Enterprise Seed Capital & Trade Equipment",
+        percentage: 55,
+        description:
+          "Direct purchase of business tools, cooking/baking equipment, market stall fixtures, and startup inventory.",
+      },
+      {
+        category: "Transitional Family Food & Rent Stabilization",
+        percentage: 25,
+        description:
+          "Short-term food and shelter support so mothers can focus on launching their business off the street.",
+      },
+      {
+        category: "Business Skills Training & Local Mentorship",
+        percentage: 10,
+        description:
+          "Practical coaching on pricing, savings, inventory management, and customer service.",
+      },
+      {
+        category: "Program Oversight & Progress Documentation",
+        percentage: 10,
+        description:
+          "Participant assessment, equipment procurement verification, and follow-up impact tracking.",
+      },
+    ],
+    donationLink: "",
+    updates: [
+      {
+        id: "upd-mothers-business-01",
+        projectId: "proj-empowering-vulnerable-mothers",
+        date: "2026-11-15",
+        title: "Mothers Small Business & Self-Reliance Initiative Established",
+        content:
+          "Habesha Impact Fund has launched the $25,000 Empowering Vulnerable Mothers Through Small Business program to help mothers transition out of begging into sustainable livelihoods.",
       },
     ],
   },

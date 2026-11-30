@@ -20,34 +20,33 @@ import {
   HeartHandshake,
   LineChart,
   Megaphone,
-  School,
   Sparkles,
   Users,
 } from "lucide-react";
 
 const focusPillars = [
   {
-    title: "Educational Infrastructure",
+    title: "Sponsor a Child",
     description:
-      "Supporting classroom construction, durable furnishings, and safe learning spaces for students in underserved communities.",
-    icon: School,
-  },
-  {
-    title: "Support for Underserved Children",
-    description:
-      "Providing foundational learning kits, school supplies, and community-coordinated support that helps children stay in school.",
+      "Supporting orphaned, displaced, and vulnerable children with nutrition, clothing, school supplies, and guardian family care.",
     icon: BookOpen,
   },
   {
-    title: "Community Development",
+    title: "Homeless Street Outreach",
     description:
-      "Investing in practical, locally guided programs that strengthen community resilience in Ethiopia and within the diaspora.",
+      "Restoring human dignity to unhoused individuals through mobile hygiene and cleanup, fresh clothing, and hot nutritious meals.",
+    icon: HandHeart,
+  },
+  {
+    title: "Empowering Vulnerable Mothers",
+    description:
+      "Enabling impoverished mothers to transition out of street begging by starting self-sustaining small businesses.",
     icon: Users,
   },
   {
     title: "Accountable Partnerships",
     description:
-      "Collaborating with vetted charitable organizations and local stewards committed to milestone-based transparency.",
+      "Collaborating with vetted local stewards and community coordinators committed to milestone-based transparency.",
     icon: Handshake,
   },
 ];
@@ -199,7 +198,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Featured Initiatives"
               title="Core Charitable Programs"
-              description="Explore our signature programs focused on constructing resilient school classrooms and providing foundational learning resources for underserved children in Ethiopia."
+              description="Explore our signature humanitarian and community empowerment initiatives in Ethiopia: Sponsor a Child, Homeless Street Outreach, and Empowering Vulnerable Mothers Through Small Business."
             />
             <div className="shrink-0">
               <Button asChild variant="outline">

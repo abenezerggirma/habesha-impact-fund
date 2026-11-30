@@ -54,6 +54,8 @@ export interface Project {
   isFeatured: boolean;
   coverImage: ImageAsset;
   galleryImages: ImageAsset[];
+  videoUrl?: string;
+  videoCaption?: string;
   problemStatement: string;
   proposedSolution: string;
   beneficiaries: string;

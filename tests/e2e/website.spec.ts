@@ -17,10 +17,17 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
       page.getByRole("link", { name: "Explore Our Mission" }).first()
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Classroom Construction in Ethiopia" })
+      page.getByRole("link", { name: "Sponsor a Child" })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Supporting Children in Need" })
+      page.getByRole("link", {
+        name: "Homeless Street Outreach & Dignity Program",
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", {
+        name: "Empowering Vulnerable Mothers Through Small Business",
+      })
     ).toBeVisible();
   });
 
@@ -74,30 +81,35 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     ).toBeVisible();
 
     const categorySelect = page.locator("#category-filter");
-    await categorySelect.selectOption("Education");
+    await categorySelect.selectOption("Children and Youth");
     await expect(
-      page.getByRole("link", { name: "Classroom Construction in Ethiopia" })
+      page.getByRole("link", { name: "Sponsor a Child" })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Supporting Children in Need" })
+      page.getByRole("link", {
+        name: "Homeless Street Outreach & Dignity Program",
+      })
     ).not.toBeVisible();
 
     await categorySelect.selectOption("All");
     await expect(
-      page.getByRole("link", { name: "Supporting Children in Need" })
+      page.getByRole("link", {
+        name: "Homeless Street Outreach & Dignity Program",
+      })
     ).toBeVisible();
   });
 
   test("4. Individual project detail pages load with budget allocations and fundraising panels", async ({
     page,
   }) => {
-    await page.goto("/projects/classroom-construction-in-ethiopia");
+    await page.goto("/projects/sponsor-a-child");
     await expect(
       page.getByRole("heading", {
-        name: "Classroom Construction in Ethiopia",
+        name: "Sponsor a Child",
+        exact: true,
       })
     ).toBeVisible();
-    await expect(page.getByText("$30,000").first()).toBeVisible();
+    await expect(page.getByText("$25,000").first()).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Program Budget & Fund Allocation" })
     ).toBeVisible();
@@ -126,10 +138,10 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
 
     await page.fill("#contact-name", "Selam Tesfaye");
     await page.fill("#contact-email", "selam@example.org");
-    await page.fill("#contact-subject", "Volunteer Inquiry for Engineering");
+    await page.fill("#contact-subject", "Volunteer Inquiry for Outreach");
     await page.fill(
       "#contact-message",
-      "I would love to contribute civil engineering review for the classroom construction initiative."
+      "I would love to help coordinate street outreach supplies and family sponsorship support."
     );
     await page.getByRole("button", { name: /send message/i }).click();
 

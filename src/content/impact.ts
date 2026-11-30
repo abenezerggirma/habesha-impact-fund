@@ -4,32 +4,32 @@ export const impactMetricsContent: ImpactMetric[] = [
   {
     id: "metric-projects-supported",
     metricName: "Core Program Initiatives",
-    value: "2 Initiatives",
+    value: "3 Initiatives",
     reportingPeriod: "2026 Program Cycle",
     source: "Program Registry",
     verificationStatus: "verified",
     description:
-      "Focused on Classroom Construction in Ethiopia and Supporting Children in Need with structured implementation plans.",
+      "Focused on Sponsor a Child, Homeless Street Outreach & Dignity, and Empowering Vulnerable Mothers Through Small Business.",
   },
   {
     id: "metric-communities-reached",
     metricName: "Combined Program Target",
-    value: "$40,000",
+    value: "$70,000",
     reportingPeriod: "2026 Program Cycle",
     source: "Approved Program Budgets",
     verificationStatus: "verified",
     description:
-      "Initial funding targets combining $30,000 for educational infrastructure and $10,000 for youth educational supplies.",
+      "Combined program goals across child sponsorship ($25,000), homeless street outreach ($20,000), and mothers micro-enterprise ($25,000).",
   },
   {
     id: "metric-funds-distributed",
     metricName: "Direct Program Allocation",
-    value: "85%+",
+    value: "85%–90%",
     reportingPeriod: "Allocation Standard",
     source: "Program Budget Framework",
     verificationStatus: "commitment",
     description:
-      "85% or more of project budgets are allocated directly to construction materials, classroom furnishings, and student supplies.",
+      "85% to 90% of project budgets go directly to child support, street outreach supplies, and small-business startup grants.",
   },
   {
     id: "metric-reporting-cadence",
@@ -49,21 +49,21 @@ export const impactMilestonesContent = [
     status: "Active",
     title: "Organizational Formation & Compliance",
     description:
-      "Incorporated as a California nonprofit public benefit corporation with formal governance standards and project budget frameworks.",
+      "Incorporated as a California nonprofit public benefit corporation with formal governance standards and program budget frameworks.",
   },
   {
     phase: "Phase 2 — Partner Alignment & Scoping",
     status: "Active",
-    title: "Local Educational & Community Alignment",
+    title: "Local Community & Outreach Alignment",
     description:
-      "Coordinating site criteria, local community stewards, and procurement safeguards for educational and youth initiatives in Ethiopia.",
+      "Coordinating local community stewards and verification safeguards for child sponsorship, street outreach, and micro-enterprise grants in Ethiopia.",
   },
   {
     phase: "Phase 3 — Resource Mobilization",
     status: "Active",
     title: "Community & Institutional Philanthropy",
     description:
-      "Engaging individual supporters, diaspora networks, and workplace giving partners to fund core educational and youth programs.",
+      "Engaging individual supporters, diaspora networks, and workplace giving partners to fund core humanitarian and empowerment programs.",
   },
   {
     phase: "Phase 4 — Execution & Impact Reporting",

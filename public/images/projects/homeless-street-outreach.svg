@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bgStreetOutreach" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102A43"/>
+      <stop offset="60%" stop-color="#1A3F5C"/>
+      <stop offset="100%" stop-color="#16856A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgStreetOutreach)"/>
+  <!-- Three Pillars of Street Outreach: Hygiene/Cleanup, Clothing, Hot Meals -->
+  <g transform="translate(150, 200)">
+    <!-- Card 1: Hygiene & Grooming -->
+    <rect x="0" y="0" width="260" height="320" rx="20" fill="#102A43" fill-opacity="0.85" stroke="#D6A84B" stroke-width="2" stroke-opacity="0.6"/>
+    <circle cx="130" cy="115" r="48" fill="#16856A" fill-opacity="0.25" stroke="#16856A" stroke-width="3"/>
+    <path d="M130 85C116 105 106 118 106 130C106 143 117 154 130 154C143 154 154 143 154 130C154 118 144 105 130 85Z" fill="#D6A84B"/>
+    <text x="130" y="215" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="700">Hygiene &amp; Cleanup</text>
+    <text x="130" y="248" text-anchor="middle" fill="#F8FAFC" fill-opacity="0.8" font-family="system-ui, sans-serif" font-size="14">Showers, haircuts &amp; care</text>
+
+    <!-- Card 2: Clean Clothing -->
+    <rect x="320" y="0" width="260" height="320" rx="20" fill="#102A43" fill-opacity="0.85" stroke="#D6A84B" stroke-width="2" stroke-opacity="0.6"/>
+    <circle cx="450" cy="115" r="48" fill="#D6A84B" fill-opacity="0.2" stroke="#D6A84B" stroke-width="3"/>
+    <path d="M430 92L450 102L470 92L482 108L470 118V145H430V118L418 108L430 92Z" fill="#F8FAFC"/>
+    <text x="450" y="215" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="700">Fresh Clothing</text>
+    <text x="450" y="248" text-anchor="middle" fill="#F8FAFC" fill-opacity="0.8" font-family="system-ui, sans-serif" font-size="14">Clean clothes &amp; shoes</text>
+
+    <!-- Card 3: Nourishing Food -->
+    <rect x="640" y="0" width="260" height="320" rx="20" fill="#102A43" fill-opacity="0.85" stroke="#D6A84B" stroke-width="2" stroke-opacity="0.6"/>
+    <circle cx="770" cy="115" r="48" fill="#16856A" fill-opacity="0.25" stroke="#16856A" stroke-width="3"/>
+    <path d="M742 122H798C798 138 785 150 770 150C755 150 742 138 742 122Z" fill="#D6A84B"/>
+    <path d="M758 100V112M770 96V112M782 100V112" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+    <text x="770" y="215" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="700">Hot Meals &amp; Care</text>
+    <text x="770" y="248" text-anchor="middle" fill="#F8FAFC" fill-opacity="0.8" font-family="system-ui, sans-serif" font-size="14">Nutritious food &amp; water</text>
+  </g>
+  <g transform="translate(80, 665)">
+    <rect width="590" height="54" rx="8" fill="#102A43" fill-opacity="0.9" stroke="#D6A84B" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="24" y="33" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="0.06em">
+      HOMELESS STREET OUTREACH • CLEANUP, CLOTHING &amp; MEALS
+    </text>
+  </g>
+</svg>

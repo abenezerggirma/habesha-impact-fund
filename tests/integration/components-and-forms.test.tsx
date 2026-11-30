@@ -29,13 +29,21 @@ describe("Integration Tests: Contact Form Validation", () => {
 
 describe("Integration Tests: Project Detail Routing & Lookup", () => {
   it("resolves valid project slugs and returns undefined for unknown slugs", () => {
-    const classroom = getProjectBySlug("classroom-construction-in-ethiopia");
-    expect(classroom).toBeDefined();
-    expect(classroom?.title).toBe("Classroom Construction in Ethiopia");
+    const sponsorChild = getProjectBySlug("sponsor-a-child");
+    expect(sponsorChild).toBeDefined();
+    expect(sponsorChild?.title).toBe("Sponsor a Child");
 
-    const children = getProjectBySlug("supporting-children-in-need");
-    expect(children).toBeDefined();
-    expect(children?.title).toBe("Supporting Children in Need");
+    const streetOutreach = getProjectBySlug("homeless-street-outreach");
+    expect(streetOutreach).toBeDefined();
+    expect(streetOutreach?.title).toBe(
+      "Homeless Street Outreach & Dignity Program"
+    );
+
+    const mothers = getProjectBySlug("empowering-vulnerable-mothers");
+    expect(mothers).toBeDefined();
+    expect(mothers?.title).toBe(
+      "Empowering Vulnerable Mothers Through Small Business"
+    );
 
     const unknown = getProjectBySlug("non-existent-project");
     expect(unknown).toBeUndefined();
@@ -48,7 +56,7 @@ describe("Integration Tests: Donation Widget Behavior", () => {
     render(
       <DonationWidget
         projects={projects}
-        initialProjectSlug="classroom-construction-in-ethiopia"
+        initialProjectSlug="sponsor-a-child"
       />
     );
 

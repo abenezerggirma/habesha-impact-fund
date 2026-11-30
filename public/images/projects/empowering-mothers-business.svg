@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bgMothers" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102A43"/>
+      <stop offset="50%" stop-color="#173D56"/>
+      <stop offset="100%" stop-color="#16856A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgMothers)"/>
+  <!-- Market Stall & Micro-Enterprise Illustration -->
+  <g transform="translate(260, 175)">
+    <rect x="40" y="40" width="600" height="350" rx="24" fill="#102A43" fill-opacity="0.82" stroke="#D6A84B" stroke-width="2.5" stroke-opacity="0.65"/>
+    <!-- Market Stall Awning -->
+    <path d="M120 120H560L590 175H90L120 120Z" fill="#D6A84B" fill-opacity="0.85"/>
+    <path d="M140 175V310M540 175V310" stroke="#F8FAFC" stroke-width="4" stroke-opacity="0.7"/>
+    <!-- Counter & Goods -->
+    <rect x="120" y="265" width="440" height="55" rx="6" fill="#16856A" fill-opacity="0.7" stroke="#F8FAFC" stroke-width="2"/>
+    <!-- Baskets / Produce / Craft Goods on Counter -->
+    <path d="M180 265C180 240 205 228 230 228C255 228 280 240 280 265H180Z" fill="#D6A84B"/>
+    <path d="M310 265C310 235 340 220 370 220C400 220 430 235 430 265H310Z" fill="#F8FAFC" fill-opacity="0.85"/>
+    <path d="M455 265C455 242 475 232 495 232C515 232 535 242 535 265H455Z" fill="#D6A84B"/>
+  </g>
+  <g transform="translate(80, 665)">
+    <rect width="660" height="54" rx="8" fill="#102A43" fill-opacity="0.9" stroke="#D6A84B" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="24" y="33" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="0.06em">
+      FAMILY SELF-RELIANCE • SMALL BUSINESS FOR VULNERABLE MOTHERS
+    </text>
+  </g>
+</svg>

@@ -154,7 +154,7 @@ export function ProjectGrid({
           onAction={resetFilters}
         />
       ) : (
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
