@@ -1,44 +1,9 @@
 import type { Metadata } from "next";
-import {
-  Fraunces,
-  Schibsted_Grotesk,
-  JetBrains_Mono,
-  Noto_Serif_Ethiopic,
-} from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/v2/site-nav";
 import { SiteFooter } from "@/components/v2/site-footer";
 import { siteConfig } from "@/config/site";
 import { organizationContent } from "@/content/organization";
-
-const display = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const sans = Schibsted_Grotesk({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const eth = Noto_Serif_Ethiopic({
-  variable: "--font-eth",
-  subsets: ["ethiopic", "latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -88,6 +53,9 @@ export const metadata: Metadata = {
   },
 };
 
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,400..700;1,9..144,0..100,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -114,10 +82,16 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${eth.variable} antialiased`}
-    >
+    <html lang="en" className="antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
       <body className="home-v2 flex min-h-screen flex-col">
         <a
           href="#main-content"

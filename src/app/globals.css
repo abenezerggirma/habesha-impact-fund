@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 :root {
+  --font-display: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-eth: "Noto Serif Ethiopic", serif;
+
   --hv-bg: #ffffff;
   --hv-bg-soft: #f6f4ee;
   --hv-ink: #0d1410;
