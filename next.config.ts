@@ -33,6 +33,30 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/projects",
+        destination: "/#showcases",
+        permanent: false,
+      },
+      {
+        source: "/projects/:slug",
+        destination: "/#showcases",
+        permanent: false,
+      },
+      {
+        source: "/impact",
+        destination: "/about",
+        permanent: false,
+      },
+      {
+        source: "/get-involved",
+        destination: "/donate",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

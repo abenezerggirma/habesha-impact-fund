@@ -1,5 +1,5 @@
 import { getSiteSettings } from "@/config/site";
-import { projectsContent } from "@/content/projects";
+import { initialShowcases } from "@/content/showcases";
 import { DonationFrequency, DonationProviderType } from "@/types";
 
 export const SUGGESTED_DONATION_AMOUNTS = [25, 50, 100, 250, 500] as const;
@@ -16,7 +16,7 @@ export interface DonationResolution {
   checkoutUrl: string | null;
   supportsRecurring: boolean;
   designationLabel: string;
-  isDraftCampaign: boolean;
+  donationEmail: string;
   statusMessage: string;
   taxDisclaimer: string;
 }
@@ -26,16 +26,22 @@ export function validateDonationAmount(amount: number): {
   error?: string;
 } {
   if (!Number.isFinite(amount) || amount <= 0) {
-    return { valid: false, error: "Please enter a valid donation amount greater than $0." };
+    return {
+      valid: false,
+      error: "Please enter a valid donation amount greater than $0.",
+    };
   }
   if (amount < 5) {
-    return { valid: false, error: "Minimum suggested online contribution is $5." };
+    return {
+      valid: false,
+      error: "Minimum online contribution is $5.",
+    };
   }
   if (amount > 100000) {
     return {
       valid: false,
       error:
-        "For leadership gifts above $100,000, please contact our team directly for wire or check instructions.",
+        "For gifts above $100,000, please email donation@habeshaimpact.org for direct bank wire instructions.",
     };
   }
   return { valid: true };
@@ -45,26 +51,20 @@ export function resolveDonationCheckout(
   options: DonationRequestOptions
 ): DonationResolution {
   const settings = getSiteSettings();
-  const project =
+  const showcase =
     options.designation !== "general"
-      ? projectsContent.find(
-          (p) => p.slug === options.designation || p.id === options.designation
+      ? initialShowcases.find(
+          (s) => s.slug === options.designation || s.id === options.designation
         )
       : undefined;
 
-  const designationLabel = project
-    ? project.title
-    : "General Fund — Where Most Needed";
+  const designationLabel = showcase
+    ? showcase.title
+    : "Where Most Needed (100% Direct Impact)";
 
-  const isDraftCampaign = Boolean(
-    project && (project.publicationStatus === "draft" || project.status === "Planned")
-  );
-
-  const taxDisclaimer = settings.irs501c3Verified
-    ? `Habesha Impact Fund is a California nonprofit public benefit corporation with verified IRS 501(c)(3) status${
-        settings.organizationEin ? ` (EIN: ${settings.organizationEin})` : ""
-      }. Contributions are tax-deductible to the extent permitted by law.`
-    : "Habesha Impact Fund is a California nonprofit public benefit corporation dedicated to educational infrastructure, youth support, and community development initiatives.";
+  const taxDisclaimer = `Habesha Impact Fund is an approved U.S. 501(c)(3) tax-exempt nonprofit organization${
+    settings.organizationEin ? ` (EIN: ${settings.organizationEin})` : ""
+  }. 100% of every donation goes directly to people in need with 0% fees deducted, and official tax-deductible receipts are issued for all contributions.`;
 
   if (!settings.featureFlags.enableOnlineDonations) {
     return {
@@ -73,22 +73,9 @@ export function resolveDonationCheckout(
       checkoutUrl: null,
       supportsRecurring: false,
       designationLabel,
-      isDraftCampaign,
+      donationEmail: settings.donationEmail,
       statusMessage:
-        "Direct contributions, institutional grants, and workplace giving disbursements are coordinated directly through our donor stewardship team.",
-      taxDisclaimer,
-    };
-  }
-
-  if (isDraftCampaign && !project?.donationLink?.startsWith("https://")) {
-    return {
-      isConfigured: false,
-      provider: settings.donationProvider,
-      checkoutUrl: null,
-      supportsRecurring: settings.supportsRecurringDonations,
-      designationLabel,
-      isDraftCampaign: true,
-      statusMessage: `"${designationLabel}" is currently in the planning phase. You may contribute to the General Fund or contact our team to coordinate support for this initiative.`,
+        "Credit card checkout is being connected. To complete a tax-deductible gift today or request corporate bank details, contact donation@habeshaimpact.org.",
       taxDisclaimer,
     };
   }
@@ -100,9 +87,9 @@ export function resolveDonationCheckout(
       checkoutUrl: null,
       supportsRecurring: false,
       designationLabel,
-      isDraftCampaign,
+      donationEmail: settings.donationEmail,
       statusMessage:
-        "Please select a one-time contribution or contact our donor relations team to arrange a recurring pledge.",
+        "Please select a one-time credit card gift or contact donation@habeshaimpact.org to arrange recurring sponsorship.",
       taxDisclaimer,
     };
   }
@@ -110,9 +97,7 @@ export function resolveDonationCheckout(
   const baseUrl =
     options.frequency === "monthly"
       ? settings.monthlyDonationUrl
-      : project?.donationLink?.startsWith("https://")
-        ? project.donationLink
-        : settings.generalDonationUrl;
+      : settings.generalDonationUrl;
 
   if (!baseUrl || !baseUrl.startsWith("https://")) {
     return {
@@ -121,9 +106,9 @@ export function resolveDonationCheckout(
       checkoutUrl: null,
       supportsRecurring: settings.supportsRecurringDonations,
       designationLabel,
-      isDraftCampaign,
+      donationEmail: settings.donationEmail,
       statusMessage:
-        "Direct contributions and grant disbursements are coordinated through our donor stewardship team.",
+        "Contact donation@habeshaimpact.org to complete your contribution or request official bank transfer details.",
       taxDisclaimer,
     };
   }
@@ -134,7 +119,7 @@ export function resolveDonationCheckout(
       url.searchParams.set("amount", String(Math.round(options.amount)));
     }
     if (options.designation && options.designation !== "general") {
-      url.searchParams.set("campaign", options.designation);
+      url.searchParams.set("focus", options.designation);
     }
     return {
       isConfigured: true,
@@ -142,9 +127,9 @@ export function resolveDonationCheckout(
       checkoutUrl: url.toString(),
       supportsRecurring: settings.supportsRecurringDonations,
       designationLabel,
-      isDraftCampaign,
+      donationEmail: settings.donationEmail,
       statusMessage:
-        "You will be securely redirected to our payment processor to complete your contribution.",
+        "Secure credit card checkout — 100% of your gift goes to people in need, and an official 501(c)(3) tax receipt will be emailed to you.",
       taxDisclaimer,
     };
   } catch {
@@ -154,8 +139,9 @@ export function resolveDonationCheckout(
       checkoutUrl: null,
       supportsRecurring: false,
       designationLabel,
-      isDraftCampaign,
-      statusMessage: "Please contact our donor stewardship team to coordinate your gift.",
+      donationEmail: settings.donationEmail,
+      statusMessage:
+        "Contact donation@habeshaimpact.org to coordinate your contribution.",
       taxDisclaimer,
     };
   }

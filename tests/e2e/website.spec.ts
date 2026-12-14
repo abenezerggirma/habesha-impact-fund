@@ -1,135 +1,76 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("Habesha Impact Fund E2E Suite", () => {
-  test("1. Homepage loads and communicates mission, projects, and CTAs", async ({
+test.describe("Habesha Impact Fund Streamlined V2 Suite", () => {
+  test("1. Homepage loads with v2 hero, 100% direct impact trust strip, and 4 initial showcases", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(
       page.getByRole("heading", {
-        name: "Together, We Can Create Lasting Impact.",
+        name: /Every dollar reaches people in need/i,
       })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Support a Project" }).first()
+      page.getByText(/U\.S\. 501\(c\)\(3\) Approved/i).first()
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Explore Our Mission" }).first()
+      page.getByRole("link", { name: /Child & Orphan Care/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Sponsor a Child" })
+      page.getByRole("link", { name: /Food & Medical Relief/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", {
-        name: "Homeless Street Outreach & Dignity Program",
-      })
+      page.getByRole("link", { name: /Street Dignity & Care/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", {
-        name: "Empowering Vulnerable Mothers Through Small Business",
-      })
+      page.getByRole("link", { name: /Mothers & Small Business/i })
     ).toBeVisible();
   });
 
-  test("2. Primary navigation works across all core routes", async ({
+  test("2. Streamlined 4-page navigation works across Home, About, Donate, and Contact", async ({
     page,
   }) => {
     await page.goto("/");
 
     await page
       .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", { name: "About" })
+      .getByRole("link", { name: "About & How It Works" })
       .click();
     await expect(page).toHaveURL(/\/about$/);
     await expect(
       page.getByRole("heading", {
-        name: "Rooted in Service, Guided by Transparency.",
+        name: /Built on trust, verified at every step/i,
       })
     ).toBeVisible();
 
     await page
       .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", { name: "Our Impact" })
+      .getByRole("link", { name: "Contact" })
       .click();
-    await expect(page).toHaveURL(/\/impact$/);
+    await expect(page).toHaveURL(/\/contact$/);
     await expect(
-      page.getByRole("heading", {
-        name: "Transparent Stewardship, Grounded in Action.",
-      })
-    ).toBeVisible();
-
-    await page
-      .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", { name: "Get Involved" })
-      .click();
-    await expect(page).toHaveURL(/\/get-involved$/);
-    await expect(
-      page.getByRole("heading", {
-        name: "Join Us in Building Lasting Community Impact.",
-      })
+      page.getByText("donation@habeshaimpact.org").first()
     ).toBeVisible();
   });
 
-  test("3. Projects directory displays and filters projects accurately", async ({
-    page,
-  }) => {
-    await page.goto("/projects");
-    await expect(
-      page.getByRole("heading", {
-        name: "Charitable Initiatives & Programs",
-      })
-    ).toBeVisible();
-
-    const categorySelect = page.locator("#category-filter");
-    await categorySelect.selectOption("Children and Youth");
-    await expect(
-      page.getByRole("link", { name: "Sponsor a Child" })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", {
-        name: "Homeless Street Outreach & Dignity Program",
-      })
-    ).not.toBeVisible();
-
-    await categorySelect.selectOption("All");
-    await expect(
-      page.getByRole("link", {
-        name: "Homeless Street Outreach & Dignity Program",
-      })
-    ).toBeVisible();
-  });
-
-  test("4. Individual project detail pages load with budget allocations and fundraising panels", async ({
-    page,
-  }) => {
-    await page.goto("/projects/sponsor-a-child");
-    await expect(
-      page.getByRole("heading", {
-        name: "Sponsor a Child",
-        exact: true,
-      })
-    ).toBeVisible();
-    await expect(page.getByText("$25,000").first()).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Program Budget & Fund Allocation" })
-    ).toBeVisible();
-  });
-
-  test("5. Donation page and buttons behave cleanly", async ({
+  test("3. Donate page presents Credit Card giving and Corporate Bank Details via donation@habeshaimpact.org", async ({
     page,
   }) => {
     await page.goto("/donate");
     await expect(
+      page.getByRole("heading", { name: /Give with complete confidence/i })
+    ).toBeVisible();
+    await expect(
       page.getByRole("heading", {
-        name: "Invest in Education, Children, and Community Resilience.",
+        name: "Company Donations & Bank Transfers",
       })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /Coordinate \$100 Contribution/i })
+      page.getByText("donation@habeshaimpact.org").first()
     ).toBeVisible();
   });
 
-  test("6. Contact form validation and direct email handoff work", async ({
+  test("4. Contact form validates fields and prepares direct email handoff", async ({
     page,
   }) => {
     await page.goto("/contact");
@@ -138,19 +79,21 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
 
     await page.fill("#contact-name", "Selam Tesfaye");
     await page.fill("#contact-email", "selam@example.org");
-    await page.fill("#contact-subject", "Volunteer Inquiry for Outreach");
+    await page.selectOption(
+      "#contact-inquiry-type",
+      "Corporate Giving & Bank Details"
+    );
+    await page.fill("#contact-subject", "Corporate Matching Bank Details");
     await page.fill(
       "#contact-message",
-      "I would love to help coordinate street outreach supplies and family sponsorship support."
+      "Our company would like to request official bank wire details for a corporate contribution."
     );
     await page.getByRole("button", { name: /send message/i }).click();
 
-    await expect(
-      page.getByText(/Ready to Send to Our Team/i)
-    ).toBeVisible();
+    await expect(page.getByText(/Ready to Send to Our Team/i)).toBeVisible();
   });
 
-  test("7. Mobile navigation drawer opens and navigates cleanly", async ({
+  test("5. Mobile navigation drawer opens and navigates cleanly", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -167,11 +110,11 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
     });
     await expect(dialog).toBeVisible();
 
-    await dialog.getByRole("link", { name: "Our Projects" }).click();
-    await expect(page).toHaveURL(/\/projects$/);
+    await dialog.getByRole("link", { name: "About & How It Works" }).click();
+    await expect(page).toHaveURL(/\/about$/);
   });
 
-  test("8. No broken internal links exist on homepage", async ({
+  test("6. Legacy routes redirect cleanly and no broken internal links exist", async ({
     page,
     request,
   }) => {
@@ -188,14 +131,12 @@ test.describe("Habesha Impact Fund E2E Suite", () => {
         )
       );
 
-    expect(hrefs.length).toBeGreaterThan(5);
-
     for (const href of hrefs) {
-      const cleanPath = href.split("#")[0];
+      const cleanPath = href.split("#")[0] || "/";
       const response = await request.get(cleanPath);
       expect(
         response.status(),
-        `Expected ${cleanPath} to return 200`
+        `Expected ${cleanPath} to return < 400`
       ).toBeLessThan(400);
     }
   });

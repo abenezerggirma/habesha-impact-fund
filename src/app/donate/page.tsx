@@ -1,123 +1,132 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/shared/hero";
 import { DonationWidget } from "@/components/donations/donation-widget";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getAllProjects } from "@/lib/projects";
+import { getAllShowcases } from "@/content/showcases";
 import { organizationContent } from "@/content/organization";
-import { Building2, CheckCircle2, Scale, ShieldCheck } from "lucide-react";
+import { Building2, CheckCircle2, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "Support Habesha Impact Fund's charitable initiatives in education, child well-being, and community development.",
+    "Make a 100% direct, tax-deductible 501(c)(3) donation to Habesha Impact Fund by credit card, or request corporate banking details at donation@habeshaimpact.org.",
   alternates: {
     canonical: "/donate",
   },
 };
 
 interface DonatePageProps {
-  searchParams: Promise<{ project?: string }>;
+  searchParams: Promise<{ focus?: string; project?: string }>;
 }
 
 export default async function DonatePage({ searchParams }: DonatePageProps) {
-  const { project: projectParam } = await searchParams;
-  const projects = getAllProjects();
+  const { focus, project } = await searchParams;
+  const showcases = getAllShowcases();
 
   return (
-    <div>
-      <Hero
-        compact
-        badgeText="Support Our Mission"
-        headline="Invest in Education, Children, and Community Resilience."
-        subheadline="Your generosity fuels accountable charitable initiatives designed to create lasting opportunity."
-      />
+    <div className="bg-[#f6f4ee]/60">
+      <div className="v2-shell">
+        <header className="mb-10 grid max-w-2xl gap-3">
+          <span className="hv-eyebrow">
+            U.S. 501(c)(3) Tax-Exempt · 100% Direct Impact
+          </span>
+          <h1 className="hv-display text-[clamp(36px,4.6vw,58px)]">
+            Give with <em>complete confidence.</em>
+          </h1>
+          <p className="text-[16.5px] leading-relaxed text-[#2d3531]">
+            Zero fees or costs are deducted from your contribution. Every dollar
+            is tracked through approved nonprofit partners in Ethiopia, and you
+            receive an official U.S. tax-deductible receipt.
+          </p>
+        </header>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            {/* Left Column: Interactive Donation Configuration Widget */}
-            <div className="lg:col-span-7">
-              <DonationWidget
-                projects={projects}
-                initialProjectSlug={projectParam}
-              />
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Credit Card Giving */}
+          <div className="lg:col-span-7">
+            <DonationWidget
+              showcases={showcases}
+              initialFocusSlug={focus || project}
+            />
+          </div>
+
+          {/* Right Column: Corporate / Bank Details & Donor Assurances */}
+          <div className="grid gap-6 lg:col-span-5">
+            <div
+              id="corporate"
+              className="rounded-2xl border border-[#1f4d36]/25 bg-[#0d1410] p-7 text-[#f4f7f3] shadow-sm"
+            >
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d8c79c]">
+                <Building2 className="h-4 w-4" aria-hidden="true" />
+                <span>Corporate &amp; Institutional Giving</span>
+              </div>
+
+              <h2 className="hv-display mt-3 text-2xl text-white">
+                Company Donations &amp; Bank Transfers
+              </h2>
+
+              <p className="mt-3 text-[14.5px] leading-relaxed text-white/80">
+                For corporate donations, employer matching programs, foundation
+                grants, or direct ACH/wire transfers, we provide official bank
+                details and U.S. 501(c)(3) verification documents upon request.
+              </p>
+
+              <div className="mt-5 rounded-xl border border-white/15 bg-white/[0.06] p-4">
+                <span className="block text-[11px] uppercase tracking-[0.18em] text-white/60">
+                  Corporate &amp; Bank Inquiries
+                </span>
+                <a
+                  href={`mailto:${organizationContent.contact.donationEmail}?subject=${encodeURIComponent(
+                    "Corporate Donation / Bank Transfer Details Request"
+                  )}`}
+                  className="mt-1 inline-flex items-center gap-2 text-[15.5px] font-medium text-[#d8c79c] underline underline-offset-4 hover:text-white"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{organizationContent.contact.donationEmail}</span>
+                </a>
+              </div>
             </div>
 
-            {/* Right Column: Stewardship, Workplace Giving & Governance */}
-            <div className="space-y-6 lg:col-span-5">
-              <Card className="border-slate-200 bg-white">
-                <CardHeader>
-                  <div className="flex items-center gap-2.5 text-[#16856A]">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                    <span className="text-xs font-bold uppercase tracking-wider">
-                      Financial Stewardship
-                    </span>
-                  </div>
-                  <CardTitle className="mt-2 font-serif text-xl">
-                    Accountable Program Giving
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3 text-sm leading-relaxed text-[#243746]">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16856A]"
-                      aria-hidden="true"
-                    />
-                    <p>
-                      <strong>Direct Program Focus:</strong> 85% or more of project budgets are
-                      allocated directly to educational infrastructure, classroom furnishings, and
-                      student supplies.
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Building2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16856A]"
-                      aria-hidden="true"
-                    />
-                    <p>
-                      <strong>Workplace Giving & Institutional Grants:</strong> We coordinate
-                      directly with corporate matching programs, donor-advised funds, and
-                      foundation grantmakers.
-                    </p>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Scale
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16856A]"
-                      aria-hidden="true"
-                    />
-                    <p>
-                      <strong>Milestone Verification:</strong> Every initiative is tracked with
-                      documented progress milestones and transparent financial reporting.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-[#D6A84B]/40 bg-[#102A43] text-white">
-                <CardHeader>
-                  <CardTitle className="font-serif text-lg text-[#D6A84B]">
-                    Corporate & Donor Inquiries
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                  <p>{organizationContent.taxStatusNotice}</p>
-                  <p className="text-slate-300">
-                    For workplace giving disbursements, institutional grants, or donor
-                    documentation, please contact{" "}
-                    <a
-                      href={`mailto:${organizationContent.contact.email}`}
-                      className="font-semibold text-[#D6A84B] underline"
-                    >
-                      {organizationContent.contact.email}
-                    </a>
-                    .
-                  </p>
-                </CardContent>
-              </Card>
+            <div className="rounded-2xl border border-[#e6e2d6] bg-white p-7">
+              <h3 className="hv-display text-xl text-[#0d1410]">
+                Our Promise to Every Donor
+              </h3>
+              <ul className="mt-4 grid gap-3.5 text-[14px] leading-relaxed text-[#2d3531]">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1f4d36]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong>100% Reaches People in Need:</strong> No cost or fee
+                    is deducted from your donation.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1f4d36]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong>Tax-Deductible Receipt:</strong> Approved by the
+                    U.S. government under 501(c)(3) and compliant with all
+                    federal and state regulations.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1f4d36]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong>Verified Impact &amp; Annual Reports:</strong>{" "}
+                    Tracked through structured agreements with approved
+                    Ethiopian nonprofits, with impact reports shared with donors
+                    and published annually.
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

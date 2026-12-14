@@ -2,7 +2,7 @@
   "name": "habesha-impact-fund",
   "version": "0.1.0",
   "private": true,
-  "description": "Official website and fundraising platform for Habesha Impact Fund, a California nonprofit public benefit corporation.",
+  "description": "Official website for Habesha Impact Fund, a U.S. 501(c)(3) tax-exempt nonprofit organization.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

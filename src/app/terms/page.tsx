@@ -10,55 +10,46 @@ export const metadata: Metadata = {
 
 export default function TermsOfUsePage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="font-serif text-3xl font-bold text-[#102A43] sm:text-4xl">
-        Terms of Use
-      </h1>
-      <p className="mt-2 text-sm text-slate-500">
-        Effective Date: November 2026 • Habesha Impact Fund
+    <div className="v2-shell-narrow">
+      <span className="hv-eyebrow">Legal · Website Terms</span>
+      <h1 className="hv-display mt-3 text-4xl sm:text-5xl">Terms of Use</h1>
+      <p className="mt-2 text-sm text-[#6b736e]">
+        Habesha Impact Fund · Founded in the USA · 501(c)(3) Nonprofit
       </p>
 
-      <div className="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-[#243746] sm:p-8">
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            1. Organizational Purpose
+      <div className="mt-8 grid gap-6 rounded-2xl border border-[#e6e2d6] bg-white p-6 text-[14.5px] leading-relaxed text-[#2d3531] sm:p-8">
+        <section className="grid gap-2">
+          <h2 className="hv-display text-xl text-[#0d1410]">
+            1. Organization Overview
           </h2>
           <p>
-            The Habesha Impact Fund website provides information regarding our mission, governance,
-            and charitable initiatives supporting education, youth well-being, and community
-            development.
+            Habesha Impact Fund is a U.S.-founded 501(c)(3) tax-exempt nonprofit
+            organization operating in compliance with applicable U.S. federal
+            and state regulations.
           </p>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            2. Contributions & Third-Party Platforms
+        <section className="grid gap-2">
+          <h2 className="hv-display text-xl text-[#0d1410]">
+            2. Contributions &amp; Tax Receipts
           </h2>
           <p>
-            Contributions made through external payment links or workplace giving portals are
-            processed by those respective platforms in accordance with their terms and security
-            standards.
+            100% of donor contributions are dedicated to charitable assistance
+            delivered through vetted nonprofit partners in Ethiopia. Official
+            U.S. 501(c)(3) tax-deductible receipts are provided to donors in
+            accordance with IRS guidelines.
           </p>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            3. Intellectual Property & Acceptable Use
+        <section className="grid gap-2">
+          <h2 className="hv-display text-xl text-[#0d1410]">
+            3. Acceptable Use &amp; Governing Law
           </h2>
           <p>
-            All original text, branding, and visual materials on this website are the property of
-            Habesha Impact Fund. Visitors agree not to misuse forms, attempt automated scraping, or
-            interfere with site security.
-          </p>
-        </section>
-
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            4. Governing Law
-          </h2>
-          <p>
-            These Terms of Use are governed by the laws of the State of California, where Habesha
-            Impact Fund is incorporated as a nonprofit public benefit corporation.
+            All original text and branding on this website belong to Habesha
+            Impact Fund. Visitors agree not to misuse forms or interfere with
+            site security. These Terms are governed by applicable laws of the
+            United States.
           </p>
         </section>
       </div>

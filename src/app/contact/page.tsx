@@ -1,38 +1,29 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/shared/hero";
 import { ContactForm } from "@/components/shared/contact-form";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { organizationContent } from "@/content/organization";
-import {
-  Handshake,
-  HeartHandshake,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Sparkles,
-} from "lucide-react";
+import { Building2, Mail, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact",
   description:
-    "Contact Habesha Impact Fund for general inquiries, partnership proposals, volunteer opportunities, or donation questions.",
+    "Contact Habesha Impact Fund for donor inquiries, corporate banking details, or nonprofit partnership inquiries.",
   alternates: {
     canonical: "/contact",
   },
 };
 
-interface ContactPageProps {
-  searchParams: Promise<{ type?: string; subject?: string }>;
-}
-
 const validTypes = [
+  "Donation & Credit Card Inquiry",
+  "Corporate Giving & Bank Details",
+  "Ethiopian Nonprofit Partnership",
   "General Inquiry",
-  "Partnership Inquiry",
-  "Volunteer Inquiry",
-  "Donation Question",
 ] as const;
 
 type InquiryCategory = (typeof validTypes)[number];
+
+interface ContactPageProps {
+  searchParams: Promise<{ type?: string; subject?: string }>;
+}
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const { type, subject } = await searchParams;
@@ -43,124 +34,71 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     : "General Inquiry";
 
   return (
-    <div>
-      <Hero
-        compact
-        badgeText="Connect With Us"
-        headline="We Welcome Your Questions & Ideas."
-        subheadline="Reach out to our team regarding general inquiries, charitable partnerships, volunteering, or contribution questions."
-      />
-
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            {/* Left Column: Inquiry Channels */}
-            <div className="space-y-6 lg:col-span-5">
-              <div>
-                <h2 className="font-serif text-2xl font-bold text-[#102A43] sm:text-3xl">
-                  Direct Inquiry Channels
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#243746]">
-                  Select the appropriate topic in the contact form or reach out directly via email.
-                </p>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                <Card className="border-slate-200 bg-white">
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center gap-2.5 text-[#16856A]">
-                      <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                      <CardTitle className="text-base">General Inquiries</CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="text-xs leading-relaxed text-[#243746]">
-                    Questions about Habesha Impact Fund&apos;s mission, governance, or upcoming
-                    community updates.
-                  </CardContent>
-                </Card>
-
-                <Card className="border-slate-200 bg-white">
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center gap-2.5 text-[#16856A]">
-                      <Handshake className="h-4 w-4" aria-hidden="true" />
-                      <CardTitle className="text-base">
-                        Partnership Inquiries
-                      </CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="text-xs leading-relaxed text-[#243746]">
-                    For schools, local NGOs, and community organizations interested in
-                    collaborating on educational or youth programs.
-                  </CardContent>
-                </Card>
-
-                <Card className="border-slate-200 bg-white">
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center gap-2.5 text-[#16856A]">
-                      <Sparkles className="h-4 w-4" aria-hidden="true" />
-                      <CardTitle className="text-base">
-                        Volunteer Inquiries
-                      </CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="text-xs leading-relaxed text-[#243746]">
-                    For professionals and community members offering skills in project evaluation,
-                    engineering, education, or outreach.
-                  </CardContent>
-                </Card>
-
-                <Card className="border-slate-200 bg-white">
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center gap-2.5 text-[#16856A]">
-                      <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                      <CardTitle className="text-base">
-                        Donation Questions
-                      </CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="text-xs leading-relaxed text-[#243746]">
-                    Questions regarding pledges, institutional giving, or payment provider
-                    configuration status.
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-[#102A43] p-6 text-white">
-                <h3 className="font-serif text-lg font-bold text-[#D6A84B]">
-                  Organization Contact Details
-                </h3>
-                <div className="mt-4 space-y-3 text-sm text-slate-200">
-                  <div className="flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 text-[#16856A]" aria-hidden="true" />
-                    <a
-                      href={`mailto:${organizationContent.contact.email}`}
-                      className="font-medium text-white hover:underline"
-                    >
-                      {organizationContent.contact.email}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <MapPin className="h-4 w-4 text-[#D6A84B]" aria-hidden="true" />
-                    <span>{organizationContent.contact.location}</span>
-                  </div>
-                  <p className="pt-2 text-xs leading-relaxed text-slate-300">
-                    {organizationContent.contact.mailingAddressNote}
-                  </p>
-                </div>
-              </div>
+    <div className="bg-[#f6f4ee]/60">
+      <div className="v2-shell">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left Column */}
+          <div className="grid gap-6 lg:col-span-5">
+            <div className="grid gap-3">
+              <span className="hv-eyebrow">Get in Touch</span>
+              <h1 className="hv-display text-[clamp(34px,4.2vw,52px)]">
+                We&rsquo;re here to <em>answer directly.</em>
+              </h1>
+              <p className="text-[15.5px] leading-relaxed text-[#2d3531]">
+                Reach out for individual donation questions, corporate bank
+                transfer details, or vetted Ethiopian nonprofit partnerships.
+              </p>
             </div>
 
-            {/* Right Column: Validated Contact Form */}
-            <div className="lg:col-span-7">
-              <ContactForm
-                initialInquiryType={initialInquiryType}
-                initialSubject={subject || ""}
-                contactEmail={organizationContent.contact.email}
-              />
+            <div className="grid gap-4">
+              <div className="rounded-2xl border border-[#e6e2d6] bg-white p-6">
+                <div className="flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#1f4d36]">
+                  <Building2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Donations &amp; Corporate Bank Details</span>
+                </div>
+                <p className="mt-2 text-[13.5px] text-[#6b736e]">
+                  For credit card gifts, company donations, employer matching,
+                  and official banking details upon request:
+                </p>
+                <a
+                  href={`mailto:${organizationContent.contact.donationEmail}`}
+                  className="mt-3 inline-flex items-center gap-2 text-[15px] font-semibold text-[#0d1410] underline decoration-[#1f4d36]/50 underline-offset-4 hover:text-[#1f4d36]"
+                >
+                  <Mail className="h-4 w-4 text-[#1f4d36]" aria-hidden="true" />
+                  <span>{organizationContent.contact.donationEmail}</span>
+                </a>
+              </div>
+
+              <div className="rounded-2xl border border-[#e6e2d6] bg-white p-6">
+                <div className="flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#1f4d36]">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>General &amp; Nonprofit Partnerships</span>
+                </div>
+                <p className="mt-2 text-[13.5px] text-[#6b736e]">
+                  For general questions or registered nonprofit organizations in
+                  Ethiopia exploring structured partnerships:
+                </p>
+                <a
+                  href={`mailto:${organizationContent.contact.generalEmail}`}
+                  className="mt-3 inline-flex items-center gap-2 text-[15px] font-semibold text-[#0d1410] underline decoration-[#1f4d36]/50 underline-offset-4 hover:text-[#1f4d36]"
+                >
+                  <Mail className="h-4 w-4 text-[#1f4d36]" aria-hidden="true" />
+                  <span>{organizationContent.contact.generalEmail}</span>
+                </a>
+              </div>
             </div>
           </div>
+
+          {/* Right Column */}
+          <div className="lg:col-span-7">
+            <ContactForm
+              initialInquiryType={initialInquiryType}
+              initialSubject={subject || ""}
+              contactEmail={organizationContent.contact.donationEmail}
+            />
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

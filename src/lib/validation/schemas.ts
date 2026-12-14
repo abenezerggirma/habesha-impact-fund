@@ -1,95 +1,23 @@
 import { z } from "zod";
 
-export const ImageAssetSchema = z.object({
-  src: z.string().min(1, "Image source is required"),
-  alt: z.string().min(5, "Accessible alternative text is required"),
-  caption: z.string().optional(),
-  credit: z.string().optional(),
-  isIllustrative: z.boolean().optional(),
-  width: z.number().positive().optional(),
-  height: z.number().positive().optional(),
-});
-
-export const ProjectCategorySchema = z.enum([
-  "Education",
-  "Children and Youth",
-  "Community Development",
-  "Humanitarian Assistance",
-  "Other",
-]);
-
-export const ProjectStatusSchema = z.enum([
-  "Planned",
-  "Fundraising",
-  "In Progress",
-  "Completed",
-]);
-
-export const PublicationStatusSchema = z.enum([
-  "draft",
-  "published",
-  "archived",
-]);
-
-export const ProjectUpdateSchema = z.object({
+export const ShowcaseAreaSchema = z.object({
   id: z.string().min(1),
-  projectId: z.string().min(1),
-  date: z.string().min(1),
-  title: z.string().min(1),
-  content: z.string().min(1),
-  images: z.array(ImageAssetSchema).optional(),
-  isDraft: z.boolean().optional(),
-});
-
-export const FundAllocationItemSchema = z.object({
-  category: z.string().min(1),
-  percentage: z.number().min(0).max(100),
-  description: z.string().min(1),
-});
-
-export const ProjectSchema = z.object({
-  id: z.string().min(1),
-  slug: z.string().regex(/^[a-z0-9-]+$/, "Slug must be lowercase alphanumeric with hyphens"),
+  slug: z
+    .string()
+    .regex(/^[a-z0-9-]+$/, "Slug must be lowercase alphanumeric with hyphens"),
   title: z.string().min(3),
-  shortDescription: z.string().min(10),
-  description: z.string().min(20),
-  category: ProjectCategorySchema,
-  location: z.string().min(2),
-  goal: z.number().positive("Fundraising goal must be positive"),
-  verifiedAmountRaised: z.number().min(0).nullable(),
-  status: ProjectStatusSchema,
-  publicationStatus: PublicationStatusSchema,
-  isFeatured: z.boolean(),
-  coverImage: ImageAssetSchema,
-  galleryImages: z.array(ImageAssetSchema),
-  videoUrl: z.string().optional(),
-  videoCaption: z.string().optional(),
-  problemStatement: z.string().min(10),
-  proposedSolution: z.string().min(10),
-  beneficiaries: z.string().min(10),
-  projectGoals: z.array(z.string().min(3)).min(1),
-  transparencyNotes: z.string().min(10),
-  implementationPartner: z.string().optional(),
-  fundAllocation: z.array(FundAllocationItemSchema).optional(),
-  donationLink: z.string().url().optional().or(z.literal("")),
-  updates: z.array(ProjectUpdateSchema),
-});
-
-export const ImpactMetricSchema = z.object({
-  id: z.string().min(1),
-  metricName: z.string().min(2),
-  value: z.union([z.string(), z.number(), z.null()]),
-  reportingPeriod: z.string().min(2),
-  source: z.string().min(2),
-  verificationStatus: z.enum(["verified", "pending_verification", "commitment"]),
-  description: z.string().min(5),
+  tag: z.string().min(3),
+  blurb: z.string().min(10),
+  summary: z.string().min(15),
+  cover: z.string().min(1),
+  alt: z.string().min(5),
 });
 
 export const ContactInquiryTypeSchema = z.enum([
+  "Donation & Credit Card Inquiry",
+  "Corporate Giving & Bank Details",
+  "Ethiopian Nonprofit Partnership",
   "General Inquiry",
-  "Partnership Inquiry",
-  "Volunteer Inquiry",
-  "Donation Question",
 ]);
 
 export const ContactFormSchema = z.object({

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for Habesha Impact Fund outlining data minimization, security practices, and donor privacy.",
+    "Privacy Policy for Habesha Impact Fund outlining donor privacy, data minimization, and security practices.",
   alternates: {
     canonical: "/privacy",
   },
@@ -11,68 +11,46 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="font-serif text-3xl font-bold text-[#102A43] sm:text-4xl">
-        Privacy Policy
-      </h1>
-      <p className="mt-2 text-sm text-slate-500">
-        Effective Date: November 2026 • Habesha Impact Fund
+    <div className="v2-shell-narrow">
+      <span className="hv-eyebrow">Legal · Donor Privacy</span>
+      <h1 className="hv-display mt-3 text-4xl sm:text-5xl">Privacy Policy</h1>
+      <p className="mt-2 text-sm text-[#6b736e]">
+        Habesha Impact Fund · Founded in the USA · 501(c)(3) Nonprofit
       </p>
 
-      <div className="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-[#243746] sm:p-8">
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            1. Overview & Commitment to Donor Privacy
+      <div className="mt-8 grid gap-6 rounded-2xl border border-[#e6e2d6] bg-white p-6 text-[14.5px] leading-relaxed text-[#2d3531] sm:p-8">
+        <section className="grid gap-2">
+          <h2 className="hv-display text-xl text-[#0d1410]">
+            1. Commitment to Donor Privacy
           </h2>
           <p>
-            Habesha Impact Fund (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the
-            Organization&rdquo;), a California nonprofit public benefit corporation, respects the
-            privacy of every visitor, supporter, and community partner. We practice strict data
-            minimization and collect only the information you voluntarily provide when contacting
-            us or participating in our programs.
+            Habesha Impact Fund, a U.S. 501(c)(3) tax-exempt nonprofit
+            organization, respects the privacy of every donor, corporate
+            partner, and visitor. We practice strict data minimization and
+            collect only the information you voluntarily share when making a
+            contribution or contacting our team.
           </p>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            2. Information We Collect
-          </h2>
-          <ul className="list-disc space-y-1.5 pl-5">
-            <li>
-              <strong>Contact & Partnership Inquiries:</strong> When you contact us, we process your
-              name, email address, inquiry category, subject, and message content solely to respond
-              to your request.
-            </li>
-            <li>
-              <strong>Payment Security:</strong> We do not collect, process, or store credit card
-              numbers, bank account details, or payment credentials directly on this website. Online
-              contributions and workplace giving disbursements are processed through verified
-              third-party payment and philanthropic platforms.
-            </li>
-          </ul>
-        </section>
-
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            3. How We Use & Protect Information
+        <section className="grid gap-2">
+          <h2 className="hv-display text-xl text-[#0d1410]">
+            2. Information &amp; Payment Security
           </h2>
           <p>
-            We never sell, rent, or trade supporter email addresses or personal information to
-            third parties. We apply industry-standard security headers, input validation, and rate
-            limiting to protect our digital properties.
+            Credit card donations are processed exclusively through PCI-compliant
+            payment processors—we never store card numbers on our servers. We
+            never sell, rent, or trade donor names or email addresses with third
+            parties.
           </p>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl font-bold text-[#102A43]">
-            4. Contact Us
-          </h2>
+        <section className="grid gap-2">
+          <h2 className="hv-display text-xl text-[#0d1410]">3. Contact</h2>
           <p>
-            For questions regarding this Privacy Policy or your personal information, please
-            contact{" "}
+            For privacy or donor record inquiries, contact{" "}
             <a
               href="mailto:info@habeshaimpact.org"
-              className="font-semibold text-[#16856A] underline"
+              className="font-medium text-[#1f4d36] underline underline-offset-4"
             >
               info@habeshaimpact.org
             </a>
