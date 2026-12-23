@@ -1,16 +1,69 @@
 import { z } from "zod";
 
-export const ShowcaseAreaSchema = z.object({
-  id: z.string().min(1),
-  slug: z
-    .string()
-    .regex(/^[a-z0-9-]+$/, "Slug must be lowercase alphanumeric with hyphens"),
+export const PhotoAssetSchema = z.object({
+  src: z.string().startsWith("/"),
+  alt: z.string().min(8),
+  caption: z.string().optional(),
+  aspect: z.enum(["landscape", "portrait", "wide"]).default("landscape"),
+});
+
+export const VideoAssetSchema = z.object({
+  fullSrc: z.string().startsWith("/"),
+  loopSrc: z.string().startsWith("/").optional(),
+  poster: z.string().startsWith("/"),
+  duration: z.string().min(3),
+  title: z.string().min(5),
+  description: z.string().min(10),
+  privacyNote: z.string().optional(),
+});
+
+export const ImpactTierSchema = z.object({
+  amount: z.number().positive(),
+  frequency: z.enum(["one-time", "monthly", "either"]).default("either"),
   title: z.string().min(3),
-  tag: z.string().min(3),
-  blurb: z.string().min(10),
+  detail: z.string().min(10),
+});
+
+export const DeliveryStepSchema = z.object({
+  title: z.string().min(3),
+  detail: z.string().min(10),
+});
+
+export const BeforeAfterSchema = z.object({
+  heading: z.string().min(5),
   summary: z.string().min(15),
-  cover: z.string().min(1),
-  alt: z.string().min(5),
+  before: PhotoAssetSchema.extend({
+    label: z.string().min(3),
+  }),
+  afterExterior: PhotoAssetSchema.extend({
+    label: z.string().min(3),
+  }),
+  afterInterior: PhotoAssetSchema.extend({
+    label: z.string().min(3),
+  }),
+});
+
+export const ProjectSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/, "Slug must be lowercase letters, numbers, and hyphens"),
+  number: z.enum(["01", "02", "03"]),
+  pillar: z.string().min(3),
+  title: z.string().min(5),
+  shortTitle: z.string().min(3),
+  tagline: z.string().min(10),
+  summary: z.string().min(20),
+  beneficiaries: z.array(z.string().min(2)).min(2),
+  heroPhoto: PhotoAssetSchema,
+  gallery: z.array(PhotoAssetSchema).min(2),
+  video: VideoAssetSchema,
+  beforeAfter: BeforeAfterSchema.optional(),
+  needHeading: z.string().min(5),
+  needParagraphs: z.array(z.string().min(20)).min(2),
+  whatWeProvide: z.array(z.string().min(6)).min(3),
+  deliverySteps: z.array(DeliveryStepSchema).min(3),
+  impactTiers: z.array(ImpactTierSchema).min(3),
+  recommendedFrequency: z.enum(["one-time", "monthly"]),
+  suggestedAmounts: z.array(z.number().positive()).min(4),
+  donateUrl: z.string().url().startsWith("https://").optional(),
 });
 
 export const ContactInquiryTypeSchema = z.enum([
@@ -46,14 +99,3 @@ export const ContactFormSchema = z.object({
 });
 
 export type ContactFormInput = z.infer<typeof ContactFormSchema>;
-
-export const NewsletterFormSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address.")
-    .max(254, "Email is too long."),
-  honeypot: z.string().max(0, "Spam detected").optional(),
-});
-
-export type NewsletterFormInput = z.infer<typeof NewsletterFormSchema>;

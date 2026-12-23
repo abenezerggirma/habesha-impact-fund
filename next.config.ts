@@ -36,23 +36,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/projects",
-        destination: "/#showcases",
-        permanent: false,
-      },
-      {
-        source: "/projects/:slug",
-        destination: "/#showcases",
-        permanent: false,
-      },
-      {
         source: "/impact",
-        destination: "/about",
+        destination: "/transparency",
         permanent: false,
       },
       {
         source: "/get-involved",
         destination: "/donate",
+        permanent: false,
+      },
+      {
+        source: "/projects/sponsor-a-child",
+        destination: "/projects/sponsor-vulnerable-families",
         permanent: false,
       },
     ];

@@ -1,41 +1,21 @@
-export interface ShowcaseArea {
-  id: string;
-  slug: string;
-  title: string;
-  tag: string;
-  blurb: string;
-  summary: string;
-  cover: string;
-  alt: string;
-}
+import type { z } from "zod";
+import type {
+  BeforeAfterSchema,
+  ContactInquiryTypeSchema,
+  DeliveryStepSchema,
+  ImpactTierSchema,
+  PhotoAssetSchema,
+  ProjectSchema,
+  VideoAssetSchema,
+} from "@/lib/validation/schemas";
 
-export interface AccountabilityStep {
-  number: string;
-  title: string;
-  body: string;
-  aside: string;
-}
-
-export interface OrganizationProfile {
-  name: string;
-  legalName: string;
-  origin: string;
-  legalStatus: string;
-  taxId?: string;
-  tagline: string;
-  mission: string;
-  boardGovernance: string;
-  hundredPercentPromise: string;
-  taxDeductibilityNotice: string;
-  ethiopiaPartnershipModel: string;
-  annualReportingCommitment: string;
-  accountabilitySteps: AccountabilityStep[];
-  contact: {
-    donationEmail: string;
-    generalEmail: string;
-    location: string;
-  };
-}
+export type PhotoAsset = z.infer<typeof PhotoAssetSchema>;
+export type VideoAsset = z.infer<typeof VideoAssetSchema>;
+export type ImpactTier = z.infer<typeof ImpactTierSchema>;
+export type DeliveryStep = z.infer<typeof DeliveryStepSchema>;
+export type BeforeAfter = z.infer<typeof BeforeAfterSchema>;
+export type Project = z.infer<typeof ProjectSchema>;
+export type ContactInquiryType = z.infer<typeof ContactInquiryTypeSchema>;
 
 export type DonationProviderType =
   | "none"

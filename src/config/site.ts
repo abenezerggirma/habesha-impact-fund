@@ -15,8 +15,7 @@ export function getSiteSettings(): SiteSettings {
   const provider = parseProvider(process.env.NEXT_PUBLIC_DONATION_PROVIDER);
   const generalUrl = (process.env.NEXT_PUBLIC_DONATION_GENERAL_URL || "").trim();
   const monthlyUrl = (process.env.NEXT_PUBLIC_DONATION_MONTHLY_URL || "").trim();
-  const supportsRecurringEnv =
-    process.env.NEXT_PUBLIC_DONATION_SUPPORTS_RECURRING === "true";
+  const supportsRecurringEnv = process.env.NEXT_PUBLIC_DONATION_SUPPORTS_RECURRING === "true";
 
   const hasValidGeneralUrl = generalUrl.startsWith("https://");
   const hasValidMonthlyUrl = monthlyUrl.startsWith("https://");
@@ -37,8 +36,7 @@ export function getSiteSettings(): SiteSettings {
     monthlyDonationUrl: hasValidMonthlyUrl ? monthlyUrl : "",
     supportsRecurringDonations,
     donationEmail: "donation@habeshaimpact.org",
-    contactEmail:
-      process.env.CONTACT_RECIPIENT_EMAIL || "donation@habeshaimpact.org",
+    contactEmail: process.env.CONTACT_RECIPIENT_EMAIL || "donation@habeshaimpact.org",
     contactDeliveryConfigured,
     organizationEin: (process.env.NEXT_PUBLIC_ORGANIZATION_EIN || "").trim(),
     featureFlags: {
@@ -49,14 +47,14 @@ export function getSiteSettings(): SiteSettings {
 
 export const siteConfig = {
   name: "Habesha Impact Fund",
-  shortName: "HIF",
-  tagline: "100% of every donation reaches people in need.",
+  tagline: "100% of every gift reaches people in need in Ethiopia",
   description:
-    "Founded in the USA, Habesha Impact Fund is an approved 501(c)(3) tax-exempt nonprofit partnering with vetted nonprofits in Ethiopia so 100% of every tax-deductible donation reaches people in need with verified reporting.",
+    "Habesha Impact Fund is a U.S. 501(c)(3) tax-exempt nonprofit dedicated to feeding the homeless and poor, restoring safe shelter for vulnerable elders, and sponsoring children, elders, and widowed mothers in Ethiopia so families never fall into homelessness.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://habeshaimpact.org",
   navigation: [
-    { name: "Home", href: "/" },
-    { name: "About & How It Works", href: "/about" },
+    { name: "Programs", href: "/projects" },
+    { name: "100% Model", href: "/transparency" },
+    { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ],
 };

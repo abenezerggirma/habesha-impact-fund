@@ -1,14 +1,22 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { projects } from "@/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url;
-  const routes = ["", "/about", "/donate", "/contact", "/privacy", "/terms"];
+  const staticPages = [
+    "",
+    "/projects",
+    "/transparency",
+    "/about",
+    "/donate",
+    "/contact",
+    "/privacy",
+    "/terms",
+  ];
+  const projectPages = projects.map((project) => `/projects/${project.slug}`);
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-12-13"),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : 0.8,
+  return [...staticPages, ...projectPages].map((path) => ({
+    url: `${siteConfig.url}${path}`,
+    lastModified: new Date(),
   }));
 }

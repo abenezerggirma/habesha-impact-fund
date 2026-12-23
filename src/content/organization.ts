@@ -1,47 +1,52 @@
-import { OrganizationProfile } from "@/types";
-
-export const organizationContent: OrganizationProfile = {
+export const organization = {
   name: "Habesha Impact Fund",
   legalName: "Habesha Impact Fund",
-  origin: "Founded in the USA",
-  legalStatus: "Approved U.S. 501(c)(3) Tax-Exempt Nonprofit Organization",
-  taxId: process.env.NEXT_PUBLIC_ORGANIZATION_EIN || undefined,
-  tagline: "Every dollar reaches people in need.",
-  mission:
-    "Habesha Impact Fund is a U.S.-founded 501(c)(3) nonprofit connecting compassionate donors with verified humanitarian relief and family self-reliance initiatives in Ethiopia.",
-  boardGovernance:
-    "Habesha Impact Fund is governed by an independent Board of Directors composed of highly accredited professionals. We operate in strict compliance with all U.S. federal and state nonprofit regulations, holding official U.S. 501(c)(3) and state tax-exempt approvals.",
-  hundredPercentPromise:
-    "100% of every donation goes directly to people in need. No administrative costs or platform fees are deducted from donor contributions.",
-  taxDeductibilityNotice:
-    "Habesha Impact Fund is an approved U.S. 501(c)(3) tax-exempt organization. Contributions are tax-deductible for U.S. donors to the fullest extent permitted by law, and official tax receipts are provided for every gift.",
-  ethiopiaPartnershipModel:
-    "We work exclusively with legally registered, approved nonprofit partners in Ethiopia under structured written agreements, milestone controls, and continuous follow-up—ensuring assistance reaches the designated recipients.",
-  annualReportingCommitment:
-    "Every contribution is tracked and verified. We report documented impact directly back to our donors and publish annual reports for complete public transparency.",
-  accountabilitySteps: [
-    {
-      number: "01",
-      title: "100% tax-deductible giving",
-      body: "Give by credit card or corporate bank transfer. Zero fees or overhead are deducted from your donation—every dollar is dedicated to people in need, and you receive an official U.S. 501(c)(3) tax receipt.",
-      aside: "0% fee deducted · U.S. 501(c)(3) receipt",
-    },
-    {
-      number: "02",
-      title: "Approved partners in Ethiopia",
-      body: "Funds are deployed exclusively through vetted, legally approved nonprofits in Ethiopia under structured agreements, clear scope definitions, and continuous follow-up.",
-      aside: "structured agreements · vetted local NGOs",
-    },
-    {
-      number: "03",
-      title: "Verified tracking & annual reports",
-      body: "We verify that assistance reaches the designated beneficiaries, share clear impact updates directly with donors, and publish annual reports.",
-      aside: "donor impact reports · annual reports",
-    },
-  ],
-  contact: {
-    donationEmail: "donation@habeshaimpact.org",
-    generalEmail: "info@habeshaimpact.org",
-    location: "United States",
-  },
+  legalStatus: "Approved U.S. 501(c)(3) Public Charity",
+  origin: "Founded in the United States",
+  ein: (process.env.NEXT_PUBLIC_ORGANIZATION_EIN || "").trim(),
+  donationEmail: "donation@habeshaimpact.org",
+  generalEmail: "info@habeshaimpact.org",
+  promiseHeadline: "100% of your donation goes directly to humanitarian work.",
+  promiseSummary:
+    "Our Board of Directors privately funds administrative overhead, state and federal filings, banking, and payment processing fees—so every public dollar is dedicated entirely to programs serving vulnerable people in Ethiopia.",
+  taxNotice:
+    "Habesha Impact Fund is a registered U.S. 501(c)(3) tax-exempt nonprofit organization. Contributions are tax-deductible in the United States to the fullest extent permitted by law, and official tax receipts are issued for every gift.",
 };
+
+export const stewardshipPillars = [
+  {
+    number: "01",
+    title: "100% Direct-to-Program Allocation",
+    summary:
+      "Public donations are ring-fenced strictly for humanitarian programs—hot meals, safe elder housing, and monthly basic-needs sponsorship. Board contributions cover operational expenses separately.",
+    tag: "Zero overhead deducted from public gifts",
+  },
+  {
+    number: "02",
+    title: "Vetted Ethiopian Implementing Partners",
+    summary:
+      "Funds are deployed exclusively through legally registered local nonprofit partners in Ethiopia under written grant agreements, defined scopes of work, and milestone verification.",
+    tag: "Registered local NGOs & written controls",
+  },
+  {
+    number: "03",
+    title: "Documented Field Verification & Dignity",
+    summary:
+      "Every initiative is documented with field receipts, visual verification, and partner reporting—while protecting the privacy and dignity of vulnerable mothers, children, and elders.",
+    tag: "Receipt-backed & privacy-conscious",
+  },
+] as const;
+
+export const boardCoveredExpenses = [
+  "Payment processing and credit card platform fees",
+  "U.S. banking, wire transfer, and compliance costs",
+  "Federal IRS Form 990 and state charitable filings",
+  "Website hosting, domain, and digital infrastructure",
+] as const;
+
+export const donorFundedWork = [
+  "Fresh ingredients, clean water, and daily hot meal preparation",
+  "Roofing, masonry, doors, walls, and clean bedding for elder shelter restoration",
+  "Monthly food parcels, rent continuity, health checkups, and school essentials",
+  "Direct local delivery to unhoused neighbors, elders, widowed mothers, and children",
+] as const;
