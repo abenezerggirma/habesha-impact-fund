@@ -40,13 +40,13 @@ export default function AboutPage() {
       <section className="border-b border-stone-deep/80 bg-alabaster pt-12 pb-16 md:pt-18 md:pb-20">
         <div className="container-wide grid items-center gap-10 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-6">
-            <p className="eyebrow">About Habesha Impact Fund</p>
+            <p className="eyebrow">Our Mission</p>
             <h1 className="mt-2.5">
-              Built to get 100% of your help to people fighting to survive in Ethiopia.
+              When crisis hits hardest, 100% of your help reaches the front lines.
             </h1>
             <p className="lead mt-4">
-              Soaring prices have left thousands struggling to eat once a day. As a U.S. 501(c)(3)
-              nonprofit, we send every public dollar straight to food, shelter, and rent.
+              Founded in the United States to turn donor compassion into immediate hot meals, safe
+              elder roofs, and homelessness prevention across Ethiopia.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/projects" className="btn-primary">

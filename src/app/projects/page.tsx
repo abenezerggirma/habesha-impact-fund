@@ -18,13 +18,13 @@ export default function ProjectsPage() {
     <>
       <section className="border-b border-stone-deep/80 bg-alabaster pt-12 pb-14 md:pt-18 md:pb-16">
         <div className="container-wide">
-          <p className="eyebrow">Three Urgent Survival Programs</p>
+          <p className="eyebrow">Frontline Programs in Ethiopia</p>
           <h1 className="mt-2.5 max-w-3xl">
-            Food for the hungry, dry roofs for elders, and monthly rent aid.
+            Three urgent crises. Three ways to save a life today.
           </h1>
           <p className="lead mt-4 max-w-xl">
-            100% of every public dollar goes directly to urgent hunger relief, elder shelter repair,
-            and keeping families off the street in Ethiopia.
+            100% of every dollar goes straight to emergency meals, safe elder roofs, and keeping
+            families off the street.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-2">

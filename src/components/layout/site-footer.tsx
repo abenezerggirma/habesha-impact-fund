@@ -17,17 +17,17 @@ export function SiteFooter() {
         <div className="border-b border-stone-deep/80 bg-stone/55">
           <div className="container-wide grid items-center gap-8 py-14 lg:grid-cols-12 lg:py-16">
             <div className="lg:col-span-7">
-              <p className="eyebrow">100% Direct Survival Aid</p>
+              <p className="eyebrow">Hunger Doesn’t Wait</p>
               <h2 className="mt-2 max-w-xl">
-                Every dollar helps people in Ethiopia eat, stay sheltered, and survive.
+                Be the reason someone in Ethiopia eats tonight and sleeps under a dry roof.
               </h2>
               <p className="mt-2 max-w-md text-sm text-muted">
-                Board covers all fees privately—100% goes to food, elder roofs, and rent.
+                100% of your tax-deductible gift goes straight to the front lines.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
               <Link href="/donate" className="btn-primary">
-                Give Today
+                Send Lifesaving Aid
                 <ArrowUpRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
               </Link>
               <Link href="/donate#corporate-matching" className="btn-secondary">

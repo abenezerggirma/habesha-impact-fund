@@ -2,6 +2,12 @@ import Link from "next/link";
 import { ArrowRight, Film, HeartHandshake } from "lucide-react";
 import type { Project } from "@/types";
 
+const CTA_LABELS: Record<string, string> = {
+  "feed-the-homeless": "Feed Someone",
+  "shelter-elders-and-poor": "Rebuild a Home",
+  "sponsor-vulnerable-families": "Sponsor a Family",
+};
+
 interface ProgramCardProps {
   project: Project;
   headingLevel?: "h2" | "h3";
@@ -9,6 +15,7 @@ interface ProgramCardProps {
 
 export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) {
   const Heading = headingLevel;
+  const ctaLabel = CTA_LABELS[project.slug] ?? "Give Now";
 
   return (
     <article className="surface-card group flex flex-col overflow-hidden transition-all duration-300 hover:border-gold/60 hover:shadow-elevated">
@@ -68,7 +75,7 @@ export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) 
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-gold-deep"
           >
-            Watch Film & Details
+            See Proof & Film
             <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
           </Link>
           <Link
@@ -76,7 +83,7 @@ export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) 
             className="inline-flex items-center gap-1.5 rounded-full border border-gold-light bg-gold-tint px-3.5 py-1.5 text-xs font-semibold text-gold-deep transition-colors hover:border-gold hover:bg-gold hover:text-white"
           >
             <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-            Give
+            {ctaLabel}
           </Link>
         </div>
       </div>

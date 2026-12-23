@@ -38,11 +38,11 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
       <section className="border-b border-stone-deep/80 bg-gradient-to-b from-alabaster to-canvas pt-10 pb-16 md:pt-16 md:pb-24">
         <div className="container-wide grid items-start gap-10 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
-            <p className="eyebrow">U.S. 501(c)(3) Tax-Deductible</p>
-            <h1 className="mt-2.5">100% goes to food, shelter, and survival.</h1>
+            <p className="eyebrow">100% Direct Impact · U.S. 501(c)(3)</p>
+            <h1 className="mt-2.5">Hunger doesn’t wait. Send lifesaving aid today.</h1>
             <p className="lead mt-4">
-              Choose a survival program—or give Where Most Needed. Zero overhead is taken from your
-              gift.
+              Every cent you give feeds the hungry, shelters frail elders, or keeps a family off
+              the street—our Board covers all fees.
             </p>
 
             <div className="mt-7 grid gap-3 rounded-2xl border border-stone-deep bg-canvas p-5">

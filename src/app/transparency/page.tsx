@@ -53,13 +53,13 @@ export default function TransparencyPage() {
     <>
       <section className="border-b border-stone-deep/80 bg-alabaster pt-12 pb-14 md:pt-18 md:pb-16">
         <div className="container-wide">
-          <p className="eyebrow">100% Direct Survival Model</p>
+          <p className="eyebrow">The 100% Promise</p>
           <h1 className="mt-2.5 max-w-2xl">
-            $0 taken for overhead. 100% reaches people in Ethiopia.
+            100% of your gift fights hunger and homelessness. Zero goes to overhead.
           </h1>
           <p className="lead mt-4 max-w-xl">
-            Our Board pays all card fees, wire costs, and IRS filings privately—so every public
-            dollar buys food, roofing, and rent.
+            Private Board members pay every card fee, wire cost, and administrative bill
+            separately—so your entire gift reaches people in crisis.
           </p>
         </div>
       </section>
