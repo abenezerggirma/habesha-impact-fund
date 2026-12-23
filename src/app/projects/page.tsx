@@ -18,14 +18,14 @@ export default function ProjectsPage() {
     <>
       <section className="border-b border-stone-deep/80 bg-alabaster pt-14 pb-16 md:pt-20 md:pb-20">
         <div className="container-wide">
-          <p className="eyebrow">Three Connected Initiatives</p>
+          <p className="eyebrow">Three Urgent Survival Programs</p>
           <h1 className="mt-3 max-w-3xl">
-            Immediate nourishment, safe elder shelter, and lasting homelessness prevention.
+            Food for the hungry, dry roofs for elders, and monthly survival support.
           </h1>
           <p className="lead mt-5 max-w-2xl">
-            Every public dollar donated to Habesha Impact Fund is allocated 100% to our field
-            programs in Ethiopia—delivered through registered local nonprofit partners with
-            documented verification.
+            With food and housing costs soaring across Ethiopia—leaving many struggling to eat even
+            once a day—100% of every public dollar goes directly to urgent hunger relief, elder
+            shelter repair, and keeping families off the street.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2.5">

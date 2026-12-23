@@ -101,7 +101,7 @@ export function DocumentaryPlayer({ video, className }: DocumentaryPlayerProps) 
         <p className="flex items-start gap-2 rounded-xl border border-stone-deep/80 bg-alabaster px-3.5 py-2.5 text-xs leading-relaxed text-muted">
           <EyeOff className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
           <span>
-            <strong className="font-semibold text-ink-soft">Beneficiary Dignity & Privacy:</strong>{" "}
+            <strong className="font-semibold text-ink-soft">Privacy & Safety Protection:</strong>{" "}
             {video.privacyNote}
           </span>
         </p>

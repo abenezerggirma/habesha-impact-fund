@@ -15,22 +15,22 @@ const principles = [
   {
     icon: Scale,
     title: "Independent Board & 100% Model",
-    body: "Habesha Impact Fund is governed by an independent U.S. Board of Directors. Board members privately cover administrative and platform costs so 100% of public donations go directly to humanitarian programs.",
+    body: "Habesha Impact Fund is governed by an independent U.S. Board of Directors. Board members privately cover administrative and platform costs so 100% of public donations go directly to food, shelter, and survival aid.",
   },
   {
     icon: Globe2,
-    title: "Locally Led Execution in Ethiopia",
-    body: "Lasting dignity requires local trust. Rather than building expensive expatriate overhead, we fund legally registered Ethiopian nonprofit partners rooted in the neighborhoods they serve.",
+    title: "Registered Local Partners on the Ground",
+    body: "Survival aid has to reach hungry people fast without being eaten up by foreign overhead. We fund legally registered Ethiopian nonprofit teams working directly inside the neighborhoods hit hardest by rising prices.",
   },
   {
     icon: Users,
-    title: "A Connected Continuum of Care",
-    body: "Hunger, unsafe housing, and street homelessness are deeply linked. Our three pillars meet urgent daily hunger today, rebuild collapsing elder homes, and stabilize families monthly before crisis pushes them onto the street.",
+    title: "Focused on Basic Human Survival",
+    body: "Hunger, caving roofs, and eviction are all driven by the same crushing cost of living. Our three programs feed people who struggle to eat once a day, rebuild roofs over frail elders, and pay monthly food and rent before families end up on the street.",
   },
   {
     icon: EyeOff,
-    title: "Dignity-First Documentary Standards",
-    body: "Every person receiving a meal, home repair, or monthly sponsorship deserves full respect. We use authentic field footage—never stock imagery—while blurring faces whenever needed to protect vulnerable children, widows, and elders.",
+    title: "Real Field Footage & Family Privacy",
+    body: "We show real footage from the ground in Ethiopia—never stock imagery—while blurring faces whenever needed to protect the privacy and safety of children, widowed mothers, and vulnerable elders.",
   },
 ] as const;
 
@@ -42,12 +42,13 @@ export default function AboutPage() {
           <div className="min-w-0 lg:col-span-6">
             <p className="eyebrow">About Habesha Impact Fund</p>
             <h1 className="mt-3">
-              Founded in the United States to stand beside Ethiopia’s most vulnerable neighbors.
+              Built to get 100% of your help to people fighting to survive in Ethiopia.
             </h1>
             <p className="lead mt-5">
-              Habesha Impact Fund is an IRS-approved 501(c)(3) tax-exempt nonprofit connecting
-              compassionate donors and workplace matching programs with verified, life-sustaining
-              humanitarian relief in Ethiopia.
+              Life in Ethiopia has become crushingly expensive—leaving homeless people, frail
+              elders, widowed mothers, and children struggling to eat even one meal a day. Habesha
+              Impact Fund is an IRS-approved U.S. 501(c)(3) nonprofit ensuring every public dollar
+              goes directly to food, shelter repair, and monthly survival support.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link href="/projects" className="btn-primary">
@@ -93,7 +94,7 @@ export default function AboutPage() {
           <div className="max-w-2xl">
             <p className="eyebrow">How We Operate</p>
             <h2 id="principles-heading" className="mt-3">
-              Institutional discipline paired with human warmth.
+              Zero wasted overhead. Direct survival aid on the ground.
             </h2>
           </div>
 

@@ -28,14 +28,15 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-stone-deep/80 bg-gradient-to-b from-alabaster via-canvas to-canvas pt-10 pb-16 md:pt-16 md:pb-24">
         <div className="container-wide grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-6">
-            <p className="eyebrow">U.S. 501(c)(3) Humanitarian Foundation</p>
+            <p className="eyebrow">U.S. 501(c)(3) Humanitarian Relief</p>
             <h1 className="mt-4">
-              Nourishment, safe shelter, and stability for Ethiopia’s most vulnerable.
+              People in Ethiopia are struggling to eat once a day. Help them survive.
             </h1>
             <p className="lead mt-6 max-w-xl">
-              Habesha Impact Fund partners with vetted local organizations in Ethiopia to feed the
-              homeless and hungry, restore safe homes for elders, and sponsor vulnerable children,
-              elders, and widowed mothers before hardship forces them onto the street.
+              Life in Ethiopia has become crushingly expensive. Soaring food and rent prices have
+              left homeless people, frail elders, widowed mothers, and children fighting just to
+              survive the day. 100% of your gift puts hot meals in front of the hungry, rebuilds
+              collapsing elder roofs, and keeps families from ending up on the street.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -99,8 +100,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Continuum of Care Strip */}
-      <section aria-label="Continuum of Care" className="border-b border-stone-deep/70 bg-alabaster">
+      {/* Urgent Survival Strip */}
+      <section aria-label="Survival Priorities" className="border-b border-stone-deep/70 bg-alabaster">
         <div className="container-wide grid gap-6 py-10 md:grid-cols-3 md:gap-8">
           <div className="flex items-start gap-3.5">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-light bg-gold-tint text-gold-deep">
@@ -108,11 +109,11 @@ export default function HomePage() {
             </span>
             <div>
               <p className="text-xs font-semibold tracking-wider text-gold-deep uppercase">
-                01 · Immediate Relief
+                01 · Daily Hunger Relief
               </p>
               <p className="mt-0.5 text-sm font-semibold text-ink">Feed the Homeless & Poor</p>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Freshly cooked hot meals and clean drinking water served with respect.
+                Hot cooked meals and clean water for people who otherwise go all day without food.
               </p>
             </div>
           </div>
@@ -122,11 +123,11 @@ export default function HomePage() {
             </span>
             <div>
               <p className="text-xs font-semibold tracking-wider text-gold-deep uppercase">
-                02 · Dignified Shelter
+                02 · Emergency Shelter
               </p>
               <p className="mt-0.5 text-sm font-semibold text-ink">Shelter Elders & the Poor</p>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Rebuilding leaking, collapsing dwellings into dry, lockable, warm homes.
+                Rebuilding caving roofs and mud walls so frail elders survive out of the rain and cold.
               </p>
             </div>
           </div>
@@ -136,13 +137,13 @@ export default function HomePage() {
             </span>
             <div>
               <p className="text-xs font-semibold tracking-wider text-gold-deep uppercase">
-                03 · Lasting Prevention
+                03 · Survival & Rent Support
               </p>
               <p className="mt-0.5 text-sm font-semibold text-ink">
                 Sponsor Kids, Elders & Widowed Mothers
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted">
-                Monthly food and shelter essentials stopping homelessness before it begins.
+                Monthly food staples and rent support stopping families from falling onto the street.
               </p>
             </div>
           </div>
@@ -154,14 +155,14 @@ export default function HomePage() {
         <div className="container-wide">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="eyebrow">Our Three Humanitarian Programs</p>
+              <p className="eyebrow">Three Urgent Survival Programs</p>
               <h2 id="programs-heading" className="mt-3">
-                Three connected ways to protect human dignity.
+                Food today, a dry roof tonight, and monthly support to stay off the street.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              Choose a specific program to designate your gift, or give to Where Most Needed so we
-              can respond immediately across all three pillars.
+              With prices soaring across Ethiopia, every gift goes 100% to urgent survival needs.
+              Choose a specific program or give to Where Most Needed.
             </p>
           </div>
 
@@ -180,14 +181,14 @@ export default function HomePage() {
       >
         <div className="container-wide">
           <div className="max-w-2xl">
-            <p className="eyebrow">From the Field in Ethiopia</p>
+            <p className="eyebrow">Real Footage from Ethiopia</p>
             <h2 id="field-films-heading" className="mt-3">
-              See the meals prepared, the homes restored, and the families we stand beside.
+              See the hungry being fed, elder roofs rebuilt, and mothers fighting to keep their kids off the street.
             </h2>
             <p className="lead mt-4">
-              Every visual on this website comes directly from real humanitarian work in Ethiopia—never
-              stock photography. Select any of our three initiatives below to watch the field
-              documentary with audio.
+              Every video and photo on this site comes straight from the ground in Ethiopia—never
+              stock photography. Select any of our three programs below to watch the field recording
+              with audio.
             </p>
           </div>
 
@@ -203,7 +204,7 @@ export default function HomePage() {
           <div className="min-w-0 lg:col-span-5">
             <p className="eyebrow">The 100% Promise</p>
             <h2 id="hundred-percent-heading" className="mt-3">
-              Give $100, and $100 serves people in Ethiopia.
+              Give $100, and $100 buys food, roofing, and rent in Ethiopia.
             </h2>
             <p className="lead mt-5">{organization.promiseSummary}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">

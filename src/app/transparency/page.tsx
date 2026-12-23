@@ -44,9 +44,9 @@ const disbursementControls = [
   },
   {
     step: "04",
-    title: "Dignity-Conscious Public Reporting",
+    title: "Verified Reporting & Family Privacy",
     detail:
-      "We share verified outcomes and annual financial disclosures while blurring or withholding identifying details of vulnerable children, widows, and elders.",
+      "We share verified outcomes and annual financial disclosures while blurring or withholding identifying details to protect the privacy and safety of children, widows, and elders.",
   },
 ] as const;
 

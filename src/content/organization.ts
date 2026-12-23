@@ -6,9 +6,9 @@ export const organization = {
   ein: (process.env.NEXT_PUBLIC_ORGANIZATION_EIN || "").trim(),
   donationEmail: "donation@habeshaimpact.org",
   generalEmail: "info@habeshaimpact.org",
-  promiseHeadline: "100% of your donation goes directly to humanitarian work.",
+  promiseHeadline: "100% of your donation goes directly to food, shelter, and survival.",
   promiseSummary:
-    "Our Board of Directors privately funds administrative overhead, state and federal filings, banking, and payment processing fees—so every public dollar is dedicated entirely to programs serving vulnerable people in Ethiopia.",
+    "Our Board of Directors privately covers administrative overhead, filings, banking, and payment processing fees—so every public dollar goes straight to feeding the hungry, sheltering frail elders, and keeping vulnerable families off the street in Ethiopia.",
   taxNotice:
     "Habesha Impact Fund is a registered U.S. 501(c)(3) tax-exempt nonprofit organization. Contributions are tax-deductible in the United States to the fullest extent permitted by law, and official tax receipts are issued for every gift.",
 };
@@ -30,10 +30,10 @@ export const stewardshipPillars = [
   },
   {
     number: "03",
-    title: "Documented Field Verification & Dignity",
+    title: "Receipts, Field Proof & Family Privacy",
     summary:
-      "Every initiative is documented with field receipts, visual verification, and partner reporting—while protecting the privacy and dignity of vulnerable mothers, children, and elders.",
-    tag: "Receipt-backed & privacy-conscious",
+      "Every program is backed by market receipts, visual field proof, and partner reporting—while blurring faces when needed to protect the privacy and safety of children, widowed mothers, and elders.",
+    tag: "Receipt-backed & privacy-protected",
   },
 ] as const;
 

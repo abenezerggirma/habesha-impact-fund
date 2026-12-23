@@ -151,7 +151,7 @@ describe("DocumentaryPlayer", () => {
     const sponsorshipVideo = projects[2]!.video;
     render(<DocumentaryPlayer video={sponsorshipVideo} />);
 
-    expect(screen.getByText(/Beneficiary Dignity & Privacy/i)).toBeInTheDocument();
+    expect(screen.getByText(/Privacy & Safety Protection/i)).toBeInTheDocument();
     const watchBtn = screen.getByRole("button", { name: /Play field documentary/i });
     await user.click(watchBtn);
 

@@ -285,9 +285,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* Sibling Programs */}
       <section aria-labelledby="other-programs-heading" className="py-16 md:py-24">
         <div className="container-wide">
-          <p className="eyebrow">Continuum of Care</p>
+          <p className="eyebrow">Other Survival Programs</p>
           <h2 id="other-programs-heading" className="mt-3 !text-2xl sm:!text-3xl">
-            Explore Our Other Initiatives
+            Explore Our Other Programs
           </h2>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             {siblingProjects.map((sibling) => (

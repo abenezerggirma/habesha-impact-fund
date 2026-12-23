@@ -102,9 +102,9 @@ export function GiftForm({
       return `${tier.title}: ${tier.detail}`;
     }
     if (frequency === "monthly") {
-      return "Sustains ongoing hot meals, safe elder shelter restoration, and monthly family sponsorship that prevents homelessness across Ethiopia.";
+      return "Provides steady monthly food, shelter repair, and rent survival support keeping hungry people, frail elders, and widowed mothers alive and off the street in Ethiopia.";
     }
-    return "Allocated 100% across our three humanitarian programs—nourishing the hungry, restoring elder homes, and keeping vulnerable families off the street.";
+    return "Allocated 100% to urgent survival needs in Ethiopia—feeding people who struggle to eat once a day, rebuilding caving elder roofs, and keeping vulnerable families off the street.";
   }, [activeProject, defaultPreset, frequency, numericAmount, validation.valid]);
 
   const handleInvalidAttempt = (e: React.FormEvent | React.MouseEvent) => {

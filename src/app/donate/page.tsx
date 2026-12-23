@@ -39,10 +39,11 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
         <div className="container-wide grid items-start gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
             <p className="eyebrow">U.S. 501(c)(3) Tax-Deductible Giving</p>
-            <h1 className="mt-3">Give 100% directly to people in need.</h1>
+            <h1 className="mt-3">100% of your gift goes to food, shelter, and survival.</h1>
             <p className="lead mt-5">
-              Designate your gift to any of our three active programs in Ethiopia—or give to Where
-              Most Needed so we can deploy resources wherever urgency is greatest.
+              When soaring prices leave people in Ethiopia struggling to eat even once a day, every
+              dollar matters. Choose a specific survival program—or give to Where Most Needed so we
+              can respond wherever hunger and homelessness hit hardest.
             </p>
 
             <div className="mt-8 grid gap-5 rounded-2xl border border-stone-deep bg-canvas p-6">

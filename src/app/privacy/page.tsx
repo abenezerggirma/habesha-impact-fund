@@ -41,11 +41,11 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="!text-2xl">Beneficiary Dignity & Privacy</h2>
+            <h2 className="!text-2xl">Beneficiary Privacy & Safety</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
               To safeguard vulnerable children, widowed mothers, elders, and unhoused individuals in
               Ethiopia, we obscure faces or withhold full names where public identification could
-              compromise personal dignity or safety.
+              compromise personal privacy or safety.
             </p>
           </section>
 

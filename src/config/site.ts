@@ -47,9 +47,9 @@ export function getSiteSettings(): SiteSettings {
 
 export const siteConfig = {
   name: "Habesha Impact Fund",
-  tagline: "100% of every gift reaches people in need in Ethiopia",
+  tagline: "100% of every gift helps hungry and vulnerable people survive in Ethiopia",
   description:
-    "Habesha Impact Fund is a U.S. 501(c)(3) tax-exempt nonprofit dedicated to feeding the homeless and poor, restoring safe shelter for vulnerable elders, and sponsoring children, elders, and widowed mothers in Ethiopia so families never fall into homelessness.",
+    "Life in Ethiopia has become crushingly expensive, leaving thousands struggling to eat even once a day. Habesha Impact Fund is a U.S. 501(c)(3) nonprofit where 100% of public donations feed the homeless and hungry, rebuild collapsing roofs for frail elders, and sponsor children, elders, and widowed mothers before they end up on the street.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://habeshaimpact.org",
   navigation: [
     { name: "Programs", href: "/projects" },

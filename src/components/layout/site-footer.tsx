@@ -17,14 +17,14 @@ export function SiteFooter() {
         <div className="border-b border-stone-deep/80 bg-stone/55">
           <div className="container-wide grid items-center gap-8 py-14 lg:grid-cols-12 lg:py-16">
             <div className="lg:col-span-7">
-              <p className="eyebrow">100% Direct Philanthropy</p>
+              <p className="eyebrow">100% Direct Survival Aid</p>
               <h2 className="mt-3 max-w-2xl">
-                Every dollar you give reaches people in need in Ethiopia.
+                Every dollar you give helps people in Ethiopia eat, stay sheltered, and survive.
               </h2>
               <p className="lead mt-3 max-w-xl">
-                Our Board privately covers platform fees and operational expenses, ensuring your
-                entire tax-deductible contribution nourishes, shelters, and sustains vulnerable
-                lives.
+                With soaring prices leaving people struggling to afford even one meal a day, our
+                Board covers all overhead and fees privately—so 100% of your tax-deductible gift
+                goes straight to food, elder shelter, and keeping families off the street.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
