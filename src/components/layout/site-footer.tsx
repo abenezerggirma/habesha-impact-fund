@@ -18,13 +18,11 @@ export function SiteFooter() {
           <div className="container-wide grid items-center gap-8 py-14 lg:grid-cols-12 lg:py-16">
             <div className="lg:col-span-7">
               <p className="eyebrow">100% Direct Survival Aid</p>
-              <h2 className="mt-3 max-w-2xl">
-                Every dollar you give helps people in Ethiopia eat, stay sheltered, and survive.
+              <h2 className="mt-2 max-w-xl">
+                Every dollar helps people in Ethiopia eat, stay sheltered, and survive.
               </h2>
-              <p className="lead mt-3 max-w-xl">
-                With soaring prices leaving people struggling to afford even one meal a day, our
-                Board covers all overhead and fees privately—so 100% of your tax-deductible gift
-                goes straight to food, elder shelter, and keeping families off the street.
+              <p className="mt-2 max-w-md text-sm text-muted">
+                Board covers all fees privately—100% goes to food, elder roofs, and rent.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">

@@ -40,19 +40,19 @@ export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) 
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap gap-1.5">
           {project.beneficiaries.map((group) => (
             <span
               key={group}
-              className="rounded-full bg-alabaster px-2.5 py-0.5 text-[0.7rem] font-medium text-muted ring-1 ring-stone-deep/80"
+              className="rounded-full bg-alabaster px-2.5 py-0.5 text-[0.68rem] font-medium text-muted ring-1 ring-stone-deep/80"
             >
               {group}
             </span>
           ))}
         </div>
 
-        <Heading className="mt-3.5 text-2xl leading-snug">
+        <Heading className="mt-3 text-2xl leading-snug">
           <Link
             href={`/projects/${project.slug}`}
             className="transition-colors group-hover:text-gold-deep"
@@ -61,19 +61,14 @@ export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) 
           </Link>
         </Heading>
 
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
 
-        <div className="mt-5 rounded-xl border border-stone-deep/70 bg-alabaster px-3.5 py-2.5 text-xs text-ink-soft">
-          <span className="font-semibold text-gold-deep">Focus: </span>
-          {project.tagline}
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-deep/70 pt-5">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-deep/70 pt-4">
           <Link
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-gold-deep"
           >
-            Explore & Watch Film
+            Watch Film & Details
             <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
           </Link>
           <Link
@@ -81,7 +76,7 @@ export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) 
             className="inline-flex items-center gap-1.5 rounded-full border border-gold-light bg-gold-tint px-3.5 py-1.5 text-xs font-semibold text-gold-deep transition-colors hover:border-gold hover:bg-gold hover:text-white"
           >
             <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-            Support
+            Give
           </Link>
         </div>
       </div>

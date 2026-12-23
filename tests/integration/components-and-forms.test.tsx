@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { GiftForm } from "@/components/donations/gift-form";
+import { ImpactProcessFlow } from "@/components/home/impact-process-flow";
 import { DocumentaryPlayer } from "@/components/media/documentary-player";
 import { ContactForm } from "@/components/shared/contact-form";
 import { projects } from "@/content/projects";
@@ -158,5 +159,24 @@ describe("DocumentaryPlayer", () => {
     const activeVideo = document.querySelector("video[controls]");
     expect(activeVideo).not.toBeNull();
     expect(activeVideo?.getAttribute("src")).toBe("/media/videos/sponsorship-full.mp4");
+  });
+});
+
+describe("ImpactProcessFlow", () => {
+  it("switches visual pipeline stages and gift amounts interactively across programs", async () => {
+    const user = userEvent.setup();
+    render(<ImpactProcessFlow />);
+
+    expect(screen.getByText("Hungry People Eat Today")).toBeInTheDocument();
+    expect(screen.getByText("$100 in → $100 on the ground")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /Rebuild Elder Roofs/i }));
+    expect(screen.getByText("Elder Dry & Safe Indoors")).toBeInTheDocument();
+    expect(screen.getByText("$250 in → $250 on the ground")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /Monthly Food & Rent/i }));
+    expect(screen.getByText("Family Stays Off the Street")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "$150/mo" }));
+    expect(screen.getByText("$150/mo in → $150/mo on the ground")).toBeInTheDocument();
   });
 });
