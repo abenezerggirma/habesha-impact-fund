@@ -44,5 +44,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw source media (optimized web copies live in public/media)
+# raw source media & internal review notes (optimized web copies live in public/media)
 /photos_videos/
+/site-review/

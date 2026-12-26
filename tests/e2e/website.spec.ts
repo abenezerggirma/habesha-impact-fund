@@ -5,10 +5,13 @@ const pages = [
   "/projects",
   "/projects/feed-the-homeless",
   "/projects/shelter-elders-and-poor",
+  "/projects/help-mothers-start-a-business",
   "/projects/sponsor-vulnerable-families",
   "/transparency",
   "/about",
   "/donate",
+  "/donate?project=feed-the-homeless&amount=25&frequency=monthly&problem=1",
+  "/thank-you?gift=monthly",
   "/contact",
   "/privacy",
   "/terms",
@@ -39,20 +42,24 @@ for (const path of pages) {
   });
 }
 
-test("homepage showcases all three core humanitarian programs", async ({ page }) => {
+test("homepage features Sponsor and Shelter, and leads to all four causes", async ({ page }) => {
   await page.goto("/");
-  const programSection = page.locator("#programs");
-  await expect(
-    programSection.getByRole("heading", { name: "Feeding the Homeless & Poor" })
-  ).toBeVisible();
-  await expect(
-    programSection.getByRole("heading", { name: "Sheltering Elders & the Poor" })
-  ).toBeVisible();
-  await expect(
-    programSection.getByRole("heading", {
-      name: "Sponsoring Children, Elders & Widowed Mothers",
-    })
-  ).toBeVisible();
+  const causes = page.locator("#programs");
+  await expect(causes.getByRole("heading", { name: "Featured causes" })).toBeVisible();
+  await expect(causes.locator("article").getByRole("heading")).toHaveText([
+    "Sponsor a child or an elder",
+    "Shelter a mother, an elder or a family",
+  ]);
+  await causes.getByRole("link", { name: "See all causes" }).click();
+  await expect(page).toHaveURL("/projects");
+  for (const name of [
+    "Sponsor a child or an elder",
+    "Shelter a mother, an elder or a family",
+    "Help someone eat today",
+    "Help a mother start a small business",
+  ]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
 });
 
 test("main desktop navigation reaches every section", async ({ page }) => {
@@ -61,7 +68,7 @@ test("main desktop navigation reaches every section", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [name, path] of [
     ["Programs", "/projects"],
-    ["100% Model", "/transparency"],
+    ["Where money goes", "/transparency"],
     ["About", "/about"],
     ["Contact", "/contact"],
   ] as const) {
@@ -82,12 +89,34 @@ test("mobile menu opens, navigates, and closes", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
 });
 
+test("on a phone, the gift journey updates and no form field makes the page zoom", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/transparency");
+  await page.getByRole("button", { name: "$100" }).click();
+  await expect(page.getByText("Feeds 80 people")).toBeVisible();
+  await expect(page.locator('[data-gift="plate"]')).toHaveCount(80);
+  await page.getByRole("link", { name: "Give $100" }).click();
+  await expect(page).toHaveURL(/project=feed-the-homeless&amount=100&frequency=one-time/);
+
+  for (const path of ["/donate?project=feed-the-homeless", "/contact"]) {
+    await page.goto(path);
+    const sizes = await page
+      .locator("select:visible, textarea:visible, input:visible:not([type=radio], [type=checkbox])")
+      .evaluateAll((fields) => fields.map((field) => parseFloat(getComputedStyle(field).fontSize)));
+    expect(sizes.length).toBeGreaterThan(0);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
+  }
+});
+
 test("sitemap includes all three active program pages and legacy child-sponsor URL redirects", async ({
   request,
 }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/projects/feed-the-homeless");
   expect(sitemap).toContain("/projects/shelter-elders-and-poor");
+  expect(sitemap).toContain("/projects/help-mothers-start-a-business");
   expect(sitemap).toContain("/projects/sponsor-vulnerable-families");
 
   const redirectRes = await request.get("/projects/sponsor-a-child", { maxRedirects: 0 });
@@ -101,10 +130,28 @@ test("non-existent project returns 404", async ({ request }) => {
 test("donate page pre-fills program, frequency, and amount from URL query parameters", async ({
   page,
 }) => {
-  await page.goto("/donate?project=sponsor-vulnerable-families&frequency=monthly&amount=75");
+  await page.goto("/donate?project=feed-the-homeless&frequency=monthly&amount=75");
+  await expect(page.getByRole("link", { name: "Email us to give $75/month" })).toBeVisible();
+  await page.goto("/donate?project=sponsor-vulnerable-families&frequency=one-time&amount=120");
   await expect(
-    page.getByRole("link", { name: "Arrange $75/month Gift by Email" })
+    page.getByRole("link", { name: "Email us to give $120", exact: true })
   ).toBeVisible();
+});
+
+test("the thank-you page promises a text only to donors who chose phone", async ({ page }) => {
+  const promise = page.getByText("We’ll text you ourselves within 2 days.");
+  await page.goto("/thank-you?gift=one-time&text=yes");
+  await expect(promise).toBeVisible();
+  await page.goto("/thank-you?gift=one-time");
+  await expect(promise).toHaveCount(0);
+});
+
+test("the thank-you page does not ask for another gift", async ({ page }) => {
+  const askAgain = page.getByRole("heading", { name: "Every dollar makes an impact." });
+  await page.goto("/about");
+  await expect(askAgain).toBeVisible();
+  await page.goto("/thank-you");
+  await expect(askAgain).toHaveCount(0);
 });
 
 test("OpenGraph share image is a valid PNG", async ({ page, request }) => {

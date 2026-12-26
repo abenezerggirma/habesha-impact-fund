@@ -1,15 +1,15 @@
-import { getSiteSettings } from "@/config/site";
+import { organization } from "@/content/organization";
 import { formatCurrency } from "@/lib/utils";
-import type { DonationFrequency, Project } from "@/types";
+import type { DonationFrequency, GiftRequest, Project } from "@/types";
 
-export const SUGGESTED_AMOUNTS = [25, 50, 100, 250, 500] as const;
+export const SUGGESTED_AMOUNTS = [10, 25, 50, 100, 250] as const;
 
 export function validateDonationAmount(amount: number): {
   valid: boolean;
   error?: string;
 } {
-  if (!Number.isFinite(amount) || amount < 5) {
-    return { valid: false, error: "Enter an amount of $5 or more." };
+  if (!Number.isFinite(amount) || amount < 10) {
+    return { valid: false, error: "Enter an amount of $10 or more." };
   }
   if (amount > 100000) {
     return {
@@ -24,55 +24,39 @@ export function validateDonationAmount(amount: number): {
 export interface Gift {
   amount: number;
   frequency: DonationFrequency;
-  /** Omit for Where Most Needed (General Fund). */
-  project?: Pick<Project, "slug" | "title" | "donateUrl">;
+  /** Omit for Where it’s needed most. */
+  project?: Pick<Project, "title">;
+  /** The donor, their family, or "Anonymous". */
+  name?: string;
+  /** Who a Sponsor donor would like to help, such as "an elder". Omit for whoever needs it most. */
+  helping?: string;
 }
 
-export interface GiftRoute {
-  method: "checkout" | "email";
-  href: string;
-  email: { to: string; subject: string; body: string };
+/** The donate page with this gift filled in. The donor’s name stays out of the address. */
+export function giftPath(gift: GiftRequest, problem = false): string {
+  const params = new URLSearchParams({
+    project: gift.program,
+    amount: String(gift.amount),
+    frequency: gift.frequency,
+    ...(problem && { problem: "1" }),
+  });
+  return `/donate?${params}#give`;
 }
 
-/**
- * Resolves where the primary Donate CTA routes:
- * - Uses a dedicated hosted HTTPS checkout URL when configured (project-specific for one-time project gifts,
- *   or general/monthly hosted checkout for Where Most Needed).
- * - Falls back cleanly to a pre-addressed donor pledge email to donation@habeshaimpact.org so no donor designation is ever lost.
- */
-export function routeGift({ amount, frequency, project }: Gift): GiftRoute {
-  const settings = getSiteSettings();
+/** The email a donor sends us when the site can't take payments itself. */
+export function giftEmail({ amount, frequency, project, name, helping }: Gift) {
   const monthly = frequency === "monthly";
   const giftLabel = `${formatCurrency(amount)}${monthly ? " per month" : ""}`;
-  const designation = project ? project.title : "Where Most Needed (All Programs)";
+  const designation = project ? project.title : "Where it’s needed most";
 
-  const email = {
-    to: settings.donationEmail,
-    subject: `${monthly ? "Monthly donation" : "Donation"} of ${formatCurrency(amount)} — ${designation}`,
-    body: `Hello Habesha Impact Fund team,\n\nI would like to make a ${monthly ? "monthly" : "one-time"} tax-deductible gift of ${giftLabel} designated to: ${designation}.\n\nPlease share payment instructions and my 501(c)(3) receipt details.\n\nThank you,\n`,
-  };
-
-  const generalCheckout = monthly
-    ? settings.supportsRecurringDonations && settings.monthlyDonationUrl
-    : settings.featureFlags.enableOnlineDonations && settings.generalDonationUrl;
-
-  const projectCheckout = monthly ? undefined : project?.donateUrl;
-  const checkoutUrl = project
-    ? projectCheckout || (!monthly && generalCheckout ? generalCheckout : undefined)
-    : generalCheckout;
-
-  if (checkoutUrl) {
-    const url = new URL(checkoutUrl);
-    url.searchParams.set("amount", String(amount));
-    if (project) {
-      url.searchParams.set("program", project.slug);
-    }
-    return { method: "checkout", href: url.toString(), email };
-  }
+  const to = organization.donationEmail;
+  const subject = `${monthly ? "Monthly donation" : "Donation"} of ${formatCurrency(amount)} — ${designation}`;
+  const body = `Hello Habesha Impact team,\n\nI would like to make a ${monthly ? "monthly" : "one-time"} tax-deductible gift of ${giftLabel} for: ${designation}.${helping ? `\n\nI would like to help ${helping}.` : ""}${name?.trim() ? `\n\nName on this gift: ${name.trim()}.` : ""}\n\nPlease tell me how to pay and how I will get my tax receipt.\n\nThank you,\n`;
 
   return {
-    method: "email",
-    href: `mailto:${email.to}?subject=${encodeURIComponent(email.subject)}&body=${encodeURIComponent(email.body)}`,
-    email,
+    to,
+    subject,
+    body,
+    href: `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
   };
 }

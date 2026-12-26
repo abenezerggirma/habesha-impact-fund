@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validateDonationAmount } from "@/lib/donations";
 
 export const PhotoAssetSchema = z.object({
   src: z.string().startsWith("/"),
@@ -13,8 +14,7 @@ export const VideoAssetSchema = z.object({
   poster: z.string().startsWith("/"),
   duration: z.string().min(3),
   title: z.string().min(5),
-  description: z.string().min(10),
-  privacyNote: z.string().optional(),
+  aspect: z.enum(["landscape", "portrait"]).default("landscape"),
 });
 
 export const ImpactTierSchema = z.object({
@@ -29,48 +29,40 @@ export const DeliveryStepSchema = z.object({
   detail: z.string().min(10),
 });
 
-export const BeforeAfterSchema = z.object({
-  heading: z.string().min(5),
-  summary: z.string().min(15),
-  before: PhotoAssetSchema.extend({
-    label: z.string().min(3),
-  }),
-  afterExterior: PhotoAssetSchema.extend({
-    label: z.string().min(3),
-  }),
-  afterInterior: PhotoAssetSchema.extend({
-    label: z.string().min(3),
-  }),
-});
-
 export const ProjectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/, "Slug must be lowercase letters, numbers, and hyphens"),
-  number: z.enum(["01", "02", "03"]),
+  number: z.enum(["01", "02", "03", "04"]),
   pillar: z.string().min(3),
   title: z.string().min(5),
   shortTitle: z.string().min(3),
   tagline: z.string().min(10),
   summary: z.string().min(20),
-  beneficiaries: z.array(z.string().min(2)).min(2),
   heroPhoto: PhotoAssetSchema,
-  gallery: z.array(PhotoAssetSchema).min(2),
-  video: VideoAssetSchema,
-  beforeAfter: BeforeAfterSchema.optional(),
+  gallery: z.array(PhotoAssetSchema),
+  video: VideoAssetSchema.optional(),
   needHeading: z.string().min(5),
   needParagraphs: z.array(z.string().min(20)).min(2),
-  whatWeProvide: z.array(z.string().min(6)).min(3),
   deliverySteps: z.array(DeliveryStepSchema).min(3),
-  impactTiers: z.array(ImpactTierSchema).min(3),
+  impactTiers: z.array(ImpactTierSchema).min(2),
   recommendedFrequency: z.enum(["one-time", "monthly"]),
-  suggestedAmounts: z.array(z.number().positive()).min(4),
-  donateUrl: z.string().url().startsWith("https://").optional(),
+});
+
+/** A gift as the donate form sends it. An empty program means Where it’s needed most. */
+export const GiftRequestSchema = z.object({
+  program: z.string(),
+  amount: z.number().refine((amount) => validateDonationAmount(amount).valid),
+  frequency: z.enum(["one-time", "monthly"]),
+  helping: z.enum(["", "a child", "an elder", "a mother"]),
+  name: z.string().trim().max(80),
+  email: z.boolean(),
+  phone: z.boolean(),
 });
 
 export const ContactInquiryTypeSchema = z.enum([
-  "Donation & Credit Card Inquiry",
-  "Corporate Giving & Bank Details",
-  "Ethiopian Nonprofit Partnership",
-  "General Inquiry",
+  "General question",
+  "My gift or tax receipt",
+  "Employer matching or bank transfer",
+  "A nonprofit in Ethiopia",
 ]);
 
 export const ContactFormSchema = z.object({
@@ -84,12 +76,7 @@ export const ContactFormSchema = z.object({
     .trim()
     .email("Please enter a valid email address.")
     .max(254, "Email must be 254 characters or fewer."),
-  inquiryType: ContactInquiryTypeSchema.default("General Inquiry"),
-  subject: z
-    .string()
-    .trim()
-    .min(3, "Please enter a subject (at least 3 characters).")
-    .max(150, "Subject must be 150 characters or fewer."),
+  inquiryType: ContactInquiryTypeSchema.default("General question"),
   message: z
     .string()
     .trim()

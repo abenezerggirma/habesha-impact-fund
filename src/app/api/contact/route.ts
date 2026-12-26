@@ -22,9 +22,7 @@ function isRateLimited(ip: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "anonymous";
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonymous";
 
   if (isRateLimited(ip)) {
     return NextResponse.json(
@@ -98,7 +96,6 @@ export async function POST(request: NextRequest) {
           name: parsed.data.name,
           email: parsed.data.email,
           inquiryType: parsed.data.inquiryType,
-          subject: parsed.data.subject,
           message: parsed.data.message,
         }),
       });
@@ -110,8 +107,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           delivered: true,
-          message:
-            "Thank you for contacting Habesha Impact Fund. Your inquiry has been delivered.",
+          message: "Thank you for contacting Habesha Impact. Your inquiry has been delivered.",
         },
         { status: 200 }
       );
@@ -125,10 +121,10 @@ export async function POST(request: NextRequest) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Habesha Impact Fund <onboarding@resend.dev>",
+          from: "Habesha Impact <onboarding@resend.dev>",
           to: [settings.contactEmail],
           reply_to: parsed.data.email,
-          subject: `[${parsed.data.inquiryType}] ${parsed.data.subject}`,
+          subject: `${parsed.data.inquiryType} — ${parsed.data.name}`,
           text: `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nInquiry Type: ${parsed.data.inquiryType}\n\nMessage:\n${parsed.data.message}`,
         }),
       });
@@ -141,7 +137,7 @@ export async function POST(request: NextRequest) {
         {
           delivered: true,
           message:
-            "Thank you for contacting Habesha Impact Fund. Your message has been delivered to our team.",
+            "Thank you for contacting Habesha Impact. Your message has been delivered to our team.",
         },
         { status: 200 }
       );
@@ -151,8 +147,7 @@ export async function POST(request: NextRequest) {
       {
         delivered: false,
         code: "PROVIDER_NOT_CONFIGURED",
-        message:
-          "Email delivery provider is not configured. Please email us directly.",
+        message: "Email delivery provider is not configured. Please email us directly.",
       },
       { status: 503 }
     );

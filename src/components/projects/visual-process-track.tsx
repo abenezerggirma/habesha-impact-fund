@@ -1,23 +1,23 @@
 import {
-  Camera,
-  FileCheck2,
+  Coins,
   Flame,
   Hammer,
+  HandHeart,
   HeartPulse,
   Home,
   PackageCheck,
-  ShieldCheck,
   ShoppingBasket,
+  Store,
   Users,
   Utensils,
-  AlertTriangle,
 } from "lucide-react";
 import type { DeliveryStep } from "@/types";
 
 const STEP_ICONS = {
-  "feed-the-homeless": [ShoppingBasket, Flame, Utensils, FileCheck2],
-  "shelter-elders-and-poor": [AlertTriangle, Hammer, Home, Camera],
-  "sponsor-vulnerable-families": [Users, PackageCheck, HeartPulse, ShieldCheck],
+  "feed-the-homeless": [HandHeart, ShoppingBasket, Flame, Utensils],
+  "sponsor-vulnerable-families": [HandHeart, Users, PackageCheck, HeartPulse],
+  "shelter-elders-and-poor": [HandHeart, Users, Hammer, Home],
+  "help-mothers-start-a-business": [HandHeart, Users, Store, Coins],
 } as const;
 
 interface VisualProcessTrackProps {
@@ -26,12 +26,11 @@ interface VisualProcessTrackProps {
 }
 
 export function VisualProcessTrack({ slug, steps }: VisualProcessTrackProps) {
-  const icons =
-    STEP_ICONS[slug as keyof typeof STEP_ICONS] ?? STEP_ICONS["feed-the-homeless"];
+  const icons = STEP_ICONS[slug as keyof typeof STEP_ICONS] ?? STEP_ICONS["feed-the-homeless"];
 
   return (
-    <div className="rounded-2xl border border-stone-deep bg-alabaster/75 p-5 sm:p-7">
-      <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="sm:rounded-2xl sm:border sm:border-stone-deep sm:bg-alabaster/75 sm:p-7">
+      <ol className="relative grid gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {steps.map((step, index) => {
           const Icon = icons[index % icons.length]!;
           const isLast = index === steps.length - 1;
@@ -39,19 +38,25 @@ export function VisualProcessTrack({ slug, steps }: VisualProcessTrackProps) {
           return (
             <li
               key={step.title}
-              className="relative flex flex-col rounded-2xl border border-stone-deep bg-canvas p-4 shadow-2xs"
+              className="relative flex items-start gap-4 sm:flex-col sm:items-stretch sm:gap-0 sm:rounded-2xl sm:border sm:border-stone-deep sm:bg-canvas sm:p-4 sm:shadow-2xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gold-light bg-gold-tint text-gold-deep">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold-light bg-gold-tint text-gold-deep">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="font-serif text-lg font-medium text-gold-deep">
+                <span className="hidden font-serif text-lg font-medium text-gold-deep sm:inline">
                   0{index + 1}
                 </span>
               </div>
 
-              <h3 className="mt-3.5 !font-sans text-sm font-bold text-ink">{step.title}</h3>
-              <p className="mt-1 text-xs leading-snug text-muted">{step.detail}</p>
+              <div className="sm:mt-3.5">
+                <h3 className="!font-sans !text-base font-bold !tracking-normal text-ink sm:!text-[0.9375rem]">
+                  {step.title}
+                </h3>
+                <p className="mt-0.5 text-[0.9375rem] leading-snug text-muted sm:mt-1 sm:text-sm">
+                  {step.detail}
+                </p>
+              </div>
 
               {/* Desktop directional arrow badge between cards */}
               {!isLast ? (

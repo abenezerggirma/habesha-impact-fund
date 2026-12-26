@@ -1,0 +1,10 @@
+photos_videos
+site-review
+test-results
+playwright-report
+coverage
+tests
+.claude
+logo-files
+*.tsbuildinfo
+.env*.local

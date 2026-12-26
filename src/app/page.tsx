@@ -1,209 +1,232 @@
 import Link from "next/link";
-import { ArrowUpRight, Building2 } from "lucide-react";
-import { FieldFilmsShowcase } from "@/components/home/field-films-showcase";
-import { ImpactProcessFlow } from "@/components/home/impact-process-flow";
-import { TibebDivider } from "@/components/layout/brand-mark";
-import { AmbientVideo } from "@/components/media/ambient-video";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProgramCard } from "@/components/projects/program-card";
-import { projects } from "@/content/projects";
+import { siteConfig } from "@/config/site";
+import { MEAL_COST, projects } from "@/content/projects";
+
+const EXAMPLE_GIFT = 50;
+const PEOPLE_FED = EXAMPLE_GIFT / MEAL_COST;
+
+const FOCUS_AREAS: { title: string; text: string; people?: [who: string, help: string][] }[] = [
+  {
+    title: "Care for children and elders",
+    text: "The basics, for people who have no one to lean on.",
+    people: [
+      ["Children", "Meals, clothes and a place in school."],
+      ["Elders", "Food and medicine when they can’t support themselves."],
+      ["Shelter", "A safe, dry home for elders, and for mothers with children."],
+    ],
+  },
+  {
+    title: "Economic empowerment",
+    text: "Help for mothers and others in need to start a small business that can keep supporting their families.",
+  },
+  {
+    title: "Education support",
+    text: "Uniforms, books and supplies, so children can go to school and stay there.",
+  },
+  {
+    title: "Emergency relief",
+    text: "Hot meals for people who have nothing to eat today.",
+  },
+];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-alabaster via-canvas to-canvas pt-10 pb-16 md:pt-16 md:pb-22">
-        <div className="container-wide grid items-center gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-6">
-            <p className="eyebrow">Urgent Relief in Ethiopia · 100% Direct Impact</p>
-            <h1 className="mt-4">
-              Families in Ethiopia are on the brink. Be their lifeline.
-            </h1>
-            <p className="lead mt-5 max-w-lg">
-              Runaway prices have put even one meal a day out of reach. 100% of your gift delivers
-              hot food, safe elder roofs, and emergency rent.
+      {/* Opening */}
+      <section className="bg-gradient-to-b from-alabaster to-canvas pt-10 pb-12 md:pt-16 md:pb-14">
+        <div className="container-wide grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-14">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="font-serif text-xl text-gold-deep md:text-2xl">{siteConfig.tagline}</p>
+            <h1 className="mt-3">Standing with children, mothers and elders in Ethiopia.</h1>
+          </div>
+          <div className="min-w-0 lg:col-span-5">
+            <p className="text-lg leading-snug font-semibold text-ink">
+              We focus on sponsorship for children and elders, safe shelter, education, small
+              businesses for mothers, and emergency meals.
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link href="/donate" className="btn-primary">
-                Send Lifesaving Aid
+            <p className="lead mt-3">
+              Your donation goes directly to the people. Our Board pays the business expenses.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link href="/donate" className="btn-primary max-sm:!px-5">
+                Donate now
                 <ArrowUpRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
               </Link>
-              <Link href="/projects" className="btn-secondary">
-                See the 3 Crises
+              <Link href="/projects" className="btn-secondary max-sm:!px-5">
+                Explore causes
               </Link>
             </div>
-
-            <dl className="mt-9 grid grid-cols-3 gap-4 border-t border-stone-deep pt-6">
-              <div>
-                <dt className="text-xs font-medium text-muted">Reaches the Ground</dt>
-                <dd className="mt-0.5 font-serif text-2xl text-ink sm:text-3xl">100%</dd>
-              </div>
-              <div>
-                <dt className="text-xs font-medium text-muted">Taken for Overhead</dt>
-                <dd className="mt-0.5 font-serif text-2xl text-ink sm:text-3xl">$0</dd>
-              </div>
-              <div>
-                <dt className="text-xs font-medium text-muted">U.S. Tax-Deductible</dt>
-                <dd className="mt-0.5 font-serif text-2xl text-ink sm:text-3xl">501(c)(3)</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="min-w-0 lg:col-span-6">
-            <div className="relative">
-              <AmbientVideo
-                src="/media/videos/feeding-loop.mp4"
-                poster="/media/photos/feeding-platters.jpg"
-                alt="Freshly cooked platters of Ethiopian injera, lentil stews, and vegetables"
-                badge="Frontline Footage · Ethiopia"
-                className="aspect-16/10 shadow-elevated"
-              />
-
-              <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-stone-deep bg-canvas p-3 shadow-soft sm:relative sm:z-10 sm:-mt-9 sm:ml-8 sm:max-w-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/media/photos/shelter-elder-portrait.jpg"
-                  alt="Elderly Ethiopian woman inside her repaired home"
-                  className="h-14 w-18 shrink-0 rounded-xl object-cover"
-                />
-                <div>
-                  <p className="text-[0.68rem] font-bold tracking-wider text-gold-deep uppercase">
-                    The 100% Promise
-                  </p>
-                  <p className="mt-0.5 text-xs leading-snug text-ink-soft">
-                    Our Board pays every fee privately—100% of your gift saves lives.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* High-Contrast Crisis Severity Band */}
-      <section aria-label="The Crisis in Ethiopia" className="bg-ink py-10 text-white md:py-12">
-        <div className="container-wide grid gap-7 md:grid-cols-3 md:divide-x md:divide-white/15 md:gap-0">
-          <div className="md:pr-8">
-            <p className="text-[0.68rem] font-bold tracking-[0.14em] text-gold-light uppercase">
-              The Hunger Crisis
-            </p>
-            <p className="mt-1.5 font-serif text-2xl text-white">1 Meal — Or Nothing</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-              Soaring food costs force hungry elders and children through entire days on an empty
-              stomach.
-            </p>
-          </div>
-
-          <div className="md:px-8">
-            <p className="text-[0.68rem] font-bold tracking-[0.14em] text-gold-light uppercase">
-              The Shelter Crisis
-            </p>
-            <p className="mt-1.5 font-serif text-2xl text-white">Roofs Caving In</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-              Frail seniors sleep under leaking tarps on flooded dirt floors, unable to buy tin or
-              cement.
-            </p>
-          </div>
-
-          <div className="md:pl-8">
-            <p className="text-[0.68rem] font-bold tracking-[0.14em] text-gold-light uppercase">
-              The Eviction Crisis
-            </p>
-            <p className="mt-1.5 font-serif text-2xl text-white">One Missed Rent Away</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-              Widowed mothers face a brutal choice every month: feed their kids today, or end up on
-              the street.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Three Core Humanitarian Programs */}
-      <section id="programs" aria-labelledby="programs-heading" className="py-16 md:py-24">
+      {/* Causes */}
+      <section id="programs" aria-labelledby="programs-heading" className="pb-16 md:pb-24">
         <div className="container-wide">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">Where Lives Are on the Line</p>
-              <h2 id="programs-heading" className="mt-2">
-                Three urgent crises. Three ways your gift saves lives.
-              </h2>
-            </div>
-            <p className="max-w-xs text-xs leading-relaxed text-muted">
-              100% of every dollar goes straight to the front lines in Ethiopia.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-7 lg:grid-cols-3">
-            {projects.map((project) => (
+          <h2 id="programs-heading">Featured causes</h2>
+          <div className="mt-6 grid gap-7 md:mt-8 md:grid-cols-2">
+            {projects.slice(0, 2).map((project) => (
               <ProgramCard key={project.slug} project={project} headingLevel="h3" />
             ))}
           </div>
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-lg leading-snug text-ink-soft">
+              You can also give hot meals, or help a mother start a small business.
+            </p>
+            <Link href="/projects" className="btn-secondary shrink-0">
+              See all causes
+              <ArrowRight className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Interactive Visual Process Flow */}
+      {/* About us */}
+      <section
+        aria-labelledby="about-heading"
+        className="border-t border-stone-deep/80 bg-alabaster py-16 md:py-24"
+      >
+        <div className="container-wide">
+          <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
+            <div className="min-w-0 lg:col-span-7">
+              <h2 id="about-heading">About us</h2>
+              <p className="lead mt-4">
+                Habesha Impact is a registered U.S. nonprofit, here to give back when people in
+                Ethiopia need it most.
+              </p>
+              <p className="lead mt-4">
+                Many of us living abroad want to help, but it’s hard to know who to trust. We are
+                the link. You give here, and nonprofits we work with in Ethiopia deliver the help
+                there.
+              </p>
+              <Link
+                href="/about"
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-ink transition-colors hover:text-gold-deep"
+              >
+                Read our story
+                <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+              </Link>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/photos/feeding-sharing.jpg"
+              alt="Hands breaking injera and sharing a freshly prepared meal in Ethiopia"
+              loading="lazy"
+              className="aspect-16/10 w-full rounded-2xl border border-stone-deep object-cover shadow-soft lg:col-span-5"
+            />
+          </div>
+
+          <div className="mt-12 grid gap-10 border-t border-stone-deep pt-10 md:mt-16 md:grid-cols-2 md:gap-0 md:divide-x md:divide-stone-deep md:pt-12">
+            <div className="md:pr-12">
+              <h3>
+                <span className="block text-6xl leading-none lg:text-7xl">100%</span>{" "}
+                <span className="mt-3 block text-2xl">tax-deductible</span>
+              </h3>
+              <p className="mt-2 max-w-md text-base leading-relaxed text-muted">
+                Habesha Impact Fund is a registered U.S. 501(c)(3) nonprofit. You can get a written
+                receipt for every donation and deduct it from your taxes as the law allows.
+              </p>
+            </div>
+            <div className="md:pl-12">
+              <h3>
+                <span className="block text-6xl leading-none lg:text-7xl">100%</span>{" "}
+                <span className="mt-3 block text-2xl">volunteer-run</span>
+              </h3>
+              <p className="mt-2 max-w-md text-base leading-relaxed text-muted">
+                Everyone on our team is a volunteer. We give our own time and resources, and we stay
+                with each project on the ground until the work is done.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What we do */}
+      <section
+        aria-labelledby="focus-heading"
+        className="border-t border-stone-deep/80 py-16 md:py-24"
+      >
+        <div className="container-wide grid gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <p className="font-semibold text-gold-deep">What we do</p>
+            <h2 id="focus-heading" className="mt-2">
+              Our focus areas
+            </h2>
+            <p className="lead mt-4">
+              Food and shelter for people in need now, and a way for families to support themselves.
+            </p>
+          </div>
+
+          <ul className="min-w-0 divide-y divide-stone-deep border-y border-stone-deep lg:col-span-8">
+            {FOCUS_AREAS.map(({ title, text, people }) => (
+              <li key={title} className="py-7 md:py-9">
+                <h3 className="text-2xl leading-snug md:text-3xl">{title}</h3>
+                <p className="mt-2 max-w-xl text-base leading-relaxed text-ink-soft">{text}</p>
+                {people ? (
+                  <dl className="mt-5 grid gap-4 sm:grid-cols-3 sm:gap-6">
+                    {people.map(([who, help]) => (
+                      <div key={who} className="border-l-2 border-gold-light pl-4">
+                        <dt className="font-semibold text-ink">{who}</dt>
+                        <dd className="mt-0.5 text-base leading-snug text-muted">{help}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How it works */}
       <section
         id="how-it-works"
         aria-labelledby="process-heading"
-        className="border-y border-stone-deep/80 bg-alabaster py-16 md:py-24"
+        className="border-t border-stone-deep/80 bg-alabaster py-16 md:py-24"
       >
         <div className="container-wide">
-          <div className="mb-9 max-w-2xl">
-            <p className="eyebrow">The 100% Promise</p>
-            <h2 id="process-heading" className="mt-2">
-              100% of your money fights hunger and homelessness. Not overhead.
-            </h2>
-            <p className="mt-2 text-sm text-muted">
-              Tap a crisis below to see exactly where every dollar goes—and how we prove it.
-            </p>
-          </div>
+          <h2 id="process-heading">Your whole gift reaches people</h2>
 
-          <ImpactProcessFlow />
-        </div>
-      </section>
-
-      {/* Field Documentary Films Showcase */}
-      <section aria-labelledby="field-films-heading" className="py-16 md:py-24">
-        <div className="container-wide">
-          <div className="max-w-xl">
-            <p className="eyebrow">Proof From the Front Lines</p>
-            <h2 id="field-films-heading" className="mt-2">
-              Don’t just take our word for it. See the reality on the ground.
-            </h2>
-            <p className="mt-2 text-sm text-muted">
-              Unfiltered field footage from Ethiopia—never stock video. Click to watch with audio.
-            </p>
-          </div>
-
-          <div className="mt-9">
-            <FieldFilmsShowcase projects={projects} />
-          </div>
-
-          <div className="mt-14">
-            <TibebDivider />
-          </div>
-
-          {/* Sleek Corporate Matching Strip */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-2xl border border-stone-deep bg-alabaster p-6 sm:flex-row sm:items-center sm:px-8">
-            <div className="flex items-center gap-4">
-              <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold-light bg-gold-tint text-gold-deep sm:inline-flex">
-                <Building2 className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="text-lg">Double Your Lifeline Through Employer Matching</h3>
-                <p className="mt-0.5 text-xs text-muted">
-                  Match your U.S. 501(c)(3) gift dollar-for-dollar via Benevity and workplace
-                  portals.
-                </p>
+          <ol className="mt-9 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-stone-deep">
+            <li className="md:pr-10">
+              <p className="font-serif text-7xl leading-none text-ink lg:text-8xl">
+                ${EXAMPLE_GIFT}
+              </p>
+              <p className="mt-5 text-lg font-semibold text-ink">You give</p>
+              <p className="mt-1 text-base text-muted">Tax-deductible in the U.S.</p>
+            </li>
+            <li className="md:px-10">
+              <p className="font-serif text-7xl leading-none text-ink lg:text-8xl">$0</p>
+              <p className="mt-5 text-lg font-semibold text-ink">We take out</p>
+              <p className="mt-1 text-base text-muted">
+                Our Board pays the platform fees and other business expenses.
+              </p>
+            </li>
+            <li className="col-span-2 md:col-span-1 md:pl-10">
+              <div aria-hidden="true" className="grid w-fit grid-cols-10 gap-1.5">
+                {Array.from({ length: PEOPLE_FED }, (_, plate) => (
+                  <span
+                    key={plate}
+                    className="h-5 w-5 rounded-full md:h-3.5 md:w-3.5 lg:h-5 lg:w-5 border-2 border-gold bg-gold-light"
+                  />
+                ))}
               </div>
-            </div>
-            <Link
-              href="/donate#corporate-matching"
-              className="btn-secondary !min-h-10 !px-5 !text-xs shrink-0"
-            >
-              Match Your Gift
-            </Link>
-          </div>
+              <p className="mt-5 text-lg font-semibold text-ink">{PEOPLE_FED} people eat</p>
+              <p className="mt-1 text-base text-muted">
+                One plate each. The other programs work the same way.
+              </p>
+            </li>
+          </ol>
+
+          <Link
+            href="/transparency"
+            className="mt-8 inline-flex min-h-11 items-center gap-1.5 text-base md:mt-12 font-semibold text-ink transition-colors hover:text-gold-deep"
+          >
+            See where your money goes
+            <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </>

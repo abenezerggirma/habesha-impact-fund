@@ -20,7 +20,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-stone-deep bg-canvas px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-gold hover:text-ink"
+      className="inline-flex cursor-pointer items-center min-h-11 gap-1.5 rounded-full border border-stone-deep bg-canvas px-3 text-sm font-medium text-ink-soft transition-colors hover:border-gold hover:text-ink"
     >
       {status === "copied" ? (
         <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function CopyEmailActions({
         href={gmailHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-full border border-stone-deep bg-canvas px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-gold hover:text-ink"
+        className="inline-flex items-center min-h-11 gap-1.5 rounded-full border border-stone-deep bg-canvas px-3 text-sm font-medium text-ink-soft transition-colors hover:border-gold hover:text-ink"
       >
         <ExternalLink className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
         Open in Gmail

@@ -35,11 +35,11 @@ export function FieldFilmsShowcase({ projects }: { projects: Project[] }) {
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-alabaster px-2.5 py-0.5 text-[0.7rem] font-medium text-ink-soft ring-1 ring-stone-deep">
                   <Film className="h-3 w-3 text-gold" aria-hidden="true" />
-                  {project.video.duration}
+                  {project.video?.duration}
                 </span>
               </div>
               <p className="mt-2 font-serif text-xl text-ink">{project.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted">{project.video.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">{project.video?.title}</p>
             </button>
           );
         })}
@@ -56,7 +56,9 @@ export function FieldFilmsShowcase({ projects }: { projects: Project[] }) {
       </div>
 
       <div className="lg:col-span-7">
-        <DocumentaryPlayer key={activeProject.slug} video={activeProject.video} />
+        {activeProject.video ? (
+          <DocumentaryPlayer key={activeProject.slug} video={activeProject.video} />
+        ) : null}
       </div>
     </div>
   );

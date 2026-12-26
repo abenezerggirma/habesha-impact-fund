@@ -10,7 +10,7 @@ export function ShareProgramButton({ title, slug }: { title: string; slug: strin
     const url = `${window.location.origin}/projects/${slug}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: `${title} — Habesha Impact Fund`, url });
+        await navigator.share({ title: `${title} — Habesha Impact`, url });
         return;
       } catch {
         // User dismissed share sheet or unsupported
@@ -26,16 +26,16 @@ export function ShareProgramButton({ title, slug }: { title: string; slug: strin
   };
 
   return (
-    <button type="button" onClick={handleShare} className="btn-secondary !min-h-10 !px-4 !text-xs">
+    <button type="button" onClick={handleShare} className="btn-secondary !min-h-11 !px-4 !text-sm">
       {copied ? (
         <>
           <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-          Link Copied
+          Link copied
         </>
       ) : (
         <>
           <Share2 className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
-          Share Program
+          Share
         </>
       )}
     </button>

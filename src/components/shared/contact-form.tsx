@@ -4,23 +4,17 @@ import * as React from "react";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import { CopyEmailActions } from "@/components/shared/copy-email-actions";
 import { organization } from "@/content/organization";
-import { ContactFormSchema } from "@/lib/validation/schemas";
+import { ContactFormSchema, ContactInquiryTypeSchema } from "@/lib/validation/schemas";
 import type { ContactInquiryType } from "@/types";
 
 interface ContactFormProps {
   initialInquiryType?: ContactInquiryType;
-  initialSubject?: string;
 }
 
-export function ContactForm({
-  initialInquiryType = "General Inquiry",
-  initialSubject = "",
-}: ContactFormProps) {
+export function ContactForm({ initialInquiryType = "General question" }: ContactFormProps) {
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
-  const [inquiryType, setInquiryType] =
-    React.useState<ContactInquiryType>(initialInquiryType);
-  const [subject, setSubject] = React.useState(initialSubject);
+  const [inquiryType, setInquiryType] = React.useState<ContactInquiryType>(initialInquiryType);
   const [message, setMessage] = React.useState("");
   const [honeypot, setHoneypot] = React.useState("");
 
@@ -32,10 +26,11 @@ export function ContactForm({
   }>({ status: "idle" });
 
   const targetEmail =
-    inquiryType === "General Inquiry" || inquiryType === "Ethiopian Nonprofit Partnership"
+    inquiryType === "General question" || inquiryType === "A nonprofit in Ethiopia"
       ? organization.generalEmail
       : organization.donationEmail;
 
+  const subject = `${inquiryType} — ${name}`;
   const emailBody = `${message}\n\n—\n${name}\n${email}`;
   const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
 
@@ -48,7 +43,6 @@ export function ContactForm({
       name,
       email,
       inquiryType,
-      subject,
       message,
       honeypot,
     });
@@ -81,7 +75,6 @@ export function ContactForm({
         setSubmitState({ status: "delivered" });
         setName("");
         setEmail("");
-        setSubject("");
         setMessage("");
       } else if (response.status === 503 || data.code === "PROVIDER_NOT_CONFIGURED") {
         setSubmitState({ status: "email_ready" });
@@ -112,7 +105,7 @@ export function ContactForm({
       <p
         id={`contact-${field}-error`}
         role="alert"
-        className="mt-1.5 text-xs font-medium text-error"
+        className="mt-1.5 text-sm font-medium text-error"
       >
         {fieldErrors[field]}
       </p>
@@ -122,7 +115,7 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      aria-label="Contact Habesha Impact Fund"
+      aria-label="Contact Habesha Impact"
       className="grid gap-5"
     >
       <div className="hidden" aria-hidden="true">
@@ -180,7 +173,7 @@ export function ContactForm({
           htmlFor="contact-inquiry-type"
           className="mb-1.5 block text-sm font-semibold text-ink"
         >
-          Inquiry topic
+          What is it about?
         </label>
         <select
           id="contact-inquiry-type"
@@ -189,31 +182,10 @@ export function ContactForm({
           onChange={(e) => setInquiryType(e.target.value as ContactInquiryType)}
           className="input-clean font-medium"
         >
-          <option value="General Inquiry">General question</option>
-          <option value="Donation & Credit Card Inquiry">Individual donation or tax receipt</option>
-          <option value="Corporate Giving & Bank Details">
-            Corporate matching, Benevity & bank transfer
-          </option>
-          <option value="Ethiopian Nonprofit Partnership">
-            Ethiopian registered nonprofit partnership
-          </option>
+          {ContactInquiryTypeSchema.options.map((topic) => (
+            <option key={topic}>{topic}</option>
+          ))}
         </select>
-      </div>
-
-      <div>
-        <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-semibold text-ink">
-          Subject
-        </label>
-        <input
-          id="contact-subject"
-          name="subject"
-          type="text"
-          required
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          {...errorProps("subject")}
-        />
-        {errorText("subject")}
       </div>
 
       <div>
@@ -233,7 +205,7 @@ export function ContactForm({
       </div>
 
       <div>
-        <button type="submit" disabled={isSubmitting} className="btn-primary">
+        <button type="submit" disabled={isSubmitting} className="btn-primary w-full sm:w-auto">
           <Send className="h-4 w-4 text-gold-light" aria-hidden="true" />
           {isSubmitting ? "Sending…" : "Send message"}
         </button>
@@ -256,11 +228,10 @@ export function ContactForm({
         >
           <p>
             <strong className="font-semibold text-ink">Your message hasn’t been sent yet.</strong>{" "}
-            Automated mail relay is not active on this environment—click below to send your
-            pre-filled message directly to <strong>{targetEmail}</strong>.
+            Open it in your email and press send. It goes to <strong>{targetEmail}</strong>.
           </p>
           <div>
-            <a href={mailtoHref} className="btn-primary !min-h-10 !px-5 !text-xs">
+            <a href={mailtoHref} className="btn-primary !px-5 !text-sm">
               <Mail className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
               Open the email
             </a>

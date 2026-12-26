@@ -1,65 +1,77 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, EyeOff, Globe2, Scale, Users } from "lucide-react";
-import { TibebDivider } from "@/components/layout/brand-mark";
-import { projects } from "@/content/projects";
+import { ArrowRight } from "lucide-react";
+import { CoffeeDrawing, PlateDrawing } from "@/components/home/gift-illustrations";
+import { DotDivider } from "@/components/layout/brand-mark";
+import { organization } from "@/content/organization";
+import { MEAL_COST } from "@/content/projects";
+import { formatCurrency } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Habesha Impact Fund is a U.S. 501(c)(3) public charity delivering 100% of public gifts to feed the hungry, shelter elders, and keep families off the street in Ethiopia.",
+    "Habesha Impact is a U.S. 501(c)(3) nonprofit that connects Ethiopians abroad with people in need in Ethiopia. Read our story and how we work.",
   alternates: { canonical: "/about" },
 };
 
-const principles = [
+const COFFEE_PRICE = 5;
+const PEOPLE_FED = COFFEE_PRICE / MEAL_COST;
+
+const questions = [
   {
-    icon: Scale,
-    title: "Board Pays Overhead",
-    body: "Board members privately fund fees and filings so 100% of public gifts reach people in need.",
+    question: "Is Habesha Impact a registered nonprofit?",
+    answer: (
+      <>
+        Yes. We are registered with the IRS as {organization.legalName}, a U.S. 501(c)(3) nonprofit,
+        and your gift is tax-deductible in the U.S.
+        {organization.ein ? ` Our EIN is ${organization.ein}.` : null}{" "}
+        <a href={`mailto:${organization.donationEmail}`} className="link-underline">
+          Request our IRS letter
+        </a>
+        .
+      </>
+    ),
   },
   {
-    icon: Globe2,
-    title: "Local Ethiopian Teams",
-    body: "Registered local partners buy food, roofing, and rent directly—zero foreign overhead.",
+    question: "How are your operating costs covered?",
+    answer:
+      "Our Board pays the platform fees and other business expenses, so 100% of your donation goes to the people.",
   },
   {
-    icon: Users,
-    title: "Focused on Survival",
-    body: "Hot meals today, dry roofs for elders, and monthly food + rent before eviction hits.",
+    question: "How will I know my gift was delivered?",
+    answer: (
+      <>
+        We ask for a report and confirmation of delivery, and we share them with you.{" "}
+        <Link href="/transparency" className="link-underline">
+          Follow your gift
+        </Link>
+        .
+      </>
+    ),
   },
-  {
-    icon: EyeOff,
-    title: "Real Footage, Private Faces",
-    body: "100% real field video—blurring faces whenever needed to protect kids and mothers.",
-  },
-] as const;
+];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-stone-deep/80 bg-alabaster pt-12 pb-16 md:pt-18 md:pb-20">
-        <div className="container-wide grid items-center gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-6">
-            <p className="eyebrow">Our Mission</p>
-            <h1 className="mt-2.5">
-              When crisis hits hardest, 100% of your help reaches the front lines.
-            </h1>
-            <p className="lead mt-4">
-              Founded in the United States to turn donor compassion into immediate hot meals, safe
-              elder roofs, and homelessness prevention across Ethiopia.
+      {/* Our story, and who we are */}
+      <section
+        aria-labelledby="story-heading"
+        className="border-b border-stone-deep/80 bg-alabaster pt-12 pb-16 md:pt-18 md:pb-20"
+      >
+        <div className="container-wide grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-7">
+            <h1 id="story-heading">Our story</h1>
+            <p className="lead mt-5">
+              For years, our founders gave individually to people in need and to nonprofits in
+              Ethiopia. They saw first-hand how even modest support could change lives.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="/projects" className="btn-primary">
-                See Our 3 Programs
-                <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
-              </Link>
-              <Link href="/transparency" className="btn-secondary">
-                See How It Works
-              </Link>
-            </div>
+            <p className="lead mt-4">
+              They also saw a gap. Many Ethiopians abroad want to help, but have no reliable way to
+              find organizations they can trust. Habesha Impact was founded to close that gap.
+            </p>
           </div>
-
-          <div className="min-w-0 lg:col-span-6">
+          <div className="grid min-w-0 content-start gap-6 lg:col-span-5">
             <div className="grid grid-cols-12 gap-3.5">
               <figure className="col-span-7 overflow-hidden rounded-2xl border border-stone-deep bg-canvas shadow-soft">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -72,97 +84,84 @@ export default function AboutPage() {
               <figure className="col-span-5 overflow-hidden rounded-2xl border border-gold-light bg-canvas shadow-soft">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/media/photos/shelter-elder-portrait.jpg"
-                  alt="An elderly Ethiopian mother inside her repaired home"
+                  src="/media/photos/business-mother-baby.jpg"
+                  alt="A young mother smiling down at the baby in her arms, the baby’s face blurred"
                   className="aspect-4/3 h-full w-full object-cover"
                 />
               </figure>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Guiding Principles */}
-      <section aria-labelledby="principles-heading" className="py-14 md:py-20">
-        <div className="container-wide">
-          <p className="eyebrow">How We Operate</p>
-          <h2 id="principles-heading" className="mt-2">
-            Zero wasted overhead. Direct survival aid.
-          </h2>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="surface-card p-6">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gold-light bg-gold-tint text-gold-deep">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 !font-sans text-base font-bold text-ink">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.body}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Three Pillars Summary */}
-      <section
-        aria-labelledby="focus-areas-heading"
-        className="border-y border-stone-deep/80 bg-alabaster py-14 md:py-20"
-      >
-        <div className="container-wide">
-          <p className="eyebrow">Three Survival Priorities</p>
-          <h2 id="focus-areas-heading" className="mt-2">
-            Where your gift goes.
-          </h2>
-
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {projects.map((project) => (
-              <div key={project.slug} className="surface-card flex flex-col p-6">
-                <span className="text-xs font-semibold tracking-wider text-gold-deep uppercase">
-                  {project.number} · {project.pillar}
-                </span>
-                <h3 className="mt-2 text-xl">{project.title}</h3>
-                <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">{project.summary}</p>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-ink transition-colors hover:text-gold-deep"
-                >
-                  Watch field video
-                  <ArrowRight className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Local Ethiopian NGO Partnership Callout */}
-      <section aria-labelledby="partner-cta-heading" className="py-14 md:py-20">
-        <div className="container-wide">
-          <div className="surface-card flex flex-col items-start justify-between gap-6 bg-gold-tint/45 p-7 sm:flex-row sm:items-center sm:p-9">
-            <div>
-              <p className="eyebrow">Ethiopian Nonprofits</p>
-              <h2 id="partner-cta-heading" className="mt-1.5 !text-2xl">
-                Lead a registered humanitarian NGO in Ethiopia?
-              </h2>
-              <p className="mt-1 text-xs text-ink-soft">
-                Share your registration and local feeding, shelter, or family relief work.
+            <div className="surface-card p-6 sm:p-8">
+              <h2 className="!text-2xl">Who we are</h2>
+              <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                Habesha Impact is a U.S. 501(c)(3) nonprofit that connects Ethiopians abroad with
+                people in need in Ethiopia. You give here, and proven local nonprofits deliver the
+                help there.
               </p>
             </div>
-            <Link
-              href="/contact?type=Ethiopian+Nonprofit+Partnership"
-              className="btn-primary shrink-0"
-            >
-              Partner With Us
+          </div>
+        </div>
+      </section>
+
+      {/* What one coffee buys */}
+      <section
+        aria-labelledby="coffee-heading"
+        className="border-b border-stone-deep/80 py-14 md:py-20"
+      >
+        <div className="container-wide">
+          <h2 id="coffee-heading" className="max-w-3xl">
+            The price of one coffee here feeds {PEOPLE_FED}&nbsp;people in Ethiopia.
+          </h2>
+
+          <div className="mt-9 grid grid-cols-[3.75rem_1fr] items-end gap-x-7 md:mt-12 md:grid-cols-[6.5rem_1fr] md:gap-x-16">
+            <CoffeeDrawing />
+            <div className="grid max-w-xl grid-cols-4 gap-2 md:gap-4">
+              {Array.from({ length: PEOPLE_FED }, (_, person) => (
+                <PlateDrawing key={person} />
+              ))}
+            </div>
+            <p className="mt-4 self-start text-base leading-snug text-muted">
+              <strong className="block text-lg font-semibold text-ink">
+                {formatCurrency(COFFEE_PRICE)}
+              </strong>
+              1&nbsp;coffee
+            </p>
+            <p className="mt-4 self-start text-base leading-snug text-muted">
+              <strong className="block text-lg font-semibold text-ink">
+                {formatCurrency(MEAL_COST)} each
+              </strong>
+              {PEOPLE_FED} hot meals
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="questions-heading" className="py-14 md:py-20">
+        <div className="container-wide">
+          <h2 id="questions-heading">Common questions</h2>
+          <dl className="mt-8 grid gap-x-10 md:mt-10 md:grid-cols-3">
+            {questions.map(({ question, answer }) => (
+              <div key={question} className="border-t border-stone-deep py-6">
+                <dt className="font-serif text-xl leading-snug text-ink md:text-2xl">{question}</dt>
+                <dd className="mt-2 text-base leading-relaxed text-muted">{answer}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="surface-card mt-8 flex flex-col items-start justify-between gap-6 bg-gold-tint/45 p-7 sm:flex-row sm:items-center sm:p-9">
+            <div>
+              <h2 className="!text-2xl">Do you run a registered nonprofit in Ethiopia?</h2>
+              <p className="mt-1.5 text-base text-ink-soft">
+                Tell us what you do and who you help.
+              </p>
+            </div>
+            <Link href="/contact?type=A+nonprofit+in+Ethiopia" className="btn-primary shrink-0">
+              Write to us
               <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="mt-14">
-            <TibebDivider />
+            <DotDivider />
           </div>
         </div>
       </section>

@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
 import { GiftForm } from "@/components/donations/gift-form";
-import { TibebDivider } from "@/components/layout/brand-mark";
+import { DotDivider } from "@/components/layout/brand-mark";
 import { CopyEmailActions } from "@/components/shared/copy-email-actions";
 import { organization } from "@/content/organization";
 import { projects } from "@/content/projects";
 import { validateDonationAmount } from "@/lib/donations";
+import { stripeKey } from "@/lib/donations/stripe";
 
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "Make a 100% direct, U.S. 501(c)(3) tax-deductible gift to feed the hungry, rebuild roofs for elders, and keep families off the street in Ethiopia.",
+    "Sponsor a child, an elder or someone in need in Ethiopia for $10 a month, feed 20 people for $25, help repair a home, or help a mother start a small business. Tax-deductible in the U.S.",
   alternates: { canonical: "/donate" },
 };
 
@@ -20,70 +21,90 @@ interface DonatePageProps {
     project?: string;
     amount?: string;
     frequency?: string;
+    problem?: string;
   }>;
 }
 
 const COMPANY_MATCHING_EMAIL = {
-  subject: "Corporate Matching / Institutional Gift — Habesha Impact Fund",
-  body: "Hello Habesha Impact Fund team,\n\nWe would like to arrange a corporate gift, workplace match (e.g. Benevity), or wire transfer. Please send your IRS 501(c)(3) determination letter and banking instructions.\n\nCompany / Institution:\nMatching Portal (if applicable):\n\nThank you,\n",
+  subject: "Employer matching — Habesha Impact",
+  body: "Hello Habesha Impact team,\n\nI would like to arrange a matching gift or bank transfer. Please send your IRS 501(c)(3) letter and bank details.\n\nCompany:\nMatching portal, if there is one (for example Benevity):\n\nThank you,\n",
 };
 
 export default async function DonatePage({ searchParams }: DonatePageProps) {
-  const { project, amount, frequency } = await searchParams;
+  const { project, amount, frequency, problem } = await searchParams;
   const parsedAmount = Number(amount);
   const validInitialAmount = validateDonationAmount(parsedAmount).valid ? parsedAmount : undefined;
 
   return (
     <>
       <section className="border-b border-stone-deep/80 bg-gradient-to-b from-alabaster to-canvas pt-10 pb-16 md:pt-16 md:pb-24">
-        <div className="container-wide grid items-start gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-5">
-            <p className="eyebrow">100% Direct Impact · U.S. 501(c)(3)</p>
-            <h1 className="mt-2.5">Hunger doesn’t wait. Send lifesaving aid today.</h1>
-            <p className="lead mt-4">
-              Every cent you give feeds the hungry, shelters frail elders, or keeps a family off
-              the street—our Board covers all fees.
-            </p>
-
-            <div className="mt-7 grid gap-3 rounded-2xl border border-stone-deep bg-canvas p-5">
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-                <p className="text-xs text-ink-soft">
-                  <strong className="font-semibold text-ink">100% Direct Aid:</strong> Board covers
-                  all card, wire, and admin costs privately.
-                </p>
-              </div>
-              <div className="flex items-center gap-3 border-t border-stone-deep/70 pt-3">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-                <p className="text-xs text-ink-soft">
-                  <strong className="font-semibold text-ink">501(c)(3) Receipt:</strong> Official
-                  U.S. tax-deductible receipt issued for every gift.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 text-xs text-muted">
-              <Link href="/transparency" className="link-underline">
-                See the visual dollar flow →
-              </Link>
-            </div>
-          </div>
+        <div className="container-wide grid items-start gap-7 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
+          <h1 className="min-w-0 lg:col-span-5">Every dollar makes an impact.</h1>
 
           <section
+            id="give"
             aria-label="Make a gift"
-            className="surface-card min-w-0 p-6 sm:p-8 lg:col-span-7"
+            className="surface-card min-w-0 scroll-mt-24 p-5 sm:p-8 lg:col-span-7 lg:row-span-2"
           >
+            {problem ? (
+              <p
+                role="alert"
+                className="mb-6 rounded-xl border border-gold bg-gold-tint p-4 text-base text-ink"
+              >
+                <strong className="font-semibold">The payment page didn’t open.</strong> You haven’t
+                been charged. Please try again, or email{" "}
+                <a
+                  href={`mailto:${organization.donationEmail}`}
+                  className="font-semibold underline"
+                >
+                  {organization.donationEmail}
+                </a>
+                .
+              </p>
+            ) : null}
             <GiftForm
               projects={projects}
               initialProject={project}
               initialAmount={validInitialAmount}
               initialFrequency={frequency === "monthly" ? "monthly" : "one-time"}
+              canPayOnline={Boolean(stripeKey())}
             />
           </section>
+
+          <div className="min-w-0 lg:col-span-5 lg:row-start-2">
+            <div className="grid gap-3 rounded-2xl border border-stone-deep bg-canvas p-5">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                <p className="text-sm text-ink-soft">
+                  <strong className="font-semibold text-ink">
+                    Your whole gift goes to people.
+                  </strong>{" "}
+                  Our Board pays the platform fees and other business expenses.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 border-t border-stone-deep/70 pt-3">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                <p className="text-sm text-ink-soft">
+                  <strong className="font-semibold text-ink">Tax-deductible in the U.S.</strong> Tax
+                  receipt available for every gift.
+                  {organization.ein ? ` EIN ${organization.ein}.` : null}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 text-sm text-muted">
+              <Link
+                href="/transparency"
+                className="link-underline inline-flex min-h-11 items-center"
+              >
+                See where your money goes
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Corporate Matching, Benevity & Wire Transfers */}
+      {/* Employer matching and bank transfers */}
       <section
         id="corporate-matching"
         aria-labelledby="corporate-heading"
@@ -97,11 +118,11 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
               </span>
               <div>
                 <h2 id="corporate-heading" className="!text-xl">
-                  Corporate Matching, Benevity & Wire Transfers
+                  Does your employer match gifts?
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  Need our IRS 501(c)(3) determination letter, W-9, or bank wire instructions for a
-                  workplace match or DAF grant? Email{" "}
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  Your gift could go twice as far. We can send your employer our IRS letter, W-9 and
+                  bank details. Email{" "}
                   <strong className="text-ink">{organization.donationEmail}</strong>.
                 </p>
               </div>
@@ -112,20 +133,17 @@ export default async function DonatePage({ searchParams }: DonatePageProps) {
                 href={`mailto:${organization.donationEmail}?subject=${encodeURIComponent(
                   COMPANY_MATCHING_EMAIL.subject
                 )}&body=${encodeURIComponent(COMPANY_MATCHING_EMAIL.body)}`}
-                className="btn-primary !min-h-10 !px-5 !text-xs"
+                className="btn-primary !px-5 !text-sm"
               >
                 <Mail className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
-                Email Corporate Desk
+                Email us about matching
               </a>
-              <CopyEmailActions
-                email={organization.donationEmail}
-                {...COMPANY_MATCHING_EMAIL}
-              />
+              <CopyEmailActions email={organization.donationEmail} {...COMPANY_MATCHING_EMAIL} />
             </div>
           </div>
 
           <div className="mt-14">
-            <TibebDivider />
+            <DotDivider />
           </div>
         </div>
       </section>

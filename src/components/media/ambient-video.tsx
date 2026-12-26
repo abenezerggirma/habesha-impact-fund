@@ -12,32 +12,37 @@ interface AmbientVideoProps {
   badge?: string;
 }
 
+/** A silent clip that plays by itself while it is on the screen. */
 export function AmbientVideo({ src, poster, alt, className, badge }: AmbientVideoProps) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = React.useState(true);
 
   React.useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches && videoRef.current) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIsPlaying(false);
   }, []);
 
-  const togglePlayback = () => {
+  // Off screen the clip rests, so a page with many of them stays light on a phone.
+  React.useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {});
-      }
-      setIsPlaying(true);
-    } else {
+    if (!video || !isPlaying) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.at(-1)?.isIntersecting) return video.pause();
+      video.play().catch((error: DOMException) => {
+        // Low Power Mode and similar settings refuse: offer the play button instead.
+        if (error.name === "NotAllowedError") setIsPlaying(false);
+      });
+    });
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
       video.pause();
-      setIsPlaying(false);
-    }
+    };
+  }, [isPlaying]);
+
+  const togglePlayback = () => {
+    // Started from the tap itself, which phones always allow.
+    if (!isPlaying) videoRef.current?.play().catch(() => {});
+    setIsPlaying(!isPlaying);
   };
 
   return (
@@ -52,11 +57,10 @@ export function AmbientVideo({ src, poster, alt, className, badge }: AmbientVide
         src={src}
         poster={poster}
         aria-label={alt}
-        autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         className="h-full w-full object-cover"
       />
       <div
@@ -73,7 +77,7 @@ export function AmbientVideo({ src, poster, alt, className, badge }: AmbientVide
         type="button"
         onClick={togglePlayback}
         aria-label={isPlaying ? "Pause background motion" : "Play background motion"}
-        className="absolute right-3.5 bottom-3.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-ink/65 text-white backdrop-blur-md transition-colors hover:bg-ink/85"
+        className="absolute right-3.5 bottom-3.5 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-ink/65 text-white backdrop-blur-md transition-colors hover:bg-ink/85"
       >
         {isPlaying ? (
           <Pause className="h-3.5 w-3.5" aria-hidden="true" />

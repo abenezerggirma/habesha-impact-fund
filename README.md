@@ -1,41 +1,44 @@
-# Habesha Impact Fund — Official Website
+# Habesha Impact — Official Website
 
-Official website for **Habesha Impact Fund**, an approved U.S. 501(c)(3) tax-exempt nonprofit dedicated to humanitarian relief and homelessness prevention in Ethiopia (`habeshaimpact.org`).
+Official website for **Habesha Impact**, an approved U.S. 501(c)(3) tax-exempt nonprofit dedicated to humanitarian relief and homelessness prevention in Ethiopia (`habeshaimpact.org`).
 
-## Three Core Humanitarian Programs
+## Programs
 
-1. **Feeding the Homeless & Poor** (`/projects/feed-the-homeless`) — Freshly cooked hot Ethiopian meals and clean bottled drinking water served with dignity to unhoused neighbors, elders, and impoverished families.
-2. **Sheltering Elders & the Poor** (`/projects/shelter-elders-and-poor`) — Rebuilding collapsing, rain-damaged dwellings into dry, weatherproof, lockable homes with clean interiors and warm bedding for vulnerable elders.
-3. **Sponsoring Children, Elders & Widowed Mothers** (`/projects/sponsor-vulnerable-families`) — Monthly food staples, rent/shelter continuity, health care, and school essentials that stop families, elders, and widowed mothers from falling into street homelessness.
+1. **Sponsor a child or an elder** (`/projects/sponsor-vulnerable-families`): $10 a month, or $120 once for a year.
+2. **Shelter a mother, an elder or a family** (`/projects/shelter-elders-and-poor`): from $150.
+3. **Help someone eat today** (`/projects/feed-the-homeless`): from $25 for 20 people, in the donor's or their family's name.
+4. **Help a mother start a small business** (`/projects/help-mothers-start-a-business`): from $150.
+
+Wording, photos and gift amounts live in `src/content/projects.ts`. Every "feeds N people" figure comes from `MEAL_COST` there.
 
 ## Pages
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Editorial hero with live field footage, 3-program continuum of care, interactive field film showcase, and 100% Direct-to-Impact ledger |
-| `/projects` | Overview of all three active humanitarian programs |
-| `/projects/[slug]` | Dedicated program detail page with full field documentary player, photo gallery, before/after restoration proof, and direct program giving card |
-| `/transparency` | Detailed breakdown of the 100% Direct-to-Program model, Board-funded operations, and Ethiopian partner controls |
-| `/about` | Organization background, governance principles, beneficiary dignity standards, and local NGO partnership inquiry |
-| `/donate` | One-time and monthly donation suite with program designation plus Corporate Matching & Benevity instructions |
-| `/contact` | Direct donor/partnership desks and validated contact form |
+| Route              | Purpose                                                           |
+| ------------------ | ----------------------------------------------------------------- |
+| `/`                | Opening, the four programs, how it works                          |
+| `/projects`        | The four programs                                                 |
+| `/projects/[slug]` | One program: film, need, steps, photos and giving form            |
+| `/transparency`    | Where the money goes, and what donors hear back                   |
+| `/about`           | Our story, who we are, what one coffee buys, and common questions |
+| `/donate`          | One-time and monthly giving, and employer matching                |
+| `/contact`         | Email addresses and contact form                                  |
 
 ## Media Assets
 
-- **Field Photographs:** `public/media/photos/*.jpg` (extracted and cleanly framed directly from real field footage in Ethiopia)
-- **Field Videos:** `public/media/videos/*-loop.mp4` (lightweight silent ambient previews) and `public/media/videos/*-full.mp4` (web-optimized progressive H.264/AAC documentaries with audio)
+- **Photos:** `public/media/photos/*.jpg`
+- **Films:** `public/media/videos/*-loop.mp4` (silent previews) and `public/media/videos/*-full.mp4` (full films with sound)
+- **Logo:** ready-to-use files are in `logo-files/`. The site draws it in `src/components/layout/brand-mark.tsx`; `src/app/icon.svg`, `src/app/apple-icon.png`, `public/favicon.ico`, `public/logos/` and `src/app/opengraph-image.png` hold copies to update if it changes.
 - Raw source `.mov` files in `photos_videos/` are excluded via `.gitignore`.
 
 ## Configuring Online Checkout
 
-Until a hosted checkout URL is configured, the giving form coordinates gifts and 501(c)(3) tax receipts cleanly via pre-addressed email (`donation@habeshaimpact.org`). To enable hosted online checkout (e.g., Zeffy, Stripe Payment Link, or PayPal), set in `.env.local` or Vercel Environment Variables:
+The donate form opens a Stripe payment page for any amount, once or monthly. It needs one server-side setting, `HABESHA_STRIPE_SECRET_KEY`, in `.env.local` or the Vercel environment variables. Redeploy after changing it.
 
-```env
-NEXT_PUBLIC_DONATION_PROVIDER="external_hosted"
-NEXT_PUBLIC_DONATION_GENERAL_URL="https://your-hosted-checkout-url"
-NEXT_PUBLIC_DONATION_MONTHLY_URL="https://your-monthly-checkout-url"
-NEXT_PUBLIC_DONATION_SUPPORTS_RECURRING="true"
-```
+- Without a key, gifts go by email to `donation@habeshaimpact.org`.
+- A practice key (`sk_test_`, `rk_test_`) takes no real money, and the site ignores it on the public Vercel deployment.
+- Each gift carries its program, who the donor wants to help, the donor’s name or “Anonymous”, and how to send reports. Stripe shows them under Metadata.
+- Each project page lists its 10 newest online gifts, and asks Stripe again every 5 minutes. To hide or fix a name, edit `name` under Metadata in Stripe. A restricted key (`rk_`) also needs read access to payments and subscriptions.
+- `src/app/api/donate/route.ts` checks the gift and `src/lib/donations/stripe.ts` talks to Stripe.
 
 ## Development & Verification
 

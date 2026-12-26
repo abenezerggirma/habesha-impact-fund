@@ -26,6 +26,7 @@ export default defineConfig({
   webServer: {
     command: `npm run start -- -H 127.0.0.1 -p ${PORT}`,
     url: baseURL,
+    env: { HABESHA_STRIPE_SECRET_KEY: "" }, // the tests expect gifts by email, whatever .env.local says
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },

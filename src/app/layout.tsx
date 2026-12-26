@@ -33,6 +33,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "NGO",
     name: organization.name,
+    legalName: organization.legalName,
     url: siteConfig.url,
     logo: `${siteConfig.url}/logos/habesha-impact-fund-mark.svg`,
     description: siteConfig.description,
