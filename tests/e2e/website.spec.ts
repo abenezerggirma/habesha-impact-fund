@@ -42,6 +42,58 @@ for (const path of pages) {
   });
 }
 
+test("the thank-you card waits for Donate now, slides from donor to donor, and stays closed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 640 });
+  await page.goto("/");
+  const card = page.getByRole("region", { name: "Thank you to our recent top donors" });
+  await page.waitForTimeout(2000);
+  await expect(card).toBeHidden();
+
+  await page.locator("#programs-heading").evaluate((heading) => heading.scrollIntoView());
+  await expect(card.getByText("$1,000").first()).toBeInViewport();
+  await expect(card.getByText("$700")).not.toBeInViewport();
+
+  await card.getByRole("button", { name: "Next donor" }).click();
+  await expect(card.getByText("2 of 4")).toBeVisible();
+  await expect(card.getByText("$700")).toBeInViewport();
+  const receipt = card.getByRole("img", { name: "Receipt for the $700 gift" });
+  await expect(receipt).toBeInViewport();
+  await expect(receipt).not.toHaveJSProperty("naturalWidth", 0);
+
+  const viewer = page.getByRole("dialog", { name: "Donation receipt" });
+  for (const goBack of [
+    () =>
+      viewer.getByRole("button", { name: "Close" }).dblclick({ force: true, noWaitAfter: true }),
+    () => page.keyboard.press("Escape"),
+    () => page.goBack(),
+  ]) {
+    await receipt.dblclick();
+    await page.waitForTimeout(400);
+    await expect(viewer.getByRole("img")).toBeInViewport({ ratio: 1 });
+    await goBack();
+    await page.waitForTimeout(400);
+    await expect(viewer).toBeHidden();
+    await expect(page).toHaveURL("/");
+    await expect(card.getByText("2 of 4")).toBeVisible();
+  }
+
+  await card.getByRole("button", { name: "Previous donor" }).click();
+  await expect(card.getByText("1 of 4")).toBeVisible();
+  await card.getByRole("button", { name: "Previous donor" }).click();
+  await expect(card.getByText("4 of 4")).toBeVisible();
+
+  await card.getByRole("button", { name: "Close" }).click();
+  await expect(card).toBeHidden();
+  await page.getByRole("link", { name: "See all causes" }).click();
+  await page.waitForURL("/projects");
+  await page.goBack();
+  await page.locator("#about-heading").evaluate((heading) => heading.scrollIntoView());
+  await page.waitForTimeout(2000);
+  await expect(card).toBeHidden();
+});
+
 test("homepage features Sponsor and Shelter, and leads to all four causes", async ({ page }) => {
   await page.goto("/");
   const causes = page.locator("#programs");

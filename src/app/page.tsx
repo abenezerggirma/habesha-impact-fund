@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { DonorThanks } from "@/components/home/donor-thanks";
 import { ProgramCard } from "@/components/projects/program-card";
 import { siteConfig } from "@/config/site";
 import { MEAL_COST, projects } from "@/content/projects";
+import { topDonors } from "@/content/top-donors";
 
 const EXAMPLE_GIFT = 50;
 const PEOPLE_FED = EXAMPLE_GIFT / MEAL_COST;
@@ -61,6 +63,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <DonorThanks donors={topDonors} />
 
       {/* Causes */}
       <section id="programs" aria-labelledby="programs-heading" className="pb-16 md:pb-24">

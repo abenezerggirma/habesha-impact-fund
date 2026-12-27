@@ -11,6 +11,8 @@ Official website for **Habesha Impact**, an approved U.S. 501(c)(3) tax-exempt n
 
 Wording, photos and gift amounts live in `src/content/projects.ts`. Every "feeds N people" figure comes from `MEAL_COST` there.
 
+The donors thanked in the homepage card live in `src/content/top-donors.ts`. Add a name only with the donor's OK, and black out every private detail on a receipt before the picture goes in `public/`.
+
 ## Pages
 
 | Route              | Purpose                                                           |
