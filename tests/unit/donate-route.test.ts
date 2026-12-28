@@ -100,9 +100,22 @@ describe("POST /api/donate", () => {
     expect(sent().get("payment_intent_data[metadata][reports_by]")).toBe("none");
   });
 
-  it("takes gifts for where it is needed most", async () => {
+  it("takes gifts for the General Fund, filed with the older ones", async () => {
     expect((await give({ program: "", amount: 50 })).to.href).toBe(PAY_PAGE);
     expect(sent().get("payment_intent_data[metadata][program]")).toBe("where-needed-most");
+    expect(sent().get("line_items[0][price_data][product_data][name]")).toBe("General Fund");
+    expect(sent().get("payment_intent_data[description]")).toBe("General Fund");
+  });
+
+  it("files a dedication with the gift, and keeps it out of web addresses", async () => {
+    await give({ program: "", name: "Hana", dedication: " Emama Almaz " });
+    expect(sent().get("payment_intent_data[description]")).toBe(
+      "General Fund, from Hana, in honor or memory of Emama Almaz"
+    );
+    expect(sent().get("payment_intent_data[metadata][dedication]")).toBe("Emama Almaz");
+    expect(sent().get("cancel_url")).not.toContain("Almaz");
+    await give(); // a form opened before dedications existed still works
+    expect(sent().has("payment_intent_data[metadata][dedication]")).toBe(false);
   });
 
   it("never sends a changed or broken form to Stripe", async () => {
@@ -114,9 +127,14 @@ describe("POST /api/donate", () => {
       { frequency: "daily" },
       { helping: "a stranger" },
       { name: "x".repeat(81) },
+      { dedication: "x".repeat(81) },
     ]) {
       const { status, to } = await give(bad);
-      expect([status, to.pathname, to.searchParams.get("problem")]).toEqual([303, "/donate", "1"]);
+      expect([status, to.pathname, to.searchParams.get("problem")]).toEqual([
+        303,
+        "/donate/give",
+        "1",
+      ]);
     }
     const empty = await POST(
       new NextRequest("http://localhost:3000/api/donate", { method: "POST", body: new FormData() })
@@ -132,7 +150,7 @@ describe("POST /api/donate", () => {
     ]) {
       stripe.mockImplementationOnce(failure);
       const { status, to } = await give({ name: "Tesfaye" });
-      expect([status, to.pathname]).toEqual([303, "/donate"]);
+      expect([status, to.pathname]).toEqual([303, "/donate/give"]);
       expect(Object.fromEntries(to.searchParams)).toEqual({
         project: "feed-the-homeless",
         amount: "25",

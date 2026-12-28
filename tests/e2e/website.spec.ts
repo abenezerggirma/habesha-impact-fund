@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { organization } from "../../src/content/organization";
 
 const pages = [
   "/",
@@ -10,7 +11,8 @@ const pages = [
   "/transparency",
   "/about",
   "/donate",
-  "/donate?project=feed-the-homeless&amount=25&frequency=monthly&problem=1",
+  "/donate/give",
+  "/donate/give?project=feed-the-homeless&amount=25&frequency=monthly&problem=1",
   "/thank-you?gift=monthly",
   "/contact",
   "/privacy",
@@ -99,9 +101,10 @@ test("homepage features Sponsor and Shelter, and leads to all four causes", asyn
   const causes = page.locator("#programs");
   await expect(causes.getByRole("heading", { name: "Featured causes" })).toBeVisible();
   await expect(causes.locator("article").getByRole("heading")).toHaveText([
-    "Sponsor a child or an elder",
-    "Shelter a mother, an elder or a family",
+    "Sponsor a Child or an Elder Program",
+    "Shelter a Mother, an Elder or a Family Program",
   ]);
+  await expect(causes.getByText("Donate")).toHaveCount(0);
   await causes.getByRole("link", { name: "See all causes" }).click();
   await expect(page).toHaveURL("/projects");
   for (const name of [
@@ -114,12 +117,105 @@ test("homepage features Sponsor and Shelter, and leads to all four causes", asyn
   }
 });
 
+test("the Projects page leads to the General Fund first, and slides down to the causes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects");
+  await expect(page.getByRole("heading", { level: 1, name: "Current projects" })).toBeVisible();
+  const general = page.getByRole("link", { name: "Donate to General Fund" }).first();
+  await expect(general).toBeInViewport({ ratio: 1 });
+
+  await page.getByRole("link", { name: "Browse causes" }).click();
+  await expect(general).not.toBeInViewport();
+  await expect(page.locator("#sponsor-vulnerable-families video")).toBeInViewport({ ratio: 1 });
+
+  await general.click();
+  await expect(page).toHaveURL("/donate");
+  await expect(page.getByRole("heading", { level: 1, name: "Make a Donation" })).toBeVisible();
+});
+
+test("the General Fund page shows the ways to give and its big gifts, and leads to step 1 of 2", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 390, height: 664 }); // an iPhone with Safari's bars showing
+  await page.goto("/donate");
+  const online = page.getByRole("link", { name: "Donate now" });
+  await expect(online).toBeInViewport({ ratio: 1 });
+
+  // The thank-you card never covers a way to give: not at the top, and not at Zelle.
+  const card = page.getByRole("region", { name: "Thank you to our recent top donors" });
+  if (organization.zelleEmail) {
+    const copy = page.getByRole("button", { name: "Copy Zelle address" });
+    await copy.evaluate((button) =>
+      button.scrollIntoView({ block: "center", behavior: "instant" })
+    );
+    await page.waitForTimeout(2000);
+    await expect(card).toBeHidden();
+    await copy.click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(organization.zelleEmail);
+  } else {
+    await expect(page.getByText("Zelle")).toHaveCount(0);
+    await page.waitForTimeout(2000);
+    await expect(card).toBeHidden();
+  }
+
+  await page
+    .locator("#corporate-matching")
+    .evaluate((matching) => matching.scrollIntoView({ behavior: "instant" }));
+  await expect(card.getByText("$1,000").first()).toBeInViewport();
+  await page.waitForTimeout(600); // it slides in
+  const [button, window] = [(await online.boundingBox())!, (await card.boundingBox())!];
+  expect(button.y + button.height).toBeLessThanOrEqual(window.y);
+
+  await card
+    .getByRole("img", { name: /Receipt for the \$1,000 gift/ })
+    .first()
+    .click();
+  const viewer = page.getByRole("dialog", { name: "Donation receipt" });
+  await expect(viewer.getByRole("img")).toBeInViewport({ ratio: 1 });
+  await page.waitForTimeout(400);
+  await page.goBack();
+  await expect(viewer).toBeHidden();
+  await expect(page).toHaveURL("/donate");
+  await card.getByRole("button", { name: "Close" }).click();
+  await expect(card).toBeHidden();
+
+  await online.click();
+  await expect(page).toHaveURL("/donate/give");
+  await expect(page.getByText("Step 1 of 2")).toBeVisible();
+  await expect(page.getByRole("group", { name: "How much?" })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByLabel("How should we use your gift?")).toHaveValue("");
+});
+
+test("a cause's Donate opens step 1 for that cause only, and older links still do", async ({
+  page,
+}) => {
+  await page.goto("/projects");
+  await page.getByRole("link", { name: "Donate: Help someone eat today" }).click();
+  await expect(page).toHaveURL(/\/donate\/give\?project=feed-the-homeless/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Help someone eat today");
+  await expect(page.getByLabel("How should we use your gift?")).toHaveCount(0);
+
+  await page.goto("/donate?project=feed-the-homeless&amount=100&frequency=monthly");
+  await expect(page).toHaveURL(
+    "/donate/give?project=feed-the-homeless&amount=100&frequency=monthly"
+  );
+  await expect(page.getByRole("radio", { name: "$100" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Every month" })).toBeChecked();
+
+  await page.getByRole("link", { name: "Give to the General Fund instead" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Make a Donation");
+});
+
 test("main desktop navigation reaches every section", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [name, path] of [
-    ["Programs", "/projects"],
+    ["Projects", "/projects"],
     ["Where money goes", "/transparency"],
     ["About", "/about"],
     ["Contact", "/contact"],
@@ -135,7 +231,7 @@ test("mobile menu opens, navigates, and closes", async ({ page }) => {
   await page.getByRole("button", { name: "Menu" }).click();
   await page
     .getByRole("navigation", { name: "Mobile" })
-    .getByRole("link", { name: "Programs" })
+    .getByRole("link", { name: "Projects" })
     .click();
   await expect(page).toHaveURL("/projects");
   await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
@@ -152,7 +248,7 @@ test("on a phone, the gift journey updates and no form field makes the page zoom
   await page.getByRole("link", { name: "Give $100" }).click();
   await expect(page).toHaveURL(/project=feed-the-homeless&amount=100&frequency=one-time/);
 
-  for (const path of ["/donate?project=feed-the-homeless", "/contact"]) {
+  for (const path of ["/donate/give", "/contact"]) {
     await page.goto(path);
     const sizes = await page
       .locator("select:visible, textarea:visible, input:visible:not([type=radio], [type=checkbox])")
@@ -182,9 +278,9 @@ test("non-existent project returns 404", async ({ request }) => {
 test("donate page pre-fills program, frequency, and amount from URL query parameters", async ({
   page,
 }) => {
-  await page.goto("/donate?project=feed-the-homeless&frequency=monthly&amount=75");
+  await page.goto("/donate/give?project=feed-the-homeless&frequency=monthly&amount=75");
   await expect(page.getByRole("link", { name: "Email us to give $75/month" })).toBeVisible();
-  await page.goto("/donate?project=sponsor-vulnerable-families&frequency=one-time&amount=120");
+  await page.goto("/donate/give?project=sponsor-vulnerable-families&frequency=one-time&amount=120");
   await expect(
     page.getByRole("link", { name: "Email us to give $120", exact: true })
   ).toBeVisible();

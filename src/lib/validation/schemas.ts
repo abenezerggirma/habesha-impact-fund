@@ -47,13 +47,14 @@ export const ProjectSchema = z.object({
   recommendedFrequency: z.enum(["one-time", "monthly"]),
 });
 
-/** A gift as the donate form sends it. An empty program means Where it’s needed most. */
+/** A gift as the donate form sends it. An empty program means the General Fund. */
 export const GiftRequestSchema = z.object({
   program: z.string(),
   amount: z.number().refine((amount) => validateDonationAmount(amount).valid),
   frequency: z.enum(["one-time", "monthly"]),
   helping: z.enum(["", "a child", "an elder", "a mother"]),
   name: z.string().trim().max(80),
+  dedication: z.string().trim().max(80).default(""),
   email: z.boolean(),
   phone: z.boolean(),
 });

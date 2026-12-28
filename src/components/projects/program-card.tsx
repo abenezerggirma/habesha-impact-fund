@@ -6,9 +6,11 @@ import type { Project } from "@/types";
 interface ProgramCardProps {
   project: Project;
   headingLevel?: "h2" | "h3";
+  /** With this, the card is only the film and this title, as on the homepage. */
+  titleOnly?: string;
 }
 
-export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) {
+export function ProgramCard({ project, headingLevel = "h3", titleOnly }: ProgramCardProps) {
   const Heading = headingLevel;
 
   return (
@@ -48,38 +50,44 @@ export function ProgramCard({ project, headingLevel = "h3" }: ProgramCardProps) 
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-sm font-semibold text-gold-deep">{project.pillar}</p>
-        <Heading className="mt-1.5 text-2xl leading-snug">
+        {titleOnly ? null : (
+          <p className="mb-1.5 text-sm font-semibold text-gold-deep">{project.pillar}</p>
+        )}
+        <Heading className="text-2xl leading-snug">
           <Link
             href={`/projects/${project.slug}`}
             className="transition-colors group-hover:text-gold-deep"
           >
-            {project.title}
+            {titleOnly ?? project.title}
           </Link>
         </Heading>
 
-        <p className="mt-2 text-base leading-relaxed text-muted">{project.summary}</p>
-        <p className="mt-3 flex-1 text-base leading-snug font-medium text-ink">
-          100% of your tax-deductible gift goes to the work in Ethiopia.
-        </p>
+        {titleOnly ? null : (
+          <>
+            <p className="mt-2 text-base leading-relaxed text-muted">{project.summary}</p>
+            <p className="mt-3 flex-1 text-base leading-snug font-medium text-ink">
+              100% of your tax-deductible gift goes to the work in Ethiopia.
+            </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={`/donate?project=${project.slug}&frequency=${project.recommendedFrequency}`}
-            aria-label={`Donate: ${project.title}`}
-            className="btn-primary !min-h-11 !px-6 !py-2"
-          >
-            Donate
-          </Link>
-          <Link
-            href={`/projects/${project.slug}`}
-            aria-label={`View story: ${project.title}`}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-gold-deep"
-          >
-            View story
-            <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
-          </Link>
-        </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href={`/donate/give?project=${project.slug}&frequency=${project.recommendedFrequency}`}
+                aria-label={`Donate: ${project.title}`}
+                className="btn-primary !min-h-11 !px-6 !py-2"
+              >
+                Donate
+              </Link>
+              <Link
+                href={`/projects/${project.slug}`}
+                aria-label={`View story: ${project.title}`}
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-gold-deep"
+              >
+                View story
+                <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+              </Link>
+            </div>
+          </>
+        )}
       </div>
     </article>
   );

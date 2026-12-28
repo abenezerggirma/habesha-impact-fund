@@ -22,7 +22,7 @@ function ignoreSecondTap() {
   setTimeout(() => window.removeEventListener("click", ignore, true), 350);
 }
 
-/** Goes right after the opening, and waits until "Donate now" is no longer underneath the card. */
+/** Goes right after the buttons for giving, and waits until none of them is underneath the card. */
 export function DonorThanks({ donors }: { donors: TopDonor[] }) {
   const [open, setOpen] = React.useState(false);
   const [current, setCurrent] = React.useState(0);

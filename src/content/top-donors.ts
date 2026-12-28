@@ -6,7 +6,7 @@ export interface TopDonor {
   receipt?: string;
 }
 
-/** The donors thanked on the homepage, in this order. With nobody listed, the card never shows. */
+/** The donors thanked on the homepage and the donate page, in this order. With nobody listed, the card never shows. */
 export const topDonors: TopDonor[] = [
   { amount: 1000, receipt: "/media/receipts/3.png" },
   { amount: 700, receipt: "/media/receipts/2.png" },

@@ -6,7 +6,7 @@ interface MoreToComeProps {
   className?: string;
 }
 
-/** The open space after the programs: these are where the work starts, not all it will be. */
+/** The open space after the projects: these are where the work starts, not all it will be. */
 export function MoreToCome({ headingLevel: Heading, className }: MoreToComeProps) {
   return (
     <div
@@ -27,7 +27,7 @@ export function MoreToCome({ headingLevel: Heading, className }: MoreToComeProps
         href="/donate"
         className="btn-secondary shrink-0 self-start !px-4 !text-sm md:self-auto"
       >
-        Give where it’s needed most
+        Donate to General Fund
       </Link>
     </div>
   );

@@ -9,78 +9,115 @@ import { ContactForm } from "@/components/shared/contact-form";
 import { getProject, projects } from "@/content/projects";
 
 describe("GiftForm", () => {
-  it("asks what the gift is for first, and shows the rest once that is chosen", async () => {
-    const user = userEvent.setup();
-    render(<GiftForm projects={projects} />);
-    const boxes = within(
-      screen.getByRole("group", { name: "Choose the cause you want to donate to" })
-    );
-    expect(boxes.getAllByRole("radio")).toHaveLength(5);
-    for (const box of boxes.getAllByRole("radio")) expect(box).not.toBeChecked();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
-
-    await user.click(boxes.getByRole("radio", { name: /^Help where it’s needed most/ }));
-    expect(screen.getByRole("group", { name: "Give once, or every month?" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Email us to give $50" })).toBeInTheDocument();
+  it("gives to the General Fund when no project is named", () => {
+    render(<GiftForm />);
+    expect(screen.getByRole("group", { name: "Give once, or every month?" })).toBeVisible();
+    for (const name of ["$25", "$100", "$500", "$1,000", "Other"]) {
+      expect(screen.getByRole("radio", { name })).toBeInTheDocument();
+    }
+    expect(screen.getByRole("radio", { name: "$100" })).toBeChecked();
+    expect(gift()).toMatchObject({ program: "", amount: 100, frequency: "one-time" });
+    const link = screen.getByRole("link", { name: "Email us to give $100" });
+    expect(decodeURIComponent(link.getAttribute("href")!)).toContain("for: General Fund.");
   });
 
-  it("starts Sponsor on monthly and the rest on once, each with its own question", async () => {
+  it("lets a General Fund donor name a cause, and never changes the amount they picked", async () => {
     const user = userEvent.setup();
-    render(<GiftForm projects={projects} />);
-    await user.click(screen.getByRole("radio", { name: "Sponsor a child or an elder" }));
-    expect(screen.getByRole("group", { name: "Every month, or a year at once?" })).toBeVisible();
-    expect(screen.getByRole("radio", { name: "$10 every month" })).toBeChecked();
+    render(<GiftForm causes={projects} canPayOnline inSteps />);
+    const cause = screen.getByLabelText("How should we use your gift?");
+    expect(cause).toHaveDisplayValue("General Fund");
+    await user.click(screen.getByRole("radio", { name: "$500" }));
 
-    for (const [box, question, monthly] of [
-      ["Help someone eat", "Give meals once, or every month?", /That’s 240 meals a year\./],
-      ["Shelter a family", "Help fix one home, or one every month?", /Helps with a mobile home\./],
+    for (const { slug } of projects) {
+      await user.selectOptions(cause, slug);
+      expect(gift()).toMatchObject({ program: slug, amount: 500, frequency: "one-time" });
+      expect(screen.getByRole("radio", { name: "$500" })).toBeChecked();
+    }
+    await user.selectOptions(cause, "feed-the-homeless");
+    expect(screen.getByText("Feeds 400 people a hot meal.")).toBeInTheDocument();
+    // Sponsor's plans don't fit $500, so the note must not promise one of them.
+    await user.selectOptions(cause, "sponsor-vulnerable-families");
+    expect(screen.queryByText(/for a whole year/)).not.toBeInTheDocument();
+
+    expect(screen.getByText("Step 2: pay $500 once on Stripe’s secure page.")).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Every month" }));
+    expect(
+      screen.getByText("Step 2: pay $500 every month on Stripe’s secure page.")
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Continue to checkout" })).toBeInTheDocument();
+    await user.selectOptions(cause, "");
+    expect(gift()).toMatchObject({ program: "", amount: 500, frequency: "monthly" });
+  });
+
+  it("keeps a sponsor's own amount when they come back from Stripe", () => {
+    for (const [amount, frequency] of [
+      [500, "one-time"],
+      [10, "one-time"], // the $10 plan is monthly, so this one is not it
+      [25, "monthly"],
+    ] as const) {
+      render(
+        <GiftForm
+          project={getProject("sponsor-vulnerable-families")}
+          initialAmount={amount}
+          initialFrequency={frequency}
+        />
+      );
+      expect(gift()).toMatchObject({ amount, frequency });
+      cleanup();
+    }
+  });
+
+  it("takes a dedication", async () => {
+    const user = userEvent.setup();
+    render(<GiftForm />);
+    const box = screen.getByLabelText("In honor or in memory of");
+    expect(box).not.toBeVisible();
+    await user.click(screen.getByText("Dedicate this gift"));
+    await user.type(box, "Emama Almaz");
+    expect(gift()).toMatchObject({ dedication: "Emama Almaz" });
+    const link = screen.getByRole("link", { name: /Email us to give/ });
+    expect(decodeURIComponent(link.getAttribute("href")!)).toContain(
+      "In honor or in memory of: Emama Almaz."
+    );
+  });
+
+  it("asks each project's own question, and suggests a smaller amount for every month", async () => {
+    const user = userEvent.setup();
+    for (const [slug, question, once, monthly, note] of [
+      [undefined, "Give once, or every month?", "$100", "$25", /^Can help a child or an elder/],
+      ["feed-the-homeless", "Give meals once, or every month?", "$50", "$25", /240 meals a year\./],
       [
-        "Start a mother’s business",
+        "shelter-elders-and-poor",
+        "Help fix one home, or one every month?",
+        "$250",
+        "$150",
+        /Helps with a mobile home\./,
+      ],
+      [
+        "help-mothers-start-a-business",
         "Back one mother, or one every month?",
+        "$200",
+        "$150",
         /Helps a mother start tailoring or street selling\./,
       ],
     ] as const) {
-      await user.click(screen.getByRole("radio", { name: box }));
+      render(<GiftForm project={slug && getProject(slug)} />);
       expect(screen.getByRole("group", { name: question })).toBeVisible();
       expect(screen.getByRole("radio", { name: "Just once" })).toBeChecked();
-      expect(screen.queryByText(monthly)).not.toBeInTheDocument();
-      await user.click(screen.getByRole("radio", { name: "Every month" }));
-      expect(screen.getByText(monthly)).toBeInTheDocument();
-      expect(screen.queryByText(/(homes|mothers) a year/)).not.toBeInTheDocument();
-    }
-  });
-
-  it("suggests one monthly amount for each program, and never overrides the donor's own", async () => {
-    const user = userEvent.setup();
-    render(<GiftForm projects={projects} />);
-    for (const [box, once, monthly] of [
-      [/^Help where it’s needed most/, "$50", "$25"],
-      ["Help someone eat", "$50", "$25"],
-      ["Shelter a family", "$250", "$150"],
-      ["Start a mother’s business", "$200", "$150"],
-    ] as const) {
-      await user.click(screen.getByRole("radio", { name: box }));
       expect(screen.getByRole("radio", { name: once })).toBeChecked();
       await user.click(screen.getByRole("radio", { name: "Every month" }));
       expect(screen.getByRole("radio", { name: monthly })).toBeChecked();
+      expect(screen.getByText(note)).toBeInTheDocument();
+      cleanup();
     }
-    await user.click(screen.getByRole("radio", { name: "$500" }));
-    await user.click(screen.getByRole("radio", { name: "Just once" }));
-    expect(screen.getByRole("radio", { name: "$500" })).toBeChecked();
-    await user.click(screen.getByRole("radio", { name: "Every month" }));
-    expect(screen.getByRole("link", { name: "Email us to give $500/month" })).toBeInTheDocument();
   });
 
-  it("updates amount, frequency, and program designation on the primary action", async () => {
+  it("never overrides the amount a donor picks", async () => {
     const user = userEvent.setup();
-    render(<GiftForm projects={projects} initialProject="feed-the-homeless" />);
-
-    await user.click(screen.getByRole("radio", { name: "$100" }));
-    await user.click(screen.getByRole("radio", { name: "Shelter a family" }));
+    render(<GiftForm project={getProject("shelter-elders-and-poor")} />);
+    await user.click(screen.getByRole("radio", { name: "$500" }));
     await user.click(screen.getByRole("radio", { name: "Every month" }));
-
-    // $100 is not a Shelter amount, so the form moves to one that is.
-    const link = screen.getByRole("link", { name: /Email us to give \$150\/month/i });
+    const link = screen.getByRole("link", { name: "Email us to give $500/month" });
     expect(link).toHaveAttribute(
       "href",
       expect.stringContaining("mailto:donation@habeshaimpact.org")
@@ -92,7 +129,7 @@ describe("GiftForm", () => {
 
   it("validates custom amounts under $10 and focuses the input", async () => {
     const user = userEvent.setup();
-    render(<GiftForm projects={projects} initialProject="feed-the-homeless" />);
+    render(<GiftForm project={getProject("feed-the-homeless")} />);
 
     await user.click(screen.getByRole("radio", { name: "Other" }));
     await user.type(screen.getByLabelText("Your amount"), "3");
@@ -104,38 +141,17 @@ describe("GiftForm", () => {
 
   it("shows validation error on Enter key with small custom amount", async () => {
     const user = userEvent.setup();
-    render(<GiftForm projects={projects} initialProject="feed-the-homeless" />);
+    render(<GiftForm project={getProject("feed-the-homeless")} />);
 
     await user.click(screen.getByRole("radio", { name: "Other" }));
     await user.type(screen.getByLabelText("Your amount"), "2{Enter}");
     expect(screen.getByRole("alert")).toHaveTextContent("Enter an amount of $10 or more.");
   });
 
-  it("supports locked program designation on dedicated program pages", () => {
-    render(
-      <GiftForm
-        projects={projects}
-        initialProject="sponsor-vulnerable-families"
-        initialFrequency="monthly"
-        lockedProject
-      />
-    );
-    expect(
-      screen.queryByRole("group", { name: "Choose the cause you want to donate to" })
-    ).not.toBeInTheDocument();
-    expect(gift()).toMatchObject({ program: "sponsor-vulnerable-families" });
-    expect(screen.getByRole("link", { name: /Email us to give \$10\/month/i })).toBeInTheDocument();
-  });
-
   it("offers a sponsor two choices only: $10 every month, or $120 once", async () => {
     const user = userEvent.setup();
     render(
-      <GiftForm
-        projects={projects}
-        initialProject="sponsor-vulnerable-families"
-        initialAmount={75}
-        initialFrequency="monthly"
-      />
+      <GiftForm project={getProject("sponsor-vulnerable-families")} initialFrequency="monthly" />
     );
     const amounts = within(screen.getByRole("group", { name: "Every month, or a year at once?" }));
     expect(amounts.getAllByRole("radio")).toHaveLength(2);
@@ -149,13 +165,12 @@ describe("GiftForm", () => {
 
   it("asks every donor for a name, which they can leave out or make anonymous", async () => {
     const user = userEvent.setup();
-    render(<GiftForm projects={projects} initialProject="feed-the-homeless" />);
+    render(<GiftForm project={getProject("feed-the-homeless")} />);
     const email = () =>
       decodeURIComponent(screen.getByRole("link", { name: /Email us/ }).getAttribute("href")!);
     const name = screen.getByLabelText("Your name");
     expect(email()).not.toContain("Name on this gift");
     await user.type(name, "The Tesfaye family");
-    await user.click(screen.getByRole("radio", { name: "Start a mother’s business" }));
     expect(email()).toContain("Name on this gift: The Tesfaye family.");
 
     const anonymous = screen.getByRole("checkbox", { name: "Give anonymously" });
@@ -170,7 +185,7 @@ describe("GiftForm", () => {
 
   it("says what the exact amount does, including amounts between the presets", async () => {
     const user = userEvent.setup();
-    const { unmount } = render(<GiftForm projects={projects} initialProject="feed-the-homeless" />);
+    const { unmount } = render(<GiftForm project={getProject("feed-the-homeless")} />);
     expect(screen.getByText("Feeds 40 people a hot meal.")).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: "Other" }));
     await user.type(screen.getByLabelText("Your amount"), "250");
@@ -178,20 +193,18 @@ describe("GiftForm", () => {
     unmount();
 
     // Below the lowest tier, never promise what that tier does.
-    render(
-      <GiftForm projects={projects} initialProject="shelter-elders-and-poor" initialAmount={25} />
-    );
+    render(<GiftForm project={getProject("shelter-elders-and-poor")} initialAmount={25} />);
     expect(screen.getByText("Every gift goes toward a safe home.")).toBeInTheDocument();
   });
 
   it("tells email donors when they will hear back", () => {
-    render(<GiftForm projects={projects} initialProject="feed-the-homeless" />);
+    render(<GiftForm project={getProject("feed-the-homeless")} />);
     expect(screen.getByText(/reply\s+within 2 days/i)).toBeInTheDocument();
   });
 
   it("keeps the choice of who to sponsor tucked away, and only for Sponsor", async () => {
     const user = userEvent.setup();
-    render(<GiftForm projects={projects} initialProject="sponsor-vulnerable-families" />);
+    render(<GiftForm project={getProject("sponsor-vulnerable-families")} />);
     const email = () =>
       decodeURIComponent(
         screen.getByRole("link", { name: /Email us to give/ }).getAttribute("href")!
@@ -205,9 +218,9 @@ describe("GiftForm", () => {
     expect(screen.getByText("Helps an elder every month.")).toBeInTheDocument();
     expect(email()).toContain("I would like to help an elder.");
 
-    await user.click(screen.getByRole("radio", { name: "Help someone eat" }));
+    cleanup();
+    render(<GiftForm project={getProject("feed-the-homeless")} />);
     expect(screen.queryByText("Choose who you help")).not.toBeInTheDocument();
-    expect(email()).not.toContain("I would like to help");
   });
 
   /** What the form would send to /api/donate. */
@@ -216,9 +229,7 @@ describe("GiftForm", () => {
 
   it("lets online donors choose how they get their receipt and reports", async () => {
     const user = userEvent.setup();
-    render(
-      <GiftForm projects={projects} initialProject="sponsor-vulnerable-families" canPayOnline />
-    );
+    render(<GiftForm project={getProject("sponsor-vulnerable-families")} canPayOnline />);
     const choices = { name: "Send my receipt and show me how my gift helped" };
     const howToStop = /To stop any time, write to donation@habeshaimpact.org/;
     expect(screen.getByRole("group", choices)).toBeInTheDocument(); // opens on monthly
@@ -253,12 +264,14 @@ describe("GiftForm", () => {
 
   it("takes any gift online, with no email box, once the site can take payments", async () => {
     const user = userEvent.setup();
-    const { container } = render(<GiftForm projects={projects} canPayOnline />);
+    window.history.replaceState(null, "", "/donate/give?project=feed-the-homeless");
+    const { container } = render(
+      <GiftForm project={getProject("feed-the-homeless")} canPayOnline />
+    );
     const form = container.querySelector("form")!;
     expect(form).toHaveAttribute("action", "/api/donate");
     expect(form.method).toBe("post");
 
-    await user.click(screen.getByRole("radio", { name: "Help someone eat" }));
     await user.type(screen.getByLabelText("Your name"), "The Tesfaye family");
     await user.click(screen.getByRole("radio", { name: "Every month" }));
     await user.click(screen.getByRole("radio", { name: "Other" }));
@@ -273,6 +286,7 @@ describe("GiftForm", () => {
       frequency: "monthly",
       helping: "",
       name: "The Tesfaye family",
+      dedication: "",
       email: true,
       phone: false,
     });
@@ -280,13 +294,14 @@ describe("GiftForm", () => {
     // Going back from Stripe finds this gift still filled in, with no name in the address.
     fireEvent.submit(form);
     expect(window.location.pathname + window.location.search).toBe(
-      "/donate?project=feed-the-homeless&amount=37.5&frequency=monthly"
+      "/donate/give?project=feed-the-homeless&amount=37.5&frequency=monthly"
     );
 
     // Donors know before they give that their name will be public.
-    expect(screen.getByText(/show your name and gift on the program’s page/)).toBeInTheDocument();
-    await user.click(screen.getByRole("radio", { name: /^Help where it’s needed most/ }));
-    expect(screen.queryByText(/on the program’s page/)).not.toBeInTheDocument(); // it has no page
+    expect(screen.getByText(/show your name and gift on the project’s page/)).toBeInTheDocument();
+    cleanup();
+    render(<GiftForm canPayOnline />);
+    expect(screen.queryByText(/on the project’s page/)).not.toBeInTheDocument(); // it has no page
     await user.click(screen.getByRole("checkbox", { name: "Give anonymously" }));
     expect(screen.getByText(/Your card will still ask for a name/)).toBeInTheDocument();
     expect(gift()).toMatchObject({ program: "", name: "Anonymous" });
@@ -414,14 +429,14 @@ describe("ImpactProcessFlow", () => {
     expect(drawn("person")).toBe(1);
     expect(screen.getByRole("link", { name: "Give $10 a month" })).toHaveAttribute(
       "href",
-      "/donate?project=sponsor-vulnerable-families&amount=10&frequency=monthly"
+      "/donate/give?project=sponsor-vulnerable-families&amount=10&frequency=monthly"
     );
     await user.click(screen.getByRole("button", { name: "$120 for a year" }));
     expect(screen.getByText("Helps one person for a whole year")).toBeInTheDocument();
     expect(drawn("person")).toBe(1);
     expect(screen.getByRole("link", { name: "Give $120 for a year" })).toHaveAttribute(
       "href",
-      "/donate?project=sponsor-vulnerable-families&amount=120&frequency=one-time"
+      "/donate/give?project=sponsor-vulnerable-families&amount=120&frequency=one-time"
     );
   });
 });
@@ -458,12 +473,30 @@ describe("ProgramCard", () => {
     showCard();
     expect(screen.getByRole("link", { name: /^Donate: / })).toHaveAttribute(
       "href",
-      "/donate?project=sponsor-vulnerable-families&frequency=monthly"
+      "/donate/give?project=sponsor-vulnerable-families&frequency=monthly"
     );
     expect(screen.getByRole("link", { name: /^View story: / })).toHaveAttribute(
       "href",
       "/projects/sponsor-vulnerable-families"
     );
+  });
+
+  it("shows only the film and the title on the homepage", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      }
+    );
+    render(<ProgramCard project={projects[0]!} titleOnly="Sponsor a Child or an Elder Program" />);
+    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/projects/sponsor-vulnerable-families#film",
+      "/projects/sponsor-vulnerable-families",
+    ]);
+    expect(screen.getByRole("heading")).toHaveTextContent("Sponsor a Child or an Elder Program");
+    expect(screen.queryByText(projects[0]!.summary)).not.toBeInTheDocument();
   });
 
   it("plays its silent clip by itself, only while it is on the screen", () => {

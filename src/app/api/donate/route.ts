@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   const gift = await readGift(request);
   const project = gift ? getProject(gift.program) : undefined;
   if (!gift || (gift.program && !project)) {
-    return NextResponse.redirect(`${origin}/donate?problem=1#give`, 303);
+    return NextResponse.redirect(`${origin}/donate/give?problem=1#give`, 303);
   }
 
   try {

@@ -32,18 +32,18 @@ export default function TermsPage() {
           <section>
             <h2 className="!text-2xl">Your gift</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              100% of your donation goes to our programs for people in need in Ethiopia. Our Board
+              100% of your donation goes to our projects for people in need in Ethiopia. Our Board
               pays the platform fees and other business expenses. Your gift is tax-deductible in the
               United States as the law allows. Tax receipt available for every gift.
             </p>
           </section>
 
           <section>
-            <h2 className="!text-2xl">Choosing a program</h2>
+            <h2 className="!text-2xl">Choosing a project</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              You can choose a program or give where it’s needed most. In line with U.S. 501(c)(3)
-              standards, Habesha Impact keeps the final say over how gifts are used, so they go
-              where they do the most good.
+              You can choose a project or give to the General Fund, which we use where it’s needed
+              most. In line with U.S. 501(c)(3) standards, Habesha Impact keeps the final say over
+              how gifts are used, so they go where they do the most good.
             </p>
           </section>
 

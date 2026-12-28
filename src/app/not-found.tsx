@@ -13,7 +13,7 @@ export default function NotFound() {
             Go to the homepage
           </Link>
           <Link href="/projects" className="btn-secondary">
-            See our programs
+            See our projects
           </Link>
         </div>
       </div>

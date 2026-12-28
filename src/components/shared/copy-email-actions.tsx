@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 
-function CopyButton({ text, label }: { text: string; label: string }) {
+export function CopyButton({ text, label }: { text: string; label: string }) {
   const [status, setStatus] = React.useState<"idle" | "copied" | "failed">("idle");
 
   const handleCopy = async () => {

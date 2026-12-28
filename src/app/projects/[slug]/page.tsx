@@ -47,7 +47,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      {/* Top Program Header */}
+      {/* Top Project Header */}
       <section className="border-b border-stone-deep/80 bg-alabaster pt-9 pb-12 md:pt-13 md:pb-16">
         <div className="container-wide">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               className="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-muted transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
-              All programs
+              All projects
             </Link>
             <ShareProgramButton title={project.title} slug={project.slug} />
           </div>
@@ -152,10 +152,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             className="surface-card order-1 min-w-0 p-5 sm:p-8 lg:sticky lg:top-28 lg:order-none lg:col-span-5"
           >
             <GiftForm
-              projects={projects}
-              initialProject={project.slug}
+              project={project}
               initialFrequency={project.recommendedFrequency}
-              lockedProject
               canPayOnline={Boolean(stripeKey())}
             />
           </aside>
@@ -166,10 +164,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <DotDivider />
       </div>
 
-      {/* Sibling Programs */}
-      <section aria-labelledby="other-programs-heading" className="py-14 md:py-20">
+      {/* Other Projects */}
+      <section aria-labelledby="other-projects-heading" className="py-14 md:py-20">
         <div className="container-wide">
-          <h2 id="other-programs-heading" className="!text-2xl sm:!text-3xl">
+          <h2 id="other-projects-heading" className="!text-2xl sm:!text-3xl">
             Other ways to help
           </h2>
           <div className="-mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-6 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:p-0">

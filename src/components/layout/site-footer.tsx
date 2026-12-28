@@ -9,7 +9,7 @@ import { projects } from "@/content/projects";
 
 export function SiteFooter() {
   const pathname = usePathname();
-  const asksForGift = pathname !== "/donate" && pathname !== "/thank-you";
+  const asksForGift = !pathname.startsWith("/donate") && pathname !== "/thank-you";
 
   return (
     <footer className="border-t border-stone-deep bg-alabaster text-ink">
@@ -58,7 +58,7 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-sm font-semibold text-gold-deep">Programs</p>
+            <p className="text-sm font-semibold text-gold-deep">Projects</p>
             <ul className="mt-2 grid text-[0.9375rem] leading-snug md:mt-4 md:gap-2.5 md:text-sm">
               {projects.map((project) => (
                 <li key={project.slug}>
@@ -75,7 +75,7 @@ export function SiteFooter() {
                   href="/projects"
                   className="flex min-h-11 items-center font-medium text-ink transition-colors hover:text-gold-deep md:min-h-0"
                 >
-                  All programs
+                  All projects
                 </Link>
               </li>
             </ul>

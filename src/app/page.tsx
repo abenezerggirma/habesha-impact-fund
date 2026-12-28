@@ -3,11 +3,17 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DonorThanks } from "@/components/home/donor-thanks";
 import { ProgramCard } from "@/components/projects/program-card";
 import { siteConfig } from "@/config/site";
-import { MEAL_COST, projects } from "@/content/projects";
+import { getProject, MEAL_COST } from "@/content/projects";
 import { topDonors } from "@/content/top-donors";
 
 const EXAMPLE_GIFT = 50;
 const PEOPLE_FED = EXAMPLE_GIFT / MEAL_COST;
+
+/** The two causes on the homepage: only their film and this title. */
+const FEATURED = [
+  ["sponsor-vulnerable-families", "Sponsor a Child or an Elder Program"],
+  ["shelter-elders-and-poor", "Shelter a Mother, an Elder or a Family Program"],
+] as const;
 
 const FOCUS_AREAS: { title: string; text: string; people?: [who: string, help: string][] }[] = [
   {
@@ -71,17 +77,17 @@ export default function HomePage() {
         <div className="container-wide">
           <h2 id="programs-heading">Featured causes</h2>
           <div className="mt-6 grid gap-7 md:mt-8 md:grid-cols-2">
-            {projects.slice(0, 2).map((project) => (
-              <ProgramCard key={project.slug} project={project} headingLevel="h3" />
+            {FEATURED.map(([slug, title]) => (
+              <ProgramCard key={slug} project={getProject(slug)!} titleOnly={title} />
             ))}
           </div>
-          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-lg leading-snug text-ink-soft">
-              You can also give hot meals, or help a mother start a small business.
-            </p>
-            <Link href="/projects" className="btn-secondary shrink-0">
+          <div className="mt-8 md:mt-10 md:text-center">
+            <Link
+              href="/projects"
+              className="btn-secondary !min-h-14 !border-ink !text-lg max-md:w-full md:!px-10"
+            >
               See all causes
-              <ArrowRight className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+              <ArrowRight className="h-5 w-5 text-gold-deep" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -219,7 +225,7 @@ export default function HomePage() {
               </div>
               <p className="mt-5 text-lg font-semibold text-ink">{PEOPLE_FED} people eat</p>
               <p className="mt-1 text-base text-muted">
-                One plate each. The other programs work the same way.
+                One plate each. The other projects work the same way.
               </p>
             </li>
           </ol>

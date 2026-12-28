@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               with the companies that process payments and send our messages.
             </p>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              When you give online with your name, we show your name and gift on the program’s page.
+              When you give online with your name, we show your name and gift on the project’s page.
               If you give anonymously, we show “Anonymous” instead. To remove your name later, write
               to us.
             </p>

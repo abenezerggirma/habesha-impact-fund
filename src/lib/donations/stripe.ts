@@ -27,7 +27,7 @@ export async function createCheckout(
   origin: string
 ): Promise<string> {
   const monthly = gift.frequency === "monthly";
-  const title = project?.title ?? "Where it’s needed most";
+  const title = project?.title ?? "General Fund";
   // Shown next to the payment in Stripe, so each project's gifts can be told apart.
   const about = monthly ? "subscription_data" : "payment_intent_data";
   const reportsBy = [gift.email && "email", gift.phone && "phone"].filter(Boolean).join(" and ");
@@ -53,9 +53,11 @@ export async function createCheckout(
       `${project?.shortTitle ?? title}${monthly ? " (monthly)" : ""}`,
       gift.helping && `for ${gift.helping}`,
       gift.name && `from ${gift.name}`,
+      gift.dedication && `in honor or memory of ${gift.dedication}`,
     ]
       .filter(Boolean)
       .join(", "),
+    // "where-needed-most" was the General Fund's first name. Keeping it holds old and new gifts together.
     [`${about}[metadata][program]`]: project?.slug ?? "where-needed-most",
     [`${about}[metadata][reports_by]`]: reportsBy || "none",
   });
@@ -64,6 +66,7 @@ export async function createCheckout(
   if (gift.phone && !monthly) params.set("customer_creation", "always");
   if (gift.helping) params.set(`${about}[metadata][helping]`, gift.helping);
   if (gift.name) params.set(`${about}[metadata][name]`, gift.name);
+  if (gift.dedication) params.set(`${about}[metadata][dedication]`, gift.dedication);
   // Stripe always needs an email, so ours fills the box when donors keep theirs.
   if (!gift.email) params.set("customer_email", organization.donationEmail);
 

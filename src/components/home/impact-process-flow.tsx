@@ -406,7 +406,7 @@ export function ImpactProcessFlow() {
         <div className="relative flex items-center gap-[5cqw] pt-[13cqw] lg:contents">
           <PhoneThread d={PHONE_HOME} height={40} />
           <Link
-            href={`/donate?project=${program.slug}&amount=${amount}&frequency=${monthly ? "monthly" : "one-time"}`}
+            href={`/donate/give?project=${program.slug}&amount=${amount}&frequency=${monthly ? "monthly" : "one-time"}`}
             className="btn-primary min-h-14 flex-1 lg:min-h-11 lg:py-2 !text-base lg:absolute lg:top-[55%] lg:left-[12.75%]"
           >
             Give {price}

@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
         destination: "/donate",
         permanent: false,
       },
+      // Links to one project from before the form had its own page.
+      {
+        source: "/donate",
+        has: [{ type: "query", key: "project" }],
+        destination: "/donate/give",
+        permanent: false,
+      },
       {
         source: "/projects/sponsor-a-child",
         destination: "/projects/sponsor-vulnerable-families",
